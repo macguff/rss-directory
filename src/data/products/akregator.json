@@ -79,5 +79,12 @@
         "主要面向 Linux / KDE 用户"
       ]
     }
+  },
+  "github": {
+    "stars": 65,
+    "forks": 15,
+    "lastCommit": "2026-12-07",
+    "weeklyTrend": 0,
+    "activity": "active"
   }
 }

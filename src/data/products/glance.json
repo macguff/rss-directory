@@ -64,11 +64,11 @@
     "rsshub"
   ],
   "github": {
-    "stars": 26800,
-    "forks": 1020,
-    "lastCommit": "2026-12-05",
-    "latestRelease": "v0.8.4",
-    "weeklyTrend": 320,
+    "stars": 38524,
+    "forks": 1545,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "v0.8.8",
+    "weeklyTrend": 11724,
     "activity": "active"
   },
   "accentColor": "#3B82F6",

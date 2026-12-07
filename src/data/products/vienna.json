@@ -56,10 +56,10 @@
     "fluent-reader"
   ],
   "github": {
-    "stars": 2680,
-    "forks": 245,
-    "lastCommit": "2026-11-24",
-    "latestRelease": "v3.9.4",
+    "stars": 1984,
+    "forks": 233,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "v/3.10.8",
     "weeklyTrend": 12,
     "activity": "active"
   },

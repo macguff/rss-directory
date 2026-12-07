@@ -65,12 +65,12 @@
     "commafeed"
   ],
   "github": {
-    "stars": 3040,
-    "forks": 490,
-    "lastCommit": "2026-11-12",
-    "latestRelease": "2.20",
+    "stars": 2481,
+    "forks": 339,
+    "lastCommit": "2026-12-06",
+    "latestRelease": "2.19",
     "weeklyTrend": 9,
-    "activity": "steady"
+    "activity": "active"
   },
   "accentColor": "#0D9488",
   "addedAt": "2026-11-11",

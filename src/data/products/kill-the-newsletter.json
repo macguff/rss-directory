@@ -67,12 +67,12 @@
     "rsshub"
   ],
   "github": {
-    "stars": 2450,
-    "forks": 158,
-    "lastCommit": "2026-10-12",
-    "latestRelease": "v2.4.0",
-    "weeklyTrend": 14,
-    "activity": "steady"
+    "stars": 3145,
+    "forks": 146,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "v2.1.3",
+    "weeklyTrend": 695,
+    "activity": "active"
   },
   "accentColor": "#0F172A",
   "addedAt": "2026-11-30",

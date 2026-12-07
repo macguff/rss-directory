@@ -47,12 +47,12 @@
     "inoreader"
   ],
   "github": {
-    "stars": 5620,
-    "forks": 310,
-    "lastCommit": "2026-11-18",
-    "latestRelease": "v0.12.4",
-    "weeklyTrend": 38,
-    "activity": "active"
+    "stars": 7755,
+    "forks": 364,
+    "lastCommit": "2026-08-11",
+    "latestRelease": "0.16.2",
+    "weeklyTrend": 2135,
+    "activity": "steady"
   },
   "releases": [
     {

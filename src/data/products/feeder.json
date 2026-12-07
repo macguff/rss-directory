@@ -81,5 +81,13 @@
         "仅支持 Android"
       ]
     }
+  },
+  "github": {
+    "stars": 3169,
+    "forks": 237,
+    "lastCommit": "2026-12-06",
+    "latestRelease": "2.26.0",
+    "weeklyTrend": 0,
+    "activity": "active"
   }
 }

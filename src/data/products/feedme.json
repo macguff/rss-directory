@@ -60,12 +60,12 @@
     "feedflow"
   ],
   "github": {
-    "stars": 1180,
-    "forks": 48,
-    "lastCommit": "2026-11-15",
-    "latestRelease": "4.6.0",
+    "stars": 360,
+    "forks": 9,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "4.13.2",
     "weeklyTrend": 8,
-    "activity": "steady"
+    "activity": "active"
   },
   "accentColor": "#0284C7",
   "addedAt": "2026-12-01",

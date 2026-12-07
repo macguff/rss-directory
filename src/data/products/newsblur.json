@@ -51,10 +51,11 @@
     "freshrss"
   ],
   "github": {
-    "stars": 7450,
-    "forks": 920,
-    "lastCommit": "2026-12-02",
-    "weeklyTrend": 21,
+    "stars": 7714,
+    "forks": 1055,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "v0.2.2",
+    "weeklyTrend": 264,
     "activity": "active"
   },
   "releases": [

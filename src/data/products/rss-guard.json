@@ -63,10 +63,10 @@
     "liferea"
   ],
   "github": {
-    "stars": 3420,
-    "forks": 295,
-    "lastCommit": "2026-12-04",
-    "latestRelease": "4.8.1",
+    "stars": 2865,
+    "forks": 174,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "5.3.0",
     "weeklyTrend": 22,
     "activity": "active"
   },

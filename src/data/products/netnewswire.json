@@ -56,11 +56,11 @@
     "feeeed"
   ],
   "github": {
-    "stars": 9240,
-    "forks": 612,
-    "lastCommit": "2026-11-28",
-    "latestRelease": "v6.2.1",
-    "weeklyTrend": 42,
+    "stars": 10602,
+    "forks": 801,
+    "lastCommit": "2026-12-06",
+    "latestRelease": "iOS-7.3.1-7244",
+    "weeklyTrend": 1362,
     "activity": "active"
   },
   "releases": [

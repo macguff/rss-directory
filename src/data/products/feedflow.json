@@ -61,10 +61,10 @@
     "readyou"
   ],
   "github": {
-    "stars": 1920,
-    "forks": 112,
-    "lastCommit": "2026-12-05",
-    "latestRelease": "1.10.2",
+    "stars": 1411,
+    "forks": 82,
+    "lastCommit": "2026-12-06",
+    "latestRelease": "1.22.0-all",
     "weeklyTrend": 36,
     "activity": "active"
   },
