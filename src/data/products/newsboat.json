@@ -1,0 +1,107 @@
+{
+  "name": "Newsboat",
+  "tagline": "Iconic keyboard-driven terminal (TUI) RSS/Atom reader for Linux & macOS.",
+  "description": "Newsboat is the gold-standard terminal RSS/Atom feed reader for developers and Vim enthusiasts. Written in C++ and Rust, it launches instantly in any terminal, supports Podboat for podcasts, and syncs with FreshRSS, Miniflux, Feedbin, Inoreader, TT-RSS, and Nextcloud News.",
+  "category": "reader",
+  "website": "https://newsboat.org/",
+  "repo": "newsboat/newsboat",
+  "platforms": [
+    "Linux",
+    "macOS",
+    "CLI"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Tiny Tiny RSS",
+    "Nextcloud News",
+    "BazQux",
+    "NewsBlur",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Vim keybindings",
+    "Zero mouse needed",
+    "Macro & filter language",
+    "Podboat podcast downloader",
+    "Scriptable hooks"
+  ],
+  "highlights": [
+    "Blazing-fast terminal workflow with full Vim-style keybindings and macros",
+    "Native sync support for FreshRSS, Miniflux, Feedbin, Inoreader, TT-RSS, and Nextcloud News",
+    "Pairs with any terminal browser or external full-text extractor via hooks"
+  ],
+  "tradeoffs": [
+    "Terminal-only text interface (no inline images by default)",
+    "Configured via plaintext dotfiles"
+  ],
+  "alternatives": [
+    "miniflux",
+    "newsflash",
+    "rss-guard",
+    "liferea"
+  ],
+  "github": {
+    "stars": 4480,
+    "forks": 410,
+    "lastCommit": "2026-12-03",
+    "latestRelease": "r2.37",
+    "weeklyTrend": 26,
+    "activity": "active"
+  },
+  "accentColor": "#334155",
+  "addedAt": "2026-12-02",
+  "releases": [
+    {
+      "version": "r2.37",
+      "date": "2026-12-03",
+      "summary": "Latest release of Newsboat with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/newsboat.webp",
+  "screenshots": [
+    {
+      "url": "/previews/newsboat.webp",
+      "caption": "Newsboat interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "开发者与 Vim 爱好者钟爱的经典终端（TUI）RSS 阅读器。",
+      "description": "Newsboat 是 Linux 与 macOS 终端下最具代表性的开源 RSS/Atom 阅读器，全键盘极速操作，自带播客下载工具 Podboat，并原生支持同步 FreshRSS、Miniflux、Feedbin、Inoreader 与 TT-RSS。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "纯终端毫秒级响应，支持完整 Vim 键位、宏与过滤表达式",
+        "原生兼容 FreshRSS、Miniflux、Feedbin、TT-RSS 与 Nextcloud News",
+        "可通过脚本钩子对接任意阅读工具与外部浏览器"
+      ],
+      "tradeoffs": [
+        "纯文字终端界面，默认不显示正文配图",
+        "通过纯文本配置文件管理，有一定上手门槛"
+      ]
+    }
+  }
+}

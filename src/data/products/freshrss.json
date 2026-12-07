@@ -1,0 +1,133 @@
+{
+  "name": "FreshRSS",
+  "tagline": "Fast, lightweight, and extensible self-hosted RSS aggregator.",
+  "description": "FreshRSS is the gold standard for self-hosted RSS infrastructure. Written in PHP with minimal memory overhead (runs smoothly on a Raspberry Pi), it supports hundreds of thousands of articles, WebSub real-time updates, XPath scraping for sites without feeds, multi-user accounts, and both Google Reader API and Fever API for native mobile clients.",
+  "category": "self-hosted",
+  "website": "https://freshrss.org/",
+  "repo": "FreshRSS/FreshRSS",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Self-hosted)",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "WebSub"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Google Reader API",
+    "Fever API"
+  ],
+  "features": [
+    "Multi-user",
+    "XPath / CSS scraping",
+    "Rules & filters",
+    "Extensions ecosystem",
+    "Docker ready",
+    "WebSub push updates"
+  ],
+  "highlights": [
+    "Broadest third-party mobile client compatibility via Google Reader & Fever APIs",
+    "Built-in HTML/XPath scraping turns almost any webpage into an RSS feed",
+    "Low resource footprint—runs effortlessly in Docker or on low-power servers"
+  ],
+  "tradeoffs": [
+    "Web UI feels utilitarian compared to polished native apps",
+    "Requires self-hosting or a managed hosting provider"
+  ],
+  "alternatives": [
+    "miniflux",
+    "tt-rss",
+    "commafeed",
+    "feedbin"
+  ],
+  "github": {
+    "stars": 11480,
+    "forks": 965,
+    "lastCommit": "2026-12-03",
+    "latestRelease": "1.25.0",
+    "weeklyTrend": 74,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "1.25.0",
+      "date": "2026-11-12",
+      "summary": "Faster SQLite/PostgreSQL indexing, improved JSON Feed 1.1 parsing, and stricter OIDC auth support."
+    },
+    {
+      "version": "1.24.3",
+      "date": "2026-08-24",
+      "summary": "Security hardening and Google Reader API batch-mark optimization."
+    }
+  ],
+  "accentColor": "#0284C7",
+  "icon": "/icons/freshrss.webp",
+  "screenshots": [
+    {
+      "url": "/previews/freshrss.webp",
+      "label": "Light · Dashboard",
+      "labelZh": "浅色主界面",
+      "caption": "Self-hosted FreshRSS web dashboard in clean Light mode",
+      "captionZh": "FreshRSS 自托管网页端浅色主界面",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/freshrss-dark.webp",
+      "caption": "Native dark theme for late-night self-hosted feed triage",
+      "captionZh": "FreshRSS 原生深色主题，支持分类树与快捷键筛选",
+      "label": "Dark Mode",
+      "labelZh": "深色模式",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-01",
+  "i18n": {
+    "zh": {
+      "tagline": "轻量高速、扩展性极强的自托管 RSS 聚合服务端。",
+      "description": "FreshRSS 是目前自托管 RSS 领域的事实标准。基于轻量 PHP 架构，在树莓派或低配 VPS 上也能流畅承载数十万篇文章；内置 WebSub 实时推送、XPath/CSS 网页抓源、多用户管理，并同时提供 Google Reader API 与 Fever API，几乎兼容所有主流原生客户端。",
+      "priceDetail": "免费开源（自托管部署）",
+      "highlights": [
+        "通过 Google Reader API 与 Fever API 拥有最广泛的第三方移动客户端生态",
+        "内置 XPath / CSS 选择器，可将没有 RSS 的网页直接转为订阅源",
+        "资源占用极低，Docker 一键部署，树莓派亦可长期稳定运行"
+      ],
+      "tradeoffs": [
+        "自带 Web 界面偏实用主义，视觉精致度不如原生客户端",
+        "需要自行部署维护，或使用第三方托管实例"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "128 MB (SQLite) / 384 MB (w/ PG)",
+    "minRamZh": "128 MB（SQLite）/ 384 MB（含 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite, PostgreSQL, or MySQL",
+    "databaseZh": "SQLite（默认）、PostgreSQL 或 MySQL",
+    "runtime": "PHP 8.1+ (Apache/Nginx)",
+    "docker": true,
+    "arm64": true,
+    "note": "SQLite easily handles 100k+ articles for 1–2 users; switch to PG/MySQL for multi-user.",
+    "noteZh": "单人/双人用内置 SQLite 即可轻松扛数万文章；多用户建议配 PG/MySQL。"
+  }
+}

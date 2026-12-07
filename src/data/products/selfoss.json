@@ -1,0 +1,110 @@
+{
+  "name": "selfoss",
+  "tagline": "Multipurpose self-hosted RSS reader, live stream, and mashup aggregator.",
+  "description": "selfoss is a flexible, open-source PHP self-hosted aggregator that merges RSS/Atom feeds with custom plugins (\"spouts\") for social networks, podcasts, and web scrapers in one responsive stream.",
+  "category": "self-hosted",
+  "website": "https://selfoss.aditu.de/",
+  "repo": "fossar/selfoss",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "128 MB (SQLite) / 384 MB (w/ PG)",
+    "minRamZh": "128 MB（SQLite）/ 384 MB（含 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite, MySQL, or PostgreSQL",
+    "databaseZh": "SQLite、MySQL 或 PostgreSQL",
+    "runtime": "PHP 8.1+",
+    "docker": true,
+    "arm64": true,
+    "note": "Runs on shared PHP hosting or tiny SQLite Docker containers.",
+    "noteZh": "支持传统 PHP 虚拟主机或轻量 SQLite 容器部署。"
+  },
+  "features": [
+    "Custom spouts plugins",
+    "SQLite / MySQL / Postgres",
+    "Tags & color coding",
+    "Responsive web UI",
+    "REST API"
+  ],
+  "highlights": [
+    "Extensible \"spouts\" plugin system pulls non-RSS sources into your feed stream",
+    "Runs on cheap shared PHP hosting or Docker with SQLite/PostgreSQL",
+    "Clean tag-based organization and responsive PWA web app"
+  ],
+  "tradeoffs": [
+    "No Google Reader or Fever API for mainstream iOS apps",
+    "Smaller mobile client ecosystem than FreshRSS"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "tt-rss",
+    "commafeed"
+  ],
+  "github": {
+    "stars": 3040,
+    "forks": 490,
+    "lastCommit": "2026-11-12",
+    "latestRelease": "2.20",
+    "weeklyTrend": 9,
+    "activity": "steady"
+  },
+  "accentColor": "#0D9488",
+  "addedAt": "2026-11-11",
+  "releases": [
+    {
+      "version": "2.20",
+      "date": "2026-11-12",
+      "summary": "Latest release of selfoss with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/selfoss.webp",
+  "screenshots": [
+    {
+      "url": "/previews/selfoss.svg",
+      "caption": "selfoss interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "支持插件聚合多源信息流的自托管 PHP 阅读器。",
+      "description": "selfoss 是一款轻量灵活的开源 PHP 自托管聚合器，除了标准 RSS/Atom，还可通过 Spouts 插件聚合多种第三方信息流，支持 SQLite/MySQL/PostgreSQL 部署。",
+      "priceDetail": "完全免费且 GPL-3.0 开源",
+      "highlights": [
+        "独特的 Spouts 插件系统，可把非 RSS 来源统一纳入订阅流",
+        "对虚拟主机与 Docker 均友好，支持 SQLite",
+        "支持彩色标签分类与响应式 PWA 移动网页"
+      ],
+      "tradeoffs": [
+        "不支持 Google Reader / Fever API",
+        "第三方移动客户端生态小于 FreshRSS"
+      ]
+    }
+  }
+}

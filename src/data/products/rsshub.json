@@ -1,0 +1,114 @@
+{
+  "name": "RSSHub",
+  "tagline": "Open-source feed generator that turns almost any website into RSS.",
+  "description": "RSSHub is the backbone of the modern open RSS ecosystem. With thousands of community-maintained routes, it generates clean RSS, Atom, and JSON Feeds for social networks, newsletters, podcasts, GitHub repos, academic journals, and websites that dropped native RSS support.",
+  "category": "tool",
+  "website": "https://docs.rsshub.app/",
+  "repo": "DIYgod/RSSHub",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Self-hosted)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "features": [
+    "5,000+ community routes",
+    "Full-text extraction",
+    "Parameter filtering",
+    "Docker ready",
+    "Browser extension",
+    "JSON Feed output"
+  ],
+  "highlights": [
+    "Unlocks RSS feeds for social platforms, developer tools, and sites without native feeds",
+    "Pairs directly with FreshRSS, Miniflux, Reeder, NetNewsWire, or Folo",
+    "Vibrant open-source community maintaining thousands of live adapters"
+  ],
+  "tradeoffs": [
+    "Not a reader itself—pairs with an RSS client or self-hosted aggregator",
+    "Some third-party platform routes require cookies or periodic maintenance"
+  ],
+  "alternatives": [
+    "freshrss",
+    "inoreader",
+    "folo"
+  ],
+  "github": {
+    "stars": 36400,
+    "forks": 8150,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "v1.0.0",
+    "weeklyTrend": 190,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "2026.12",
+      "date": "2026-12-01",
+      "summary": "Added new AT Protocol & ActivityPub bridge routes and reduced headless memory overhead."
+    }
+  ],
+  "accentColor": "#F59E0B",
+  "icon": "/icons/rsshub.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rsshub.webp",
+      "caption": "Route explorer generating instant RSS, Atom, and JSON Feeds for the open web",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-10-10",
+  "i18n": {
+    "zh": {
+      "tagline": "万物皆可 RSS——开源社区驱动的万能订阅源生成器。",
+      "description": "RSSHub 是现代开放 RSS 生态的底层基础设施，汇集数千条社区维护的路由规则，可将社交媒体、播客、GitHub 仓库、学术期刊及未提供原生 RSS 的网站即时转换为标准 RSS、Atom 或 JSON Feed。",
+      "priceDetail": "完全免费且 MIT 开源（自托管）",
+      "highlights": [
+        "让绝大多数不再提供原生 RSS 的主流网站与社交平台重新可订阅",
+        "可无缝配合 FreshRSS、Miniflux、Reeder、NetNewsWire 或 Folo 使用",
+        "开源社区极其活跃，覆盖数千个现成站点适配器"
+      ],
+      "tradeoffs": [
+        "本身是源生成中间件而非阅读器，需要配合客户端或自托管服务端使用",
+        "部分第三方平台路由依赖 Cookie 或需随目标站改版维护"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "512 MB (core) / 1.5 GB (Puppeteer)",
+    "minRamZh": "512 MB（核心）/ 1.5 GB（含 Puppeteer）",
+    "minCpu": "1–2 vCPU",
+    "database": "Optional Redis (cache)",
+    "databaseZh": "可选 Redis（推荐做缓存）",
+    "runtime": "Node.js (+ optional Browserless)",
+    "docker": true,
+    "arm64": true,
+    "note": "Core routes run within 512 MB; Chromium/Puppeteer anti-bot routes need 1.5 GB+.",
+    "noteZh": "常规路由约 512 MB，启用 Chromium/Puppeteer 反爬路由需预留 1.5–2 GB。"
+  }
+}

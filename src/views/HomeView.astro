@@ -1,0 +1,740 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { categoryLabel, getAllProducts } from '../lib/products';
+import { getLocalizedCollections } from '../lib/collections';
+import { localePath, UI, type Locale } from '../lib/i18n';
+import { PLATFORMS, PROTOCOLS, SYNC_BACKENDS } from '../content.config';
+import siteHealth from '../data/site-health.json';
+import { buildItemListJsonLd, buildWebsiteJsonLd } from '../lib/seo';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const products = await getAllProducts(locale);
+const collections = getLocalizedCollections(locale);
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rss.ibn5100.de';
+const homeJsonLd = [
+  buildWebsiteJsonLd(siteOrigin, locale),
+  buildItemListJsonLd(
+    locale === 'zh' ? 'RSS Directory 精选产品目录' : 'RSS Directory Curated Catalog',
+    products,
+    siteOrigin,
+    locale
+  ),
+];
+
+const openSourceCount = products.filter((p) => p.openSource).length;
+const selfHostedCount = products.filter((p) => p.platforms.includes('Self-hosted')).length;
+const iosCount = products.filter((p) => p.platforms.includes('iOS')).length;
+const androidCount = products.filter((p) => p.platforms.includes('Android')).length;
+const macCount = products.filter((p) => p.platforms.includes('macOS')).length;
+const freshrssClientCount = products.filter(
+  (p) => p.category === 'reader' && p.syncBackends.includes('FreshRSS')
+).length;
+
+const recentEntries = [...products]
+  .sort((a, b) => b.addedAt.localeCompare(a.addedAt))
+  .slice(0, 4);
+
+const baseHomePath = localePath('/', locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={locale === 'zh' ? 'RSS Directory — 回归开放网络阅读，选对你的 RSS 工具' : 'RSS Directory — Read the Open Web'}
+  description={t.hero.lede}
+  activeNav="discover"
+  jsonLd={homeJsonLd}
+>
+  <!-- Editorial Masthead Hero -->
+  <section class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-10 pb-8 sm:pt-12 sm:pb-10">
+    <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1.75fr)_minmax(180px,0.45fr)] gap-8 lg:gap-10 items-end">
+      <div>
+        <h1
+          class:list={[
+            'font-display font-extrabold text-[var(--ink)]',
+            locale === 'zh'
+              ? 'text-[clamp(2.25rem,4.4vw,3.65rem)] leading-[1.12] tracking-[-0.02em]'
+              : 'uppercase text-[clamp(2.75rem,5.5vw,4.7rem)] leading-[0.93] tracking-[-0.032em]',
+          ]}
+        >
+          {t.hero.line1}
+          <span
+            class:list={[
+              'block text-[var(--accent)]',
+              locale === 'zh' ? 'mt-1.5 text-[0.94em]' : 'text-[0.84em] mt-[0.12em]',
+            ]}
+          >
+            {t.hero.line2}
+          </span>
+        </h1>
+
+        <p class="mt-5 text-[1rem] leading-[1.62] text-[var(--ink-soft)] max-w-[66ch]">
+          {t.hero.lede}
+        </p>
+
+        <!-- Hairline-separated inline tabular stats + live link check -->
+        <div class="mt-6 pt-4 border-t border-[var(--line)] flex flex-wrap items-baseline gap-x-7 gap-y-2 tabular">
+          <div class="text-[0.8rem] text-[var(--ink-soft)]">
+            <strong class="text-[1rem] font-semibold text-[var(--ink)] mr-1">{products.length}</strong>
+            {t.hero.stats.apps}
+          </div>
+          <div class="text-[0.8rem] text-[var(--ink-soft)]">
+            <strong class="text-[1rem] font-semibold text-[var(--ink)] mr-1">{openSourceCount}</strong>
+            {t.hero.stats.openSource}
+          </div>
+          <div class="text-[0.8rem] text-[var(--ink-soft)]">
+            <strong class="text-[1rem] font-semibold text-[var(--ink)] mr-1">{freshrssClientCount}</strong>
+            {t.hero.stats.freshrss}
+          </div>
+          <div class="text-[0.8rem] text-[var(--ink-soft)]" title={`Last automated HTTP check: ${siteHealth.checkedAt}`}>
+            <strong class="text-[1rem] font-semibold text-[var(--chip-os)] mr-1">
+              {siteHealth.healthy}/{siteHealth.total}
+            </strong>
+            {t.hero.stats.linksVerified} ({siteHealth.checkedAt})
+          </div>
+        </div>
+      </div>
+
+      <!-- Architectural RSS Mark -->
+      <div class="hidden lg:flex justify-end items-end pb-1">
+        <svg class="w-[196px] h-[196px] text-[var(--accent)]" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+          <circle cx="22" cy="98" r="15" />
+          <path d="M7 49v21c22.6 0 41 18.4 41 41h21C69 76.8 41.2 49 7 49Z" />
+          <path d="M7 7v21c45.8 0 83 37.2 83 83h21C111 53.6 64.4 7 7 7Z" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Two-Column Directory Layout -->
+  <section class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-2 pb-12" data-home-base={baseHomePath}>
+    <div class="grid grid-cols-1 lg:grid-cols-[238px_minmax(0,1fr)] gap-10 lg:gap-12 items-start">
+      <!-- Sticky Left Filter & Index Rail -->
+      <aside class="lg:sticky lg:top-6 lg:max-h-[calc(100vh-3rem)] lg:overflow-y-auto no-scrollbar rule-heavy pt-3.5 pr-1">
+        <div class="flex items-baseline justify-between mb-2">
+          <h2 class="font-display font-bold uppercase text-[1.25rem] tracking-[0.01em] text-[var(--ink)]">
+            {t.filters.title}
+          </h2>
+          <button
+            id="filter-reset"
+            type="button"
+            class="hidden text-[0.76rem] font-semibold text-[var(--accent)] hover:underline cursor-pointer"
+          >
+            {t.filters.reset}
+          </button>
+        </div>
+
+        <div id="quick-pills" class="divide-y divide-[var(--line)] border-b border-[var(--line)] mb-5">
+          {[
+            ['all', t.filters.allTools, products.length],
+            ['iOS', t.filters.iosReaders, iosCount],
+            ['Android', t.filters.androidReaders, androidCount],
+            ['macOS', t.filters.macApps, macCount],
+            ['Self-hosted', t.filters.selfHosted, selfHostedCount],
+            ['open-source', t.filters.openSource, openSourceCount],
+          ].map(([key, label, count]) => (
+            <button
+              type="button"
+              data-quick={key}
+              class="quick-pill w-full py-2.5 flex items-center justify-between text-left text-[0.84rem] text-[var(--ink-soft)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+            >
+              <span class="quick-pill-label">{label}</span>
+              <span class="tabular text-[0.76rem] opacity-75">{count}</span>
+            </button>
+          ))}
+        </div>
+
+        <div class="space-y-3.5">
+          <div>
+            <label for="filter-search" class="block text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-1">
+              {t.filters.keyword}
+            </label>
+            <input
+              id="filter-search"
+              type="search"
+              placeholder={t.filters.keywordPlaceholder}
+              class="ed-input w-full h-9 px-2.5"
+            />
+          </div>
+
+          <div>
+            <label for="filter-platform" class="block text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-1">
+              {t.filters.platform}
+            </label>
+            <select id="filter-platform" class="ed-input w-full h-9 px-2">
+              <option value="">{t.filters.anyPlatform}</option>
+              {PLATFORMS.map((pl) => <option value={pl}>{pl}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-sync" class="block text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-1">
+              {t.filters.syncBackend}
+            </label>
+            <select id="filter-sync" class="ed-input w-full h-9 px-2">
+              <option value="">{t.filters.anySync}</option>
+              {SYNC_BACKENDS.map((sb) => <option value={sb}>{sb}</option>)}
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-pricing" class="block text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-1">
+              {t.filters.pricing}
+            </label>
+            <select id="filter-pricing" class="ed-input w-full h-9 px-2">
+              <option value="">{t.filters.anyPricing}</option>
+              <option value="free">{t.pricing.free}</option>
+              <option value="one-time">{t.pricing['one-time']}</option>
+              <option value="freemium">{t.pricing.freemium}</option>
+              <option value="subscription">{t.pricing.subscription}</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="filter-protocol" class="block text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-1">
+              {t.filters.protocol}
+            </label>
+            <select id="filter-protocol" class="ed-input w-full h-9 px-2">
+              <option value="">{t.filters.anyProtocol}</option>
+              {PROTOCOLS.map((pr) => <option value={pr}>{pr}</option>)}
+            </select>
+          </div>
+
+          <div class="pt-1 space-y-2 border-t border-[var(--line)]">
+            <label class="flex items-center gap-2 pt-2 text-[0.82rem] text-[var(--ink)] cursor-pointer select-none">
+              <input id="filter-native" type="checkbox" class="accent-[var(--accent)]" />
+              <span>{t.filters.nativeOnly}</span>
+            </label>
+            <label class="flex items-center gap-2 text-[0.82rem] text-[var(--ink)] cursor-pointer select-none">
+              <input id="filter-opensource" type="checkbox" class="accent-[var(--accent)]" />
+              <span>{t.filters.openSourceOnly}</span>
+            </label>
+          </div>
+
+          <!-- Deep Sync & Reading Capabilities Filters -->
+          <div class="pt-3 border-t border-[var(--line)]">
+            <h3 class="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-2">
+              {t.compat.title}
+            </h3>
+            <div class="space-y-1.5 text-[0.8rem]">
+              <label class="flex items-center gap-2 text-[var(--ink)] cursor-pointer select-none">
+                <input id="filter-greader" type="checkbox" class="accent-[var(--accent)]" />
+                <span>{t.compat.googleReaderApi}</span>
+              </label>
+              <label class="flex items-center gap-2 text-[var(--ink)] cursor-pointer select-none">
+                <input id="filter-fever" type="checkbox" class="accent-[var(--accent)]" />
+                <span>{t.compat.feverApi}</span>
+              </label>
+              <label class="flex items-center gap-2 text-[var(--ink)] cursor-pointer select-none">
+                <input id="filter-twoway" type="checkbox" class="accent-[var(--accent)]" />
+                <span>{t.compat.twoWayTags}</span>
+              </label>
+              <label class="flex items-center gap-2 text-[var(--ink)] cursor-pointer select-none">
+                <input id="filter-offline" type="checkbox" class="accent-[var(--accent)]" />
+                <span>{t.compat.offlineFullText}</span>
+              </label>
+              <label class="flex items-center gap-2 text-[var(--ink)] cursor-pointer select-none">
+                <input id="filter-push" type="checkbox" class="accent-[var(--accent)]" />
+                <span>{t.compat.pushNotifications}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-[var(--line)] pb-4">
+          <h3 class="text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-2.5">
+            {t.filters.smartPresets}
+          </h3>
+          <div class="space-y-2 text-[0.8rem]">
+            <button
+              type="button"
+              data-preset='{"platform":"iOS","sync":"FreshRSS","native":true,"pricing":"one-time"}'
+              class="block text-left text-[var(--accent-deep)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer leading-snug"
+            >
+              {t.filters.preset1}
+            </button>
+            <button
+              type="button"
+              data-preset='{"sync":"FreshRSS","twoway":true,"offline":true}'
+              class="block text-left text-[var(--accent-deep)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer leading-snug"
+            >
+              {t.filters.preset5}
+            </button>
+            <button
+              type="button"
+              data-preset='{"platform":"Android","sync":"FreshRSS","opensource":true}'
+              class="block text-left text-[var(--ink-soft)] hover:text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer leading-snug"
+            >
+              {t.filters.preset2}
+            </button>
+            <button
+              type="button"
+              data-preset='{"platform":"Self-hosted","opensource":true}'
+              class="block text-left text-[var(--ink-soft)] hover:text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer leading-snug"
+            >
+              {t.filters.preset3}
+            </button>
+            <button
+              type="button"
+              data-preset='{"protocol":"ActivityPub"}'
+              class="block text-left text-[var(--ink-soft)] hover:text-[var(--ink)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer leading-snug"
+            >
+              {t.filters.preset4}
+            </button>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Right Main Catalog Column -->
+      <div class="min-w-0">
+        <!-- Editorial "What's New" Strip (inspired by RSS Universe) -->
+        <section class="mb-10">
+          <div class="rule-heavy pt-3 pb-3 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(180px,0.75fr)] gap-3 items-baseline border-b border-[var(--line)]">
+            <h2 class="font-display font-bold text-[1.55rem] leading-[1.05] tracking-[-0.015em] text-[var(--ink)]">
+              {t.whatsNew.title}
+            </h2>
+            <p class="text-[0.78rem] text-[var(--ink-soft)] sm:text-right">
+              {t.whatsNew.subtitle}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-6 divide-y sm:divide-y-0 border-b border-[var(--line)]">
+            {recentEntries.map((item) => (
+              <a
+                href={localePath(`/readers/${item.slug}`, locale)}
+                class="group py-3.5 flex flex-col justify-between gap-1 hover:bg-[var(--bg-soft)]/40 transition-colors"
+              >
+                <div class="flex items-baseline justify-between gap-2">
+                  <span class="font-display font-bold text-[1.06rem] text-[var(--ink)] group-hover:text-[var(--accent)] truncate">
+                    {item.name}
+                  </span>
+                  <time class="text-[0.72rem] font-mono-ed text-[var(--ink-soft)] tabular shrink-0">
+                    {item.addedAt.slice(5)}
+                  </time>
+                </div>
+                <div class="text-[0.76rem] text-[var(--ink-soft)] truncate">
+                  {categoryLabel(item.category, locale)} · {item.platforms.slice(0, 2).join(' / ')}
+                </div>
+              </a>
+            ))}
+          </div>
+        </section>
+
+        <!-- Main Catalog Header -->
+        <div class="rule-heavy pt-3 pb-5 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--line)]">
+          <div>
+            <h2 class="font-display font-bold text-[1.85rem] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
+              {t.home.sectionTitle}
+            </h2>
+            <p class="mt-1 text-[0.82rem] text-[var(--ink-soft)] tabular">
+              {t.home.showing} <strong id="result-count" class="text-[var(--ink)]">{products.length}</strong> {t.home.of} {products.length} {t.home.entries}
+            </p>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5">
+            <label for="filter-sort" class="sr-only">Sort products</label>
+            <select id="filter-sort" class="ed-input h-[34px] px-2.5 text-[0.8rem]">
+              <option value="featured">{t.filters.sortFeatured}</option>
+              <option value="stars">{t.filters.sortStars}</option>
+              <option value="name">{t.filters.sortName}</option>
+            </select>
+
+            <div class="inline-flex border border-[var(--ink)] rounded-[2px] overflow-hidden text-[0.76rem] font-semibold">
+              <button
+                type="button"
+                id="view-grid"
+                class="px-2.5 h-[32px] bg-[var(--ink)] text-[var(--bg)] cursor-pointer"
+                aria-pressed="true"
+              >
+                {t.filters.visualGrid}
+              </button>
+              <button
+                type="button"
+                id="view-list"
+                class="px-2.5 h-[32px] bg-transparent text-[var(--ink)] hover:bg-[var(--bg-soft)] cursor-pointer"
+                aria-pressed="false"
+              >
+                {t.filters.indexList}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div
+          id="product-grid"
+          data-view="grid"
+          class="mt-6 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-7"
+        >
+          {products.map((product) => <ProductCard product={product} locale={locale} />)}
+        </div>
+
+        <div id="empty-state" class="hidden mt-8 py-12 border-y border-[var(--line)] text-center">
+          <p class="font-display font-bold text-[1.25rem] text-[var(--ink)]">{t.home.emptyTitle}</p>
+          <p class="mt-1 text-[0.86rem] text-[var(--ink-soft)]">{t.home.emptyDesc}</p>
+          <button id="empty-reset" type="button" class="ed-btn mt-4">
+            {t.filters.resetAll}
+          </button>
+        </div>
+
+        <!-- Curated Collections Editorial Block -->
+        <section class="mt-16">
+          <div class="rule-heavy pt-3 pb-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(180px,0.65fr)] gap-4 items-baseline border-b border-[var(--line)]">
+            <h2 class="font-display font-bold text-[1.8rem] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
+              {t.home.collectionsTitle}
+            </h2>
+            <p class="text-[0.8rem] text-[var(--ink-soft)] sm:text-right">
+              {t.home.collectionsDesc}
+              <a href={localePath('/collections', locale)} class="ed-link ml-1 font-semibold">
+                {t.home.allCollections} {collections.length} →
+              </a>
+            </p>
+          </div>
+
+          <div class="divide-y divide-[var(--line)]">
+            {collections.slice(0, 6).map((col) => {
+              const count = products.filter(col.filter).length;
+              return (
+                <a
+                  href={localePath(`/collections/${col.slug}`, locale)}
+                  class="group py-4 grid grid-cols-1 sm:grid-cols-[minmax(180px,0.75fr)_minmax(0,1.5fr)_auto] gap-x-6 gap-y-1 items-baseline hover:bg-[var(--bg-soft)]/50 transition-colors"
+                >
+                  <div>
+                    <div class="font-display font-bold text-[1.18rem] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                      {col.title}
+                    </div>
+                    <div class="ed-meta mt-0.5">
+                      <span class="ed-chip">{col.badge}</span>
+                      <span class="ed-chip tabular">{count} {t.collections.entries}</span>
+                    </div>
+                  </div>
+                  <p class="text-[0.86rem] text-[var(--ink-soft)] max-w-[60ch]">
+                    {col.description}
+                  </p>
+                  <span class="text-[0.8rem] font-semibold text-[var(--accent-deep)] group-hover:text-[var(--accent)] whitespace-nowrap">
+                    {t.home.open}
+                  </span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+
+        <!-- Popular Alternatives Editorial Block -->
+        <section class="mt-16">
+          <div class="rule-heavy pt-3 pb-4 grid grid-cols-1 sm:grid-cols-[minmax(0,1fr)_minmax(180px,0.65fr)] gap-4 items-baseline border-b border-[var(--line)]">
+            <h2 class="font-display font-bold text-[1.8rem] leading-[1.08] tracking-[-0.015em] text-[var(--ink)]">
+              {t.home.switchTitle}
+            </h2>
+            <p class="text-[0.8rem] text-[var(--ink-soft)] sm:text-right">
+              {t.home.switchDesc}
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 border-b border-[var(--line)]">
+            {['feedly', 'reeder', 'inoreader', 'freshrss', 'miniflux', 'folo'].map((slug) => {
+              const p = products.find((item) => item.slug === slug);
+              if (!p) return null;
+              return (
+                <a
+                  href={localePath(`/alternatives/${p.slug}`, locale)}
+                  class="group py-4 pr-4 border-t border-[var(--line)] flex items-center justify-between gap-3"
+                >
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    <img src={p.icon} alt="" class="w-6 h-6 rounded-[3px] shrink-0" />
+                    <span class="font-display font-bold text-[1.08rem] text-[var(--ink)] group-hover:text-[var(--accent)] truncate">
+                      {p.name} {t.home.alternativesSuffix}
+                    </span>
+                  </div>
+                  <span class="text-[0.8rem] text-[var(--ink-soft)] group-hover:text-[var(--accent)]">→</span>
+                </a>
+              );
+            })}
+          </div>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (() => {
+      const container = document.querySelector('[data-home-base]');
+      const homeBase = container?.getAttribute('data-home-base') || '/';
+      const searchEl = document.getElementById('filter-search');
+      const platformEl = document.getElementById('filter-platform');
+      const syncEl = document.getElementById('filter-sync');
+      const pricingEl = document.getElementById('filter-pricing');
+      const protocolEl = document.getElementById('filter-protocol');
+      const sortEl = document.getElementById('filter-sort');
+      const nativeEl = document.getElementById('filter-native');
+      const openSourceEl = document.getElementById('filter-opensource');
+      const greaderEl = document.getElementById('filter-greader');
+      const feverEl = document.getElementById('filter-fever');
+      const twowayEl = document.getElementById('filter-twoway');
+      const offlineEl = document.getElementById('filter-offline');
+      const pushEl = document.getElementById('filter-push');
+      const resetEl = document.getElementById('filter-reset');
+      const emptyResetEl = document.getElementById('empty-reset');
+      const countEl = document.getElementById('result-count');
+      const gridEl = document.getElementById('product-grid');
+      const emptyEl = document.getElementById('empty-state');
+      const quickPills = document.querySelectorAll('.quick-pill');
+      const viewGridBtn = document.getElementById('view-grid');
+      const viewListBtn = document.getElementById('view-list');
+
+      const cards = Array.from(document.querySelectorAll('[data-product-card]'));
+
+      function setView(mode) {
+        gridEl.setAttribute('data-view', mode);
+        localStorage.setItem('rssdir-view', mode);
+        const isGrid = mode === 'grid';
+        viewGridBtn.className = isGrid
+          ? 'px-2.5 h-[32px] bg-[var(--ink)] text-[var(--bg)] cursor-pointer'
+          : 'px-2.5 h-[32px] bg-transparent text-[var(--ink)] hover:bg-[var(--bg-soft)] cursor-pointer';
+        viewListBtn.className = !isGrid
+          ? 'px-2.5 h-[32px] bg-[var(--ink)] text-[var(--bg)] cursor-pointer'
+          : 'px-2.5 h-[32px] bg-transparent text-[var(--ink)] hover:bg-[var(--bg-soft)] cursor-pointer';
+        viewGridBtn.setAttribute('aria-pressed', String(isGrid));
+        viewListBtn.setAttribute('aria-pressed', String(!isGrid));
+      }
+
+      viewGridBtn?.addEventListener('click', () => {
+        setView('grid');
+        window.rssTrack?.('view_switch', { mode: 'grid' });
+      });
+      viewListBtn?.addEventListener('click', () => {
+        setView('list');
+        window.rssTrack?.('view_switch', { mode: 'list' });
+      });
+
+      if (localStorage.getItem('rssdir-view') === 'list') setView('list');
+
+      function updateQuickPillVisuals() {
+        const pl = platformEl.value;
+        const os = openSourceEl.checked;
+        const anyCompat =
+          greaderEl.checked || feverEl.checked || twowayEl.checked || offlineEl.checked || pushEl.checked;
+        let activeKey = 'all';
+        if (pl && !os && !syncEl.value && !pricingEl.value && !protocolEl.value && !nativeEl.checked && !anyCompat) {
+          activeKey = pl;
+        } else if (os && !pl && !syncEl.value && !pricingEl.value && !protocolEl.value && !nativeEl.checked && !anyCompat) {
+          activeKey = 'open-source';
+        } else if (pl || os || syncEl.value || pricingEl.value || protocolEl.value || nativeEl.checked || searchEl.value || anyCompat) {
+          activeKey = '';
+        }
+
+        quickPills.forEach((pill) => {
+          const isMatch = pill.getAttribute('data-quick') === activeKey;
+          const labelSpan = pill.querySelector('.quick-pill-label');
+          pill.classList.toggle('text-[var(--ink)]', isMatch);
+          pill.classList.toggle('font-semibold', isMatch);
+          pill.classList.toggle('text-[var(--ink-soft)]', !isMatch);
+          if (labelSpan) {
+            labelSpan.classList.toggle('underline', isMatch);
+            labelSpan.classList.toggle('decoration-[var(--accent)]', isMatch);
+            labelSpan.classList.toggle('decoration-2', isMatch);
+            labelSpan.classList.toggle('underline-offset-4', isMatch);
+          }
+        });
+      }
+
+      function applyFilters(syncUrl = true) {
+        const q = searchEl.value.trim().toLowerCase();
+        const platform = platformEl.value;
+        const sync = syncEl.value;
+        const pricing = pricingEl.value;
+        const protocol = protocolEl.value;
+        const nativeOnly = nativeEl.checked;
+        const openSourceOnly = openSourceEl.checked;
+        const needGReader = greaderEl.checked;
+        const needFever = feverEl.checked;
+        const needTwoway = twowayEl.checked;
+        const needOffline = offlineEl.checked;
+        const needPush = pushEl.checked;
+        const sort = sortEl.value;
+
+        let visible = 0;
+
+        cards.forEach((card) => {
+          const name = card.dataset.name || '';
+          const tagline = card.dataset.tagline || '';
+          const platforms = (card.dataset.platforms || '').split(',');
+          const syncs = (card.dataset.sync || '').split(',');
+          const protocols = (card.dataset.protocols || '').split(',');
+          const cardPricing = card.dataset.pricing || '';
+
+          const matchQ =
+            !q ||
+            name.includes(q) ||
+            tagline.includes(q) ||
+            platforms.some((x) => x.toLowerCase().includes(q)) ||
+            syncs.some((x) => x.toLowerCase().includes(q)) ||
+            protocols.some((x) => x.toLowerCase().includes(q));
+
+          const show =
+            matchQ &&
+            (!platform || platforms.includes(platform)) &&
+            (!sync || syncs.includes(sync)) &&
+            (!pricing || cardPricing === pricing) &&
+            (!protocol || protocols.includes(protocol)) &&
+            (!nativeOnly || card.dataset.native === 'true') &&
+            (!openSourceOnly || card.dataset.opensource === 'true') &&
+            (!needGReader || card.dataset.greader === 'true') &&
+            (!needFever || card.dataset.fever === 'true') &&
+            (!needTwoway || card.dataset.twoway === 'true') &&
+            (!needOffline || card.dataset.offline === 'true') &&
+            (!needPush || card.dataset.push === 'true');
+
+          card.classList.toggle('hidden', !show);
+          if (show) visible++;
+        });
+
+        const sorted = [...cards].sort((a, b) => {
+          if (sort === 'stars') return Number(b.dataset.stars) - Number(a.dataset.stars);
+          if (sort === 'name') return (a.dataset.name || '').localeCompare(b.dataset.name || '');
+          const fDiff = Number(b.dataset.featured) - Number(a.dataset.featured);
+          if (fDiff !== 0) return fDiff;
+          return Number(b.dataset.stars) - Number(a.dataset.stars);
+        });
+        sorted.forEach((el) => gridEl.appendChild(el));
+
+        countEl.textContent = String(visible);
+        emptyEl.classList.toggle('hidden', visible > 0);
+
+        const hasActive = Boolean(
+          q ||
+            platform ||
+            sync ||
+            pricing ||
+            protocol ||
+            nativeOnly ||
+            openSourceOnly ||
+            needGReader ||
+            needFever ||
+            needTwoway ||
+            needOffline ||
+            needPush
+        );
+        resetEl.classList.toggle('hidden', !hasActive);
+        updateQuickPillVisuals();
+
+        if (syncUrl) {
+          const params = new URLSearchParams();
+          if (q) params.set('q', q);
+          if (platform) params.set('platform', platform);
+          if (sync) params.set('sync', sync);
+          if (pricing) params.set('pricing', pricing);
+          if (protocol) params.set('protocol', protocol);
+          if (nativeOnly) params.set('native', '1');
+          if (openSourceOnly) params.set('oss', '1');
+          if (needGReader) params.set('greader', '1');
+          if (needFever) params.set('fever', '1');
+          if (needTwoway) params.set('twoway', '1');
+          if (needOffline) params.set('offline', '1');
+          if (needPush) params.set('push', '1');
+          if (sort && sort !== 'featured') params.set('sort', sort);
+          const qs = params.toString();
+          history.replaceState(null, '', qs ? `${homeBase}?${qs}` : homeBase);
+          if (qs) {
+            clearTimeout(window.__rssFilterTimer);
+            window.__rssFilterTimer = setTimeout(() => {
+              window.rssTrack?.('filter_apply', { query: qs, matches: visible });
+            }, 900);
+          }
+        }
+      }
+
+      function resetAll() {
+        searchEl.value = '';
+        platformEl.value = '';
+        syncEl.value = '';
+        pricingEl.value = '';
+        protocolEl.value = '';
+        sortEl.value = 'featured';
+        nativeEl.checked = false;
+        openSourceEl.checked = false;
+        greaderEl.checked = false;
+        feverEl.checked = false;
+        twowayEl.checked = false;
+        offlineEl.checked = false;
+        pushEl.checked = false;
+        applyFilters();
+      }
+
+      [
+        searchEl,
+        platformEl,
+        syncEl,
+        pricingEl,
+        protocolEl,
+        sortEl,
+        nativeEl,
+        openSourceEl,
+        greaderEl,
+        feverEl,
+        twowayEl,
+        offlineEl,
+        pushEl,
+      ].forEach((el) => {
+        el?.addEventListener('input', () => applyFilters());
+        el?.addEventListener('change', () => applyFilters());
+      });
+
+      resetEl?.addEventListener('click', resetAll);
+      emptyResetEl?.addEventListener('click', resetAll);
+
+      quickPills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const val = pill.getAttribute('data-quick');
+          resetAll();
+          if (val === 'open-source') {
+            openSourceEl.checked = true;
+          } else if (val && val !== 'all') {
+            platformEl.value = val;
+          }
+          applyFilters();
+        });
+      });
+
+      document.querySelectorAll('[data-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cfg = JSON.parse(btn.getAttribute('data-preset') || '{}');
+          resetAll();
+          if (cfg.platform) platformEl.value = cfg.platform;
+          if (cfg.sync) syncEl.value = cfg.sync;
+          if (cfg.pricing) pricingEl.value = cfg.pricing;
+          if (cfg.protocol) protocolEl.value = cfg.protocol;
+          if (cfg.native) nativeEl.checked = true;
+          if (cfg.opensource) openSourceEl.checked = true;
+          if (cfg.greader) greaderEl.checked = true;
+          if (cfg.fever) feverEl.checked = true;
+          if (cfg.twoway) twowayEl.checked = true;
+          if (cfg.offline) offlineEl.checked = true;
+          if (cfg.push) pushEl.checked = true;
+          applyFilters();
+        });
+      });
+
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('q')) searchEl.value = params.get('q');
+      if (params.get('platform')) platformEl.value = params.get('platform');
+      if (params.get('sync')) syncEl.value = params.get('sync');
+      if (params.get('pricing')) pricingEl.value = params.get('pricing');
+      if (params.get('protocol')) protocolEl.value = params.get('protocol');
+      if (params.get('native') === '1') nativeEl.checked = true;
+      if (params.get('oss') === '1') openSourceEl.checked = true;
+      if (params.get('greader') === '1') greaderEl.checked = true;
+      if (params.get('fever') === '1') feverEl.checked = true;
+      if (params.get('twoway') === '1') twowayEl.checked = true;
+      if (params.get('offline') === '1') offlineEl.checked = true;
+      if (params.get('push') === '1') pushEl.checked = true;
+      if (params.get('sort')) sortEl.value = params.get('sort');
+
+      applyFilters(false);
+    })();
+  </script>
+</BaseLayout>

@@ -1,0 +1,146 @@
+{
+  "name": "Feedbin",
+  "tagline": "Fast, clean, open-source hosted RSS service with newsletters & podcasts.",
+  "description": "Feedbin is a polished, privacy-respecting subscription RSS service whose entire server stack is open source. In addition to rock-solid RSS/Atom/JSON Feed syncing, Feedbin gives you a dedicated email address for newsletters, Twitter/Mastodon/YouTube feeds, full-text extraction, and universal API support across almost every native RSS client.",
+  "category": "service",
+  "website": "https://feedbin.com/",
+  "repo": "feedbin/feedbin",
+  "platforms": [
+    "Web",
+    "iOS",
+    "Self-hosted"
+  ],
+  "native": false,
+  "pricingModel": "subscription",
+  "priceDetail": "$5/month or $50/year (14-day free trial)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "Newsletter",
+    "ActivityPub"
+  ],
+  "syncBackends": [
+    "Feedbin"
+  ],
+  "features": [
+    "Newsletter inbox",
+    "Full-text extraction",
+    "Read-it-later",
+    "Podcasts & YouTube",
+    "Saved searches",
+    "Actions & filters"
+  ],
+  "highlights": [
+    "Widely supported sync backend across Reeder, NetNewsWire, Lire, Unread, and Capy Reader",
+    "Built-in email-to-RSS newsletters, read-it-later links, and clean web reader",
+    "Transparent indie business model with open-source codebase and zero ads"
+  ],
+  "tradeoffs": [
+    "No permanent free tier (paid subscription after trial)",
+    "Self-hosting Feedbin is more complex than FreshRSS or Miniflux"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "inoreader",
+    "feedly",
+    "newsblur"
+  ],
+  "github": {
+    "stars": 5120,
+    "forks": 640,
+    "lastCommit": "2026-12-01",
+    "weeklyTrend": 19,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "2026.10",
+      "date": "2026-10-18",
+      "summary": "Enhanced newsletter styling parser and improved Mastodon thread rendering."
+    }
+  ],
+  "accentColor": "#2563EB",
+  "icon": "/icons/feedbin.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedbin.webp",
+      "label": "Web Reader",
+      "labelZh": "网页主视图",
+      "caption": "Clean three-pane Feedbin web reader for websites and RSS feeds",
+      "captionZh": "Feedbin 经典三栏网页阅读界面",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/feedbin-newsletters.webp",
+      "caption": "Dedicated newsletter inbox keeping email subscriptions out of your mail client",
+      "captionZh": "原生邮件通讯收件箱，把 Newsletter 汇入 RSS 阅读流",
+      "label": "Newsletters",
+      "labelZh": "邮件通讯",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/feedbin-typography.webp",
+      "caption": "Refined editorial typography controls and full-screen reading mode",
+      "captionZh": "精细的字体、行距与沉浸式全屏阅读排版",
+      "label": "Typography",
+      "labelZh": "排版控制",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/feedbin-themes.webp",
+      "caption": "Switch smoothly between Day, Sunset, Dusk, and Midnight themes",
+      "captionZh": "支持浅色、暖纸、黄昏与午夜深色多种主题切换",
+      "label": "Dark & Sepia",
+      "labelZh": "多主题配色",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-10-07",
+  "i18n": {
+    "zh": {
+      "tagline": "清爽可靠的开源托管型 RSS 服务，一站式收容通讯与播客。",
+      "description": "Feedbin 是一家坚持独立运营、服务端代码完全开源的付费 RSS 云服务。除稳定高效的 RSS/Atom/JSON Feed 同步外，还提供专属邮箱订阅 Newsletter、稍后阅读、Mastodon/YouTube 订阅，并几乎被所有第三方原生客户端直接支持。",
+      "priceDetail": "$5/月 或 $50/年（14 天免费试用）",
+      "highlights": [
+        "几乎所有头部原生客户端（Reeder、NetNewsWire、Lire、Unread、Capy Reader）均原生支持",
+        "内置邮箱转 RSS（Newsletter）、稍后阅读与清爽的 Web 阅读界面",
+        "透明的独立商业模式、无广告且后端代码完全开源"
+      ],
+      "tradeoffs": [
+        "无永久免费档位（试用结束后需订阅）",
+        "自行部署其开源后端的复杂度高于 FreshRSS / Miniflux"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "deployment": {
+    "minRam": "2 GB (incl. PG + Redis + ES)",
+    "minRamZh": "2 GB（含 PG + Redis + ES）",
+    "minCpu": "2 vCPU",
+    "database": "PostgreSQL + Redis + Elasticsearch",
+    "databaseZh": "PostgreSQL + Redis + Elasticsearch",
+    "runtime": "Ruby on Rails + Sidekiq",
+    "docker": true,
+    "arm64": false,
+    "note": "SaaS-scale multi-service architecture; heavy for single-user self-hosting.",
+    "noteZh": "面向 SaaS 规模设计，依赖组件多，个人自托管维护门槛较高。"
+  }
+}

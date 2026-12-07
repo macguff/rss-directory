@@ -1,0 +1,95 @@
+{
+  "name": "ReadKit",
+  "tagline": "All-in-one native RSS and read-it-later client for Apple platforms.",
+  "description": "ReadKit brings RSS feeds and read-it-later services (Instapaper, Pocket, Wallabag, Pinboard) into one fast native app across macOS, iOS, and iPadOS. It syncs natively with FreshRSS, Miniflux, Feedbin, Feedly, Inoreader, BazQux, and Fever API with smart folders and full-text extraction.",
+  "category": "reader",
+  "website": "https://readkit.app/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free basic · One-time lifetime or subscription unlock",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Fever API",
+    "Google Reader API",
+    "BazQux",
+    "NewsBlur",
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Smart folders",
+    "Full-text extraction",
+    "Read-it-later sync",
+    "Multi-account",
+    "Keyboard shortcuts",
+    "Offline reading"
+  ],
+  "highlights": [
+    "Unifies FreshRSS/Miniflux feeds with Wallabag, Instapaper, and Pinboard in one app",
+    "Offers a lifetime one-time purchase option alongside subscription",
+    "Clean multi-pane Mac and iPad layout with powerful smart folders"
+  ],
+  "tradeoffs": [
+    "Apple ecosystem only",
+    "Multi-account sync requires the Pro unlock"
+  ],
+  "alternatives": [
+    "reeder",
+    "lire",
+    "netnewswire",
+    "fiery-feeds"
+  ],
+  "accentColor": "#2563EB",
+  "addedAt": "2026-12-03",
+  "releases": [],
+  "icon": "/icons/readkit.webp",
+  "screenshots": [
+    {
+      "url": "/previews/readkit.webp",
+      "caption": "ReadKit interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "集 RSS 与稍后阅读于一体的苹果端原生客户端。",
+      "description": "ReadKit 在 macOS、iOS 与 iPadOS 上将 RSS 订阅与稍后阅读服务（Wallabag、Instapaper、Pinboard 等）整合到同一原生界面中，全面支持 FreshRSS、Miniflux、Feedbin、Inoreader 与 BazQux 同步。",
+      "priceDetail": "基础免费 · 支持订阅或一次性买断终身版",
+      "highlights": [
+        "同一应用内打通 FreshRSS/Miniflux 与 Wallabag 等稍后阅读库",
+        "提供一次性买断选项，减少订阅负担",
+        "Mac 与 iPad 三栏布局高效利落，支持智能文件夹过滤"
+      ],
+      "tradeoffs": [
+        "仅限苹果平台",
+        "多账号同步需升级 Pro"
+      ]
+    }
+  }
+}

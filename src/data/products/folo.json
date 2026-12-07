@@ -1,0 +1,120 @@
+{
+  "name": "Folo",
+  "tagline": "A modern cross-platform information reader powered by RSSHub and AI.",
+  "description": "Folo (formerly Follow) is an ambitious next-generation information browser built by the team behind RSSHub. It organizes articles, social timelines, videos, podcasts, and images into dedicated visual layouts, with built-in AI summaries, translation, curated lists, and open-web discovery.",
+  "category": "reader",
+  "website": "https://folo.is/",
+  "repo": "RSSNext/Folo",
+  "platforms": [
+    "iOS",
+    "Android",
+    "macOS",
+    "Windows",
+    "Linux",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free core · Subscription for AI & power tiers",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "ActivityPub",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "features": [
+    "AI summaries",
+    "Inline translation",
+    "Video & Audio views",
+    "Social media view",
+    "Curated feed lists",
+    "RSSHub integration"
+  ],
+  "highlights": [
+    "Dedicated UI layouts tailored to Articles, Social, Pictures, Videos, and Audio",
+    "Deep native RSSHub integration makes following almost any platform effortless",
+    "Available across every desktop, web, and mobile platform with unified cloud sync"
+  ],
+  "tradeoffs": [
+    "Uses its own cloud backend (does not sync with FreshRSS or Miniflux)",
+    "Heavier footprint than pure native single-platform readers"
+  ],
+  "alternatives": [
+    "feedly",
+    "inoreader",
+    "reeder",
+    "feeeed",
+    "newsblur"
+  ],
+  "github": {
+    "stars": 28600,
+    "forks": 1420,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "v0.4.2",
+    "weeklyTrend": 215,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "v0.4.2",
+      "date": "2026-11-30",
+      "summary": "Faster mobile rendering, improved bilingual side-by-side translation, and custom AI prompts."
+    }
+  ],
+  "accentColor": "#FF5C00",
+  "icon": "/icons/folo.webp",
+  "screenshots": [
+    {
+      "url": "/previews/folo.webp",
+      "label": "Desktop · AI Hub",
+      "labelZh": "桌面端 AI 视图",
+      "caption": "Folo desktop information workspace with integrated AI assistant and feed tree",
+      "captionZh": "Folo 桌面端主界面与内置 AI 摘要助手",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/folo-views.webp",
+      "caption": "Dedicated views tailored to Articles, Social timelines, Images, Videos, and Audio",
+      "captionZh": "按文章、社交动态、图片、视频与音频分类的专属视图",
+      "label": "Multi-View Stream",
+      "labelZh": "多模态视图",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-10-02",
+  "i18n": {
+    "zh": {
+      "tagline": "由 RSSHub 团队打造的新一代跨平台 AI 信息浏览器。",
+      "description": "Folo（原名 Follow）面向现代多媒体信息消费重新设计了阅读器形态：按文章、社交媒体、图片、视频与音频提供专属视图，深度集成 RSSHub 路由、AI 摘要、双语对照翻译与社区精选列表，覆盖全平台。",
+      "priceDetail": "核心功能免费 · 高级 AI 与配额为订阅制",
+      "highlights": [
+        "针对文章、社交动态、图片、视频与播客分别提供专属视图排版",
+        "原生打通 RSSHub 生态，订阅各类主流平台几乎零门槛",
+        "覆盖 iOS、Android、macOS、Windows、Linux 与 Web 全端同步"
+      ],
+      "tradeoffs": [
+        "依赖自有云端同步，不支持对接 FreshRSS / Miniflux 等自托管后端",
+        "跨平台桌面端体积与内存占用高于纯原生阅读器"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "name": "Tapestry",
+  "tagline": "Open-web chronological timeline uniting RSS, Bluesky, Mastodon, and YouTube.",
+  "description": "Crafted by The Iconfactory, Tapestry weaves RSS, Atom, JSON Feed, Mastodon, Bluesky, Podcasts, and YouTube into one calm, strictly chronological iOS timeline. Its open connector architecture lets anyone write custom JavaScript plugins for new open-web sources.",
+  "category": "reader",
+  "website": "https://usetapestry.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free with ads · $19.99/yr or one-time lifetime unlock",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "ActivityPub",
+    "AT Protocol"
+  ],
+  "syncBackends": [
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Open JS connectors",
+    "Chronological timeline",
+    "Bluesky & Mastodon",
+    "Custom timelines",
+    "Mute filters",
+    "iCloud sync"
+  ],
+  "highlights": [
+    "Unites RSS with Bluesky (ATProto), Mastodon (ActivityPub), and YouTube cleanly",
+    "Extensible open-source connector SDK for building custom feed adapters",
+    "Polished native SwiftUI design by veteran indie studio The Iconfactory"
+  ],
+  "tradeoffs": [
+    "No FreshRSS or Miniflux backend sync",
+    "Designed as a unified timeline rather than traditional unread-folder RSS"
+  ],
+  "alternatives": [
+    "feeeed",
+    "reeder",
+    "folo",
+    "netnewswire"
+  ],
+  "accentColor": "#7C3AED",
+  "addedAt": "2026-12-05",
+  "ecosystem": "Open Web",
+  "releases": [],
+  "icon": "/icons/tapestry.webp",
+  "screenshots": [
+    {
+      "url": "/previews/tapestry.webp",
+      "caption": "Tapestry interface preview",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "将 RSS、Bluesky、Mastodon 与 YouTube 织入同一时间线的开放网络阅读器。",
+      "description": "由老牌独立团队 The Iconfactory 打造，Tapestry 将 RSS、Atom、JSON Feed、Mastodon、Bluesky 与 YouTube 汇入清爽的纯时间顺序流，并提供开放 JS 插件架构用于扩展任意信息源。",
+      "priceDetail": "免费版含广告 · 可订阅或一次性买断",
+      "highlights": [
+        "原生融合 RSS、ActivityPub（Mastodon）与 AT Protocol（Bluesky）",
+        "开放连接器 SDK，支持社区编写任意网站适配器",
+        "精致的原生 SwiftUI 体验，无推荐算法干扰"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS 或 Miniflux 同步",
+        "偏时间线形态而非传统未读文件夹管理"
+      ]
+    }
+  }
+}

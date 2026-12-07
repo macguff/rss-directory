@@ -1,0 +1,101 @@
+{
+  "name": "Liferea",
+  "tagline": "Veteran, dependable open-source GTK feed aggregator for Linux desktops.",
+  "description": "Liferea (Linux Feed Reader) has been a staple open-source desktop RSS/Atom reader on Linux for over two decades. It supports local feeds, Tiny Tiny RSS, FreshRSS, Miniflux, Reedah, and Google Reader API with plugins and offline reading.",
+  "category": "reader",
+  "website": "https://lzone.de/liferea/",
+  "repo": "lwindolf/liferea",
+  "platforms": [
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Tiny Tiny RSS",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Plugin ecosystem",
+    "Search folders",
+    "Offline reading",
+    "HTML5 reader",
+    "Desktop notifications"
+  ],
+  "highlights": [
+    "Battle-tested Linux desktop staple available in every distro repository",
+    "Supports FreshRSS, Tiny Tiny RSS, and Google Reader API out of the box",
+    "Extensible via Python plugins and saved search folders"
+  ],
+  "tradeoffs": [
+    "Classic GTK3 UI feels dated next to NewsFlash",
+    "Linux only"
+  ],
+  "alternatives": [
+    "newsflash",
+    "rss-guard",
+    "akregator",
+    "newsboat"
+  ],
+  "github": {
+    "stars": 1410,
+    "forks": 175,
+    "lastCommit": "2026-11-21",
+    "latestRelease": "v1.15.8",
+    "weeklyTrend": 7,
+    "activity": "active"
+  },
+  "accentColor": "#059669",
+  "addedAt": "2026-11-16",
+  "releases": [
+    {
+      "version": "v1.15.8",
+      "date": "2026-11-21",
+      "summary": "Latest release of Liferea with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/liferea.webp",
+  "screenshots": [
+    {
+      "url": "/previews/liferea.webp",
+      "caption": "Liferea interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "Linux 发行版经典常青的开源 GTK 聚合阅读器。",
+      "description": "Liferea 是 Linux 桌面端历经二十余年考验的开源 RSS/Atom 阅读器，几乎所有发行版仓库自带，支持本地源、FreshRSS、Miniflux 与 TT-RSS 同步以及 Python 插件扩展。",
+      "priceDetail": "完全免费且 GPL-2.0 开源",
+      "highlights": [
+        "几乎所有 Linux 发行版官方仓库开箱即装",
+        "内置支持 FreshRSS、Tiny Tiny RSS 与 Google Reader API",
+        "支持 Python 插件体系与自定义搜索文件夹"
+      ],
+      "tradeoffs": [
+        "界面偏经典 GTK 风格，不如 NewsFlash 现代",
+        "仅限 Linux"
+      ]
+    }
+  }
+}

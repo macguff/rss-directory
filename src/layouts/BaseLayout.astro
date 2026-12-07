@@ -1,0 +1,343 @@
+---
+import '../styles/global.css';
+import CompareDock from '../components/CompareDock.astro';
+import { localePath, switchLocalePath, UI, type Locale } from '../lib/i18n';
+import { absoluteAssetUrl } from '../lib/media';
+
+interface Props {
+  title: string;
+  description?: string;
+  activeNav?: 'discover' | 'collections' | 'compare' | 'search';
+  locale?: Locale;
+  ogImage?: string;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
+}
+
+const {
+  title,
+  description,
+  activeNav,
+  locale = 'en',
+  ogImage,
+  jsonLd,
+} = Astro.props;
+
+const t = UI[locale];
+const defaultDesc =
+  locale === 'zh'
+    ? '面向 RSS 阅读器、自托管服务端与开放协议工具的结构化产品发现平台，支持多维筛选与横向对比。'
+    : 'Discover RSS readers, self-hosted aggregators, and open-web tools with visual previews, structured filtering, and side-by-side comparisons.';
+
+const metaDesc = description ?? defaultDesc;
+const fullTitle = title.includes('RSS Directory') ? title : `${title} — RSS Directory`;
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rss.ibn5100.de';
+const currentPath = Astro.url.pathname;
+const enPath = switchLocalePath(currentPath, 'en');
+const zhPath = switchLocalePath(currentPath, 'zh');
+const canonicalUrl = `${siteOrigin}${currentPath}`;
+const enUrl = `${siteOrigin}${enPath}`;
+const zhUrl = `${siteOrigin}${zhPath}`;
+const resolvedOgImage = absoluteAssetUrl(ogImage ?? '/previews/reeder.webp', siteOrigin);
+
+const jsonLdList = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+
+const cfAnalyticsToken = import.meta.env.PUBLIC_CF_ANALYTICS_TOKEN;
+const umamiWebsiteId =
+  import.meta.env.PUBLIC_UMAMI_WEBSITE_ID ?? '36173a22-b1da-4d45-b662-8318cfe6f0c2';
+const umamiScriptUrl =
+  import.meta.env.PUBLIC_UMAMI_SCRIPT_URL ?? 'https://umami-ochre-two.vercel.app/common-utils';
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={metaDesc} />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1" />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="zh-Hans" href={zhUrl} />
+    <link rel="alternate" hreflang="x-default" href={enUrl} />
+    <link rel="alternate" type="application/rss+xml" title="RSS Directory (English)" href={`${siteOrigin}/rss.xml`} />
+    <link rel="alternate" type="application/rss+xml" title="RSS Directory (简体中文)" href={`${siteOrigin}/zh/rss.xml`} />
+
+    <!-- Open Graph & Twitter Card -->
+    <meta property="og:site_name" content="RSS Directory" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDesc} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={resolvedOgImage} />
+    <meta property="og:locale" content={locale === 'zh' ? 'zh_CN' : 'en_US'} />
+    <meta property="og:locale:alternate" content={locale === 'zh' ? 'en_US' : 'zh_CN'} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={metaDesc} />
+    <meta name="twitter:image" content={resolvedOgImage} />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{fullTitle}</title>
+
+    {jsonLdList.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+
+    {cfAnalyticsToken && (
+      <script
+        defer
+        src="https://static.cloudflareinsights.com/beacon.min.js"
+        data-cf-beacon={JSON.stringify({ token: cfAnalyticsToken })}
+      />
+    )}
+
+    {umamiWebsiteId && (
+      <script defer src={umamiScriptUrl} data-website-id={umamiWebsiteId} />
+    )}
+
+    <script is:inline>
+      (() => {
+        const stored = localStorage.getItem('rssdir-theme');
+        if (stored === 'dark' || (!stored && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark');
+        }
+        // Lightweight privacy-first custom event bridge (forwards to Umami when configured)
+        window.rssTrack = (eventName, props = {}) => {
+          try {
+            if (typeof window.umami?.track === 'function') {
+              window.umami.track(eventName, props);
+            }
+          } catch {}
+        };
+      })();
+    </script>
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <!-- Full-width editorial topbar with crisp 1px structural ink rule -->
+    <header class="border-b border-[var(--ink)]">
+      <div class="max-w-[1320px] mx-auto px-4 sm:px-8 min-h-[68px] py-2.5 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-6 sm:gap-10 min-w-0">
+          <a href={localePath('/', locale)} class="inline-flex items-center gap-2.5 shrink-0 group">
+            <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <circle cx="5" cy="19" r="3" />
+              <path d="M2 10.5v3.2A8.3 8.3 0 0 1 10.3 22h3.2C13.5 15.65 8.35 10.5 2 10.5Z" />
+              <path d="M2 2v3.3A16.7 16.7 0 0 1 18.7 22H22C22 10.95 13.05 2 2 2Z" />
+            </svg>
+            <span class="font-display font-bold uppercase tracking-[0.03em] text-[1.15rem] text-[var(--ink)] leading-none">
+              {t.brand}
+            </span>
+          </a>
+
+          <nav class="hidden md:flex items-center gap-6 text-[0.86rem] font-medium">
+            <a
+              href={localePath('/', locale)}
+              class:list={[
+                'py-1 transition-colors border-b-2',
+                activeNav === 'discover'
+                  ? 'border-[var(--accent)] text-[var(--ink)] font-semibold'
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {t.nav.discover}
+            </a>
+            <a
+              href={localePath('/collections', locale)}
+              class:list={[
+                'py-1 transition-colors border-b-2',
+                activeNav === 'collections'
+                  ? 'border-[var(--accent)] text-[var(--ink)] font-semibold'
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {t.nav.collections}
+            </a>
+            <a
+              href={localePath('/compare', locale)}
+              class:list={[
+                'py-1 transition-colors border-b-2',
+                activeNav === 'compare'
+                  ? 'border-[var(--accent)] text-[var(--ink)] font-semibold'
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {t.nav.compare}
+            </a>
+            <a
+              href={localePath('/search', locale)}
+              class:list={[
+                'py-1 transition-colors border-b-2',
+                activeNav === 'search'
+                  ? 'border-[var(--accent)] text-[var(--ink)] font-semibold'
+                  : 'border-transparent text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              {t.nav.search}
+            </a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3 sm:gap-4 shrink-0">
+          <span class="hidden xl:inline text-[0.78rem] text-[var(--ink-soft)] tabular">
+            {t.topbar.updated}
+          </span>
+          <a
+            href={localePath('/collections/freshrss-clients', locale)}
+            class="hidden sm:inline-block text-[0.78rem] font-semibold text-[var(--accent-deep)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)] whitespace-nowrap"
+          >
+            {t.topbar.freshrssLink}
+          </a>
+
+          <!-- Editorial Language Switcher (EN / 中文) -->
+          <div class="inline-flex border border-[var(--line)] rounded-[2px] overflow-hidden text-[0.76rem] font-semibold">
+            <a
+              href={enPath}
+              data-lang-switch="en"
+              hreflang="en"
+              class:list={[
+                'px-2.5 h-[36px] inline-flex items-center transition-colors',
+                locale === 'en'
+                  ? 'bg-[var(--ink)] text-[var(--bg)]'
+                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              EN
+            </a>
+            <a
+              href={zhPath}
+              data-lang-switch="zh"
+              hreflang="zh-Hans"
+              class:list={[
+                'px-2.5 h-[36px] inline-flex items-center transition-colors',
+                locale === 'zh'
+                  ? 'bg-[var(--ink)] text-[var(--bg)]'
+                  : 'text-[var(--ink-soft)] hover:text-[var(--ink)]',
+              ]}
+            >
+              中文
+            </a>
+          </div>
+
+          <button
+            id="theme-toggle"
+            type="button"
+            aria-label="Toggle color theme"
+            class="h-[38px] min-w-[62px] px-3 border border-[var(--ink)] rounded-[2px] text-[0.8rem] font-semibold text-[var(--ink)] bg-transparent hover:bg-[var(--ink)] hover:text-[var(--bg)] transition-colors cursor-pointer"
+          >
+            <span class="dark:hidden">{t.topbar.dark}</span>
+            <span class="hidden dark:inline">{t.topbar.light}</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile compact nav row -->
+      <nav class="md:hidden border-t border-[var(--line)] px-4 py-2 flex items-center gap-5 overflow-x-auto no-scrollbar text-[0.82rem] font-medium">
+        <a href={localePath('/', locale)} class={activeNav === 'discover' ? 'text-[var(--ink)] font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4' : 'text-[var(--ink-soft)]'}>{t.nav.discover}</a>
+        <a href={localePath('/collections', locale)} class={activeNav === 'collections' ? 'text-[var(--ink)] font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4' : 'text-[var(--ink-soft)]'}>{t.nav.collections}</a>
+        <a href={localePath('/compare', locale)} class={activeNav === 'compare' ? 'text-[var(--ink)] font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4' : 'text-[var(--ink-soft)]'}>{t.nav.compare}</a>
+        <a href={localePath('/search', locale)} class={activeNav === 'search' ? 'text-[var(--ink)] font-semibold underline decoration-[var(--accent)] decoration-2 underline-offset-4' : 'text-[var(--ink-soft)]'}>{t.nav.search}</a>
+      </nav>
+    </header>
+
+    <main class="flex-1">
+      <slot />
+    </main>
+
+    <!-- Editorial Footer with 4px top anchor rule -->
+    <footer class="max-w-[1320px] w-full mx-auto px-4 sm:px-8 mt-20 pb-14">
+      <div class="rule-heavy pt-8 grid grid-cols-1 md:grid-cols-12 gap-8">
+        <div class="md:col-span-6">
+          <p class="font-display font-bold uppercase tracking-[0.03em] text-[1.1rem] text-[var(--ink)]">
+            {t.brand}
+          </p>
+          <p class="mt-2 text-[0.88rem] text-[var(--ink-soft)] max-w-[56ch] leading-relaxed">
+            {t.footer.blurb}
+          </p>
+          <p class="mt-4 text-[0.76rem] text-[var(--ink-soft)] uppercase tracking-[0.06em]">
+            {t.footer.protocols}
+          </p>
+          <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.78rem]">
+            <a href={locale === 'zh' ? '/zh/rss.xml' : '/rss.xml'} class="ed-link font-semibold">
+              RSS Feed
+            </a>
+            <a href="/llms.txt" class="ed-link">llms.txt</a>
+            <a href="/api/products.json" class="ed-link">JSON API</a>
+            <a href="/sitemap-index.xml" class="ed-link">Sitemap</a>
+          </div>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="font-display font-bold uppercase tracking-[0.04em] text-[0.85rem] text-[var(--ink)] mb-3">
+            {t.footer.colHeading}
+          </h3>
+          <ul class="space-y-1.5 text-[0.84rem]">
+            <li><a href={localePath('/collections/ios', locale)} class="ed-link">{locale === 'zh' ? 'iOS 阅读器' : 'iOS Readers'}</a></li>
+            <li><a href={localePath('/collections/android', locale)} class="ed-link">{locale === 'zh' ? 'Android 阅读器' : 'Android Readers'}</a></li>
+            <li><a href={localePath('/collections/self-hosted', locale)} class="ed-link">{locale === 'zh' ? '自托管服务端' : 'Self-Hosted Servers'}</a></li>
+            <li><a href={localePath('/collections/freshrss-clients', locale)} class="ed-link">{locale === 'zh' ? 'FreshRSS 客户端' : 'FreshRSS Clients'}</a></li>
+            <li><a href={localePath('/collections/one-time-purchase', locale)} class="ed-link">{locale === 'zh' ? '一次性买断应用' : 'One-Time Purchase'}</a></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-3">
+          <h3 class="font-display font-bold uppercase tracking-[0.04em] text-[0.85rem] text-[var(--ink)] mb-3">
+            {t.footer.guidesHeading}
+          </h3>
+          <ul class="space-y-1.5 text-[0.84rem]">
+            <li><a href={localePath('/alternatives/feedly', locale)} class="ed-link">{locale === 'zh' ? 'Feedly 替代品' : 'Feedly Alternatives'}</a></li>
+            <li><a href={localePath('/alternatives/reeder', locale)} class="ed-link">{locale === 'zh' ? 'Reeder 替代品' : 'Reeder Alternatives'}</a></li>
+            <li><a href={localePath('/alternatives/freshrss', locale)} class="ed-link">{locale === 'zh' ? 'FreshRSS 替代品' : 'FreshRSS Alternatives'}</a></li>
+            <li><a href={localePath('/compare?apps=reeder,netnewswire,lire', locale)} class="ed-link">{locale === 'zh' ? '对比 iOS 阅读器' : 'Compare iOS Readers'}</a></li>
+            <li><a href={localePath('/search', locale)} class="ed-link">{t.nav.search}</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-[var(--line)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[0.76rem] text-[var(--ink-soft)]">
+        <span>{t.footer.bottomLeft}</span>
+        <span>{t.footer.bottomRight}</span>
+      </div>
+    </footer>
+
+    <CompareDock locale={locale} />
+
+    <script is:inline>
+      const toggle = document.getElementById('theme-toggle');
+      toggle?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        localStorage.setItem('rssdir-theme', isDark ? 'dark' : 'light');
+        window.rssTrack?.('theme_toggle', { theme: isDark ? 'dark' : 'light' });
+      });
+
+      // Preserve query params when switching language & track switch
+      document.querySelectorAll('[data-lang-switch]').forEach((link) => {
+        link.addEventListener('click', () => {
+          const targetLang = link.getAttribute('data-lang-switch');
+          window.rssTrack?.('lang_switch', { to: targetLang });
+          const qs = window.location.search;
+          if (qs) {
+            const base = link.getAttribute('href').split('?')[0];
+            link.setAttribute('href', `${base}${qs}`);
+          }
+        });
+      });
+
+      // Delegated outbound & preset analytics tracking
+      document.addEventListener('click', (e) => {
+        const out = e.target.closest('[data-track-outbound]');
+        if (out) {
+          window.rssTrack?.('outbound_click', {
+            slug: out.getAttribute('data-track-outbound'),
+            kind: out.getAttribute('data-track-kind') || 'website',
+          });
+        }
+        const preset = e.target.closest('[data-preset]');
+        if (preset) {
+          window.rssTrack?.('preset_click', {
+            preset: preset.textContent?.trim() || '',
+          });
+        }
+      });
+    </script>
+  </body>
+</html>

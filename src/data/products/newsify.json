@@ -1,0 +1,85 @@
+{
+  "name": "Newsify",
+  "tagline": "Newspaper-style native iOS and macOS reader for Feedly and Inoreader.",
+  "description": "Newsify is a longtime native Apple-platform RSS reader known for its crisp newspaper layout, fast offline image caching, push notifications, and seamless sync with Feedly, Inoreader, and local feeds.",
+  "category": "reader",
+  "website": "https://newsify.co/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free with ads · Subscription to remove ads & unlock sync",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Feedly",
+    "Inoreader",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Newspaper layout",
+    "Offline image caching",
+    "Push notifications",
+    "Full-text download",
+    "Dark mode"
+  ],
+  "highlights": [
+    "Classic newspaper-style multi-column layout on iPhone and iPad",
+    "Fast offline caching including article images for flights and commutes",
+    "Supports instant push alerts for priority feeds"
+  ],
+  "tradeoffs": [
+    "No FreshRSS or Miniflux sync",
+    "Free version contains banner ads"
+  ],
+  "alternatives": [
+    "reeder",
+    "lire",
+    "inoreader",
+    "feedly"
+  ],
+  "accentColor": "#3B82F6",
+  "addedAt": "2026-11-12",
+  "releases": [],
+  "icon": "/icons/newsify.webp",
+  "screenshots": [
+    {
+      "url": "/previews/newsify.webp",
+      "caption": "Newsify interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "经典报纸排版的苹果端 Feedly / Inoreader 原生客户端。",
+      "description": "Newsify 是 iOS/macOS 上老牌的报纸风格原生 RSS 阅读器，以离线图文缓存、即时推送提醒以及对 Feedly 与 Inoreader 的稳定同步见长。",
+      "priceDetail": "免费版含广告 · 订阅去广告与完整同步",
+      "highlights": [
+        "iPhone 与 iPad 上阅读舒适的经典报纸多栏布局",
+        "优秀的离线全文与图片缓存，适合通勤与飞行场景",
+        "支持重点订阅源即时推送提醒"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS 或 Miniflux",
+        "免费版带有广告"
+      ]
+    }
+  }
+}

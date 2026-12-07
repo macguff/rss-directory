@@ -1,0 +1,371 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllProducts } from '../lib/products';
+import { localePath, UI, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const products = await getAllProducts(locale);
+const serialized = JSON.stringify(products);
+const clientCopy = JSON.stringify({
+  compareBase: localePath('/compare', locale),
+  readersPrefix: localePath('/readers', locale),
+  spec: t.compare.spec,
+  empty: t.compare.empty,
+  copyLink: t.compare.copyLink,
+  copied: t.compare.copied,
+  rows: t.compare.rows,
+  compat: t.compat,
+  deployment: t.deployment,
+  pricing: t.pricing,
+  nativeYes: t.detail.nativeYes,
+  nativeNo: t.detail.nativeNo,
+  proprietary: t.detail.proprietary,
+  yes: t.alternatives.yes,
+  rolling: t.detail.rolling,
+});
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.compare.title}
+  description={t.compare.desc}
+  activeNav="compare"
+>
+  <section class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-10 pb-12">
+    <header class="rule-heavy pt-5 pb-7 border-b border-[var(--line)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div>
+        <span class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent)]">
+          {t.compare.kicker}
+        </span>
+        <h1
+          class:list={[
+            'mt-1 font-display font-extrabold text-[var(--ink)]',
+            locale === 'zh'
+              ? 'text-[clamp(2rem,4vw,3.1rem)] leading-[1.1]'
+              : 'uppercase text-[clamp(2.2rem,4.5vw,3.5rem)] leading-[0.95] tracking-[-0.025em]',
+          ]}
+        >
+          {t.compare.title}
+        </h1>
+        <p class="mt-2.5 text-[0.96rem] text-[var(--ink-soft)] max-w-[66ch]">
+          {t.compare.desc}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-x-5 gap-y-2 text-[0.8rem]">
+        <button type="button" data-compare-preset="reeder,netnewswire,lire,unread" class="ed-link font-semibold cursor-pointer">
+          {t.compare.presetIos}
+        </button>
+        <button type="button" data-compare-preset="freshrss,miniflux,commafeed,tt-rss" class="ed-link font-semibold cursor-pointer">
+          {t.compare.presetSelfHosted}
+        </button>
+        <button type="button" data-compare-preset="readyou,capy-reader,fluent-reader,folo" class="ed-link font-semibold cursor-pointer">
+          {t.compare.presetAndroid}
+        </button>
+        <button type="button" data-compare-preset="feedly,inoreader,feedbin,newsblur" class="ed-link font-semibold cursor-pointer">
+          {t.compare.presetCloud}
+        </button>
+      </div>
+    </header>
+
+    <div class="py-4 border-b border-[var(--ink)] flex flex-wrap items-center justify-between gap-4">
+      <div class="flex flex-wrap items-center gap-2" id="selected-pills"></div>
+
+      <div class="flex items-center gap-2.5">
+        <select id="add-product-select" class="ed-input h-[36px] px-2.5 text-[0.82rem]">
+          <option value="">{t.compare.addPlaceholder}</option>
+          {products.map((p) => <option value={p.slug}>{p.name} ({p.platforms.slice(0, 2).join(', ')})</option>)}
+        </select>
+        <button id="copy-compare-link" type="button" class="ed-btn">
+          {t.compare.copyLink}
+        </button>
+      </div>
+    </div>
+
+    <div id="compare-table-wrap" class="mt-4 overflow-x-auto"></div>
+  </section>
+
+  <script id="compare-data" type="application/json" set:html={serialized}></script>
+  <script id="compare-copy" type="application/json" set:html={clientCopy}></script>
+
+  <script is:inline>
+    (() => {
+      const allProducts = JSON.parse(document.getElementById('compare-data').textContent || '[]');
+      const copy = JSON.parse(document.getElementById('compare-copy').textContent || '{}');
+      const bySlug = new Map(allProducts.map((p) => [p.slug, p]));
+      const STORAGE_KEY = 'rssdir-compare-list';
+
+      const pillsEl = document.getElementById('selected-pills');
+      const selectEl = document.getElementById('add-product-select');
+      const wrapEl = document.getElementById('compare-table-wrap');
+      const copyBtn = document.getElementById('copy-compare-link');
+
+      function pricingLabel(m) {
+        return copy.pricing?.[m] || m;
+      }
+
+      function getInitialSlugs() {
+        const params = new URLSearchParams(window.location.search);
+        const raw = params.get('apps');
+        if (raw) {
+          const valid = raw.split(',').filter((s) => bySlug.has(s)).slice(0, 4);
+          if (valid.length > 0) return valid;
+        }
+        try {
+          const stored = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+          const valid = stored.map((i) => i.slug).filter((s) => bySlug.has(s)).slice(0, 4);
+          if (valid.length > 0) return valid;
+        } catch {}
+        return ['reeder', 'netnewswire', 'lire'];
+      }
+
+      let selected = getInitialSlugs();
+
+      function syncUrlAndStorage() {
+        const qs = selected.length ? `?apps=${selected.join(',')}` : '';
+        history.replaceState(null, '', `${copy.compareBase}${qs}`);
+        if (selected.length >= 2) {
+          window.rssTrack?.('compare_view', { apps: selected.join(',') });
+        }
+        const dockPayload = selected
+          .map((s) => bySlug.get(s))
+          .filter(Boolean)
+          .map((p) => ({ slug: p.slug, name: p.name, icon: p.icon }));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(dockPayload));
+      }
+
+      function render() {
+        syncUrlAndStorage();
+        const apps = selected.map((s) => bySlug.get(s)).filter(Boolean);
+
+        pillsEl.innerHTML = apps
+          .map(
+            (p) => `
+            <span class="inline-flex items-center gap-2 px-2.5 py-1 border border-[var(--line)] rounded-[2px] text-[0.8rem] font-semibold text-[var(--ink)] bg-[var(--bg-elevated)]">
+              <img src="${p.icon}" alt="" class="w-4 h-4 rounded-[2px]" />
+              <span>${p.name}</span>
+              <button type="button" data-remove="${p.slug}" class="text-[var(--ink-soft)] hover:text-[var(--accent)] cursor-pointer" aria-label="Remove ${p.name}">×</button>
+            </span>
+          `
+          )
+          .join('');
+
+        pillsEl.querySelectorAll('[data-remove]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const slug = btn.getAttribute('data-remove');
+            selected = selected.filter((s) => s !== slug);
+            render();
+          });
+        });
+
+        if (apps.length === 0) {
+          wrapEl.innerHTML = `<div class="py-12 text-center text-[0.88rem] text-[var(--ink-soft)]">${copy.empty}</div>`;
+          return;
+        }
+
+        const r = copy.rows;
+        const hasDeployment = apps.some((p) => Boolean(p.deployment));
+        const deploymentRows = hasDeployment
+          ? [
+              {
+                label: copy.deployment.minRam,
+                render: (p) =>
+                  p.deployment
+                    ? `<div class="font-mono-ed font-semibold text-[var(--ink)] tabular">${p.deployment.minRam}</div>${p.deployment.note ? `<div class="text-[0.74rem] text-[var(--ink-soft)] mt-1 leading-snug">${p.deployment.note}</div>` : ''}`
+                    : `<span class="text-[var(--ink-soft)]">—</span>`,
+              },
+              {
+                label: copy.deployment.database,
+                render: (p) =>
+                  p.deployment
+                    ? `<div class="text-[0.82rem] font-medium text-[var(--ink)]">${p.deployment.database}</div><div class="text-[0.74rem] text-[var(--ink-soft)] mt-0.5">${p.deployment.runtime} · ${p.deployment.minCpu}</div>`
+                    : `<span class="text-[var(--ink-soft)]">—</span>`,
+              },
+            ]
+          : [];
+        const rows = [
+          {
+            label: r.preview,
+            render: (p) => `
+              <a href="${copy.readersPrefix}/${p.slug}" class="block border border-[var(--line)] rounded-[2px] overflow-hidden aspect-[16/10] bg-[var(--bg-soft)]">
+                <img src="${p.screenshots?.[0]?.url || ''}" alt="${p.name}" class="w-full h-full object-cover" />
+              </a>
+            `,
+          },
+          {
+            label: r.platforms,
+            render: (p) => `<span class="text-[0.84rem] text-[var(--ink)]">${p.platforms.join(' · ')}</span>`,
+          },
+          {
+            label: r.native,
+            render: (p) =>
+              p.native
+                ? `<span class="font-semibold text-[var(--chip-os)]">${copy.nativeYes}</span>`
+                : `<span class="text-[var(--ink-soft)]">${copy.nativeNo}</span>`,
+          },
+          {
+            label: r.pricing,
+            render: (p) =>
+              `<div class="font-semibold text-[var(--ink)]">${pricingLabel(p.pricingModel)}</div><div class="text-[0.78rem] text-[var(--ink-soft)] mt-0.5">${p.priceDetail}</div>`,
+          },
+          {
+            label: r.openSource,
+            render: (p) =>
+              p.openSource
+                ? `<span class="font-semibold text-[var(--chip-os)]">${copy.yes}</span> <span class="text-[0.78rem] text-[var(--ink-soft)]">(${p.license || 'OSS'})</span>`
+                : `<span class="text-[var(--ink-soft)]">${copy.proprietary}</span>`,
+          },
+          {
+            label: r.stars,
+            render: (p) =>
+              p.github
+                ? `<span class="font-mono-ed font-semibold text-[var(--ink)] tabular">★ ${p.github.stars.toLocaleString()}</span><div class="text-[0.74rem] text-[var(--ink-soft)] mt-0.5 tabular">${p.github.latestRelease || copy.rolling} · ${p.github.lastCommit}</div>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          ...deploymentRows,
+          {
+            label: r.sync,
+            render: (p) =>
+              `<div class="ed-meta">${p.syncBackends
+                .map((x) => `<span class="ed-chip ${x === 'FreshRSS' ? 'ed-chip-accent' : ''}">${x}</span>`)
+                .join('')}</div>`,
+          },
+          {
+            label: copy.compat.googleReaderApi,
+            render: (p) =>
+              p.compatibility?.googleReaderApi
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: copy.compat.feverApi,
+            render: (p) =>
+              p.compatibility?.feverApi
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: copy.compat.twoWayTags,
+            render: (p) =>
+              p.compatibility?.twoWayTags
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: copy.compat.offlineFullText,
+            render: (p) =>
+              p.compatibility?.offlineFullText
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: copy.compat.iCloudSync,
+            render: (p) =>
+              p.compatibility?.iCloudSync
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: copy.compat.pushNotifications,
+            render: (p) =>
+              p.compatibility?.pushNotifications
+                ? `<span class="font-mono-ed font-semibold text-[var(--chip-os)]">✓ ${copy.yes}</span>`
+                : `<span class="text-[var(--ink-soft)]">—</span>`,
+          },
+          {
+            label: r.protocols,
+            render: (p) =>
+              `<div class="ed-meta">${p.protocols.map((x) => `<span class="ed-chip">${x}</span>`).join('')}</div>`,
+          },
+          {
+            label: r.features,
+            render: (p) =>
+              `<ul class="space-y-1 text-[0.82rem] text-[var(--ink-soft)]">${p.features
+                .slice(0, 6)
+                .map((f) => `<li>· ${f}</li>`)
+                .join('')}</ul>`,
+          },
+          {
+            label: r.strengths,
+            render: (p) =>
+              `<ul class="space-y-1.5 text-[0.82rem] text-[var(--ink)]">${p.highlights
+                .map((h) => `<li class="flex gap-1.5"><span class="text-[var(--chip-os)] font-bold">+</span><span>${h}</span></li>`)
+                .join('')}</ul>`,
+          },
+        ];
+
+        wrapEl.innerHTML = `
+          <table class="w-full text-left text-[0.86rem] border-collapse min-w-[700px]">
+            <thead>
+              <tr class="border-b-2 border-[var(--ink)]">
+                <th class="py-4 pr-4 w-40 text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] align-bottom">${copy.spec}</th>
+                ${apps
+                  .map(
+                    (p) => `
+                  <th class="py-4 px-4 align-bottom">
+                    <a href="${copy.readersPrefix}/${p.slug}" class="inline-flex items-center gap-2.5 group">
+                      <img src="${p.icon}" alt="" class="w-7 h-7 rounded-[3px]" />
+                      <div>
+                        <div class="font-display font-bold text-[1.25rem] leading-none text-[var(--ink)] group-hover:text-[var(--accent)]">${p.name}</div>
+                        <div class="text-[0.72rem] font-normal uppercase tracking-[0.05em] text-[var(--ink-soft)] mt-1">${p.category}</div>
+                      </div>
+                    </a>
+                  </th>`
+                  )
+                  .join('')}
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--line)]">
+              ${rows
+                .map(
+                  (row) => `
+                <tr>
+                  <td class="py-4 pr-4 text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] align-top">${row.label}</td>
+                  ${apps.map((p) => `<td class="py-4 px-4 align-top">${row.render(p)}</td>`).join('')}
+                </tr>`
+                )
+                .join('')}
+            </tbody>
+          </table>
+        `;
+      }
+
+      selectEl.addEventListener('change', () => {
+        const val = selectEl.value;
+        if (!val) return;
+        if (!selected.includes(val)) {
+          if (selected.length >= 4) selected.shift();
+          selected = [...selected, val];
+          render();
+        }
+        selectEl.value = '';
+      });
+
+      document.querySelectorAll('[data-compare-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selected = btn
+            .getAttribute('data-compare-preset')
+            .split(',')
+            .filter((s) => bySlug.has(s))
+            .slice(0, 4);
+          render();
+        });
+      });
+
+      copyBtn.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(window.location.href);
+          copyBtn.textContent = copy.copied;
+          setTimeout(() => (copyBtn.textContent = copy.copyLink), 1600);
+        } catch {}
+      });
+
+      render();
+    })();
+  </script>
+</BaseLayout>

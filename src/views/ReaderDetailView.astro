@@ -1,0 +1,463 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import ScreenshotGallery from '../components/ScreenshotGallery.astro';
+import {
+  activityLabel,
+  categoryLabel,
+  getAlternativesFor,
+  getCompatibleClients,
+  pricingLabel,
+  type Product,
+} from '../lib/products';
+import { localePath, UI, type Locale } from '../lib/i18n';
+import siteHealth from '../data/site-health.json';
+import { buildBreadcrumbJsonLd, buildSoftwareApplicationJsonLd } from '../lib/seo';
+
+interface Props {
+  product: Product;
+  allProducts: Product[];
+  locale: Locale;
+}
+
+const { product, allProducts, locale } = Astro.props;
+const t = UI[locale];
+const alternatives = getAlternativesFor(product, allProducts);
+const compatibleClients =
+  product.category === 'self-hosted' || product.category === 'service'
+    ? getCompatibleClients(product, allProducts)
+    : [];
+const healthEntry = (siteHealth.entries as Record<string, { ok: boolean; status: number }>)[product.slug];
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rss.ibn5100.de';
+const detailJsonLd = [
+  buildSoftwareApplicationJsonLd(product, siteOrigin, locale),
+  buildBreadcrumbJsonLd([
+    { name: t.nav.discover, url: `${siteOrigin}${localePath('/', locale)}` },
+    { name: product.name, url: `${siteOrigin}${localePath(`/readers/${product.slug}`, locale)}` },
+  ]),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={`${product.name} — ${product.tagline}`}
+  description={`${product.name}: ${product.description}`}
+  activeNav="discover"
+  ogImage={product.screenshots[0]?.url}
+  jsonLd={detailJsonLd}
+>
+  <article data-pagefind-body class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-8 pb-12">
+    <nav class="text-[0.78rem] text-[var(--ink-soft)] flex items-center gap-2 mb-6">
+      <a href={localePath('/', locale)} class="ed-link">{t.nav.discover}</a>
+      <span>/</span>
+      <span>{categoryLabel(product.category, locale)}</span>
+      <span>/</span>
+      <span class="text-[var(--ink)] font-semibold">{product.name}</span>
+    </nav>
+
+    <header class="rule-heavy pt-5 pb-7 border-b border-[var(--line)]">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+        <div class="flex items-start gap-4 sm:gap-5">
+          <img
+            src={product.icon}
+            alt={`${product.name} icon`}
+            width="60"
+            height="60"
+            class="w-14 h-14 sm:w-[60px] sm:h-[60px] rounded-[4px] shrink-0 mt-0.5"
+          />
+          <div>
+            <div class="ed-meta mb-1.5">
+              <span class="ed-chip">{categoryLabel(product.category, locale)}</span>
+              {product.openSource && (
+                <span class="ed-chip ed-chip-os">
+                  {t.card.openSource}{product.license ? ` (${product.license})` : ''}
+                </span>
+              )}
+              <span class="ed-chip ed-chip-paid">{pricingLabel(product.pricingModel, locale)}</span>
+              {product.native && <span class="ed-chip">{t.card.native}</span>}
+            </div>
+
+            <h1 class="font-display font-extrabold uppercase text-[clamp(2.2rem,4vw,3.4rem)] leading-[0.96] tracking-[-0.025em] text-[var(--ink)]">
+              {product.name}
+            </h1>
+            <p class="mt-2.5 text-[1rem] text-[var(--ink-soft)] max-w-[66ch]">
+              {product.tagline}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5 shrink-0">
+          <a
+            href={product.website}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-outbound={product.slug}
+            data-track-kind="website"
+            class="ed-btn ed-btn-primary"
+          >
+            {t.detail.visitWebsite}
+          </a>
+          {product.repo && (
+            <a
+              href={`https://github.com/${product.repo}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-outbound={product.slug}
+              data-track-kind="github"
+              class="ed-btn"
+            >
+              GitHub ↗
+            </a>
+          )}
+          <button
+            type="button"
+            data-compare-toggle={product.slug}
+            data-compare-name={product.name}
+            data-compare-icon={product.icon}
+            class="ed-btn ed-btn-subtle"
+          >
+            <span data-compare-label>{t.card.compare}</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.65fr)_minmax(280px,0.75fr)] gap-10 lg:gap-12 items-start">
+      <div class="space-y-10 min-w-0">
+        <!-- Mobbin-style Multi-Screenshot Gallery (Light / Dark / List / Article) -->
+        <ScreenshotGallery
+          productName={product.name}
+          screenshots={product.screenshots}
+          locale={locale}
+        />
+
+        <section>
+          <h2 class="font-display font-bold uppercase text-[1.4rem] tracking-[-0.01em] text-[var(--ink)] pb-2 border-b border-[var(--ink)]">
+            {t.detail.overview}
+          </h2>
+          <p class="mt-4 text-[0.96rem] leading-[1.7] text-[var(--ink)] max-w-[70ch]">
+            {product.description}
+          </p>
+
+          <div class="mt-7 grid grid-cols-1 md:grid-cols-2 gap-8 pt-5 border-t border-[var(--line)]">
+            <div>
+              <h3 class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--chip-os)] mb-3">
+                {t.detail.strengths}
+              </h3>
+              <ul class="space-y-2 text-[0.88rem] text-[var(--ink)]">
+                {product.highlights.map((h) => (
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[var(--chip-os)] font-bold">+</span>
+                    <span>{h}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {product.tradeoffs.length > 0 && (
+              <div>
+                <h3 class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent)] mb-3">
+                  {t.detail.tradeoffs}
+                </h3>
+                <ul class="space-y-2 text-[0.88rem] text-[var(--ink-soft)]">
+                  {product.tradeoffs.map((tr) => (
+                    <li class="flex items-start gap-2.5">
+                      <span class="text-[var(--accent)] font-bold">–</span>
+                      <span>{tr}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <section>
+          <h2 class="font-display font-bold uppercase text-[1.4rem] tracking-[-0.01em] text-[var(--ink)] pb-2 border-b border-[var(--ink)]">
+            {t.detail.capabilities}
+          </h2>
+          <ul class="mt-4 grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2.5 text-[0.88rem] text-[var(--ink)]">
+            {product.features.map((feat) => (
+              <li class="py-1.5 border-b border-[var(--line)]">{feat}</li>
+            ))}
+          </ul>
+        </section>
+
+        {product.releases.length > 0 && (
+          <section>
+            <h2 class="font-display font-bold uppercase text-[1.4rem] tracking-[-0.01em] text-[var(--ink)] pb-2 border-b border-[var(--ink)]">
+              {t.detail.recentReleases}
+            </h2>
+            <div class="divide-y divide-[var(--line)]">
+              {product.releases.map((rel) => (
+                <div class="py-4 grid grid-cols-1 sm:grid-cols-[150px_minmax(0,1fr)] gap-2 sm:gap-6 items-baseline">
+                  <div>
+                    <span class="font-mono-ed text-[0.8rem] font-semibold text-[var(--ink)]">
+                      {rel.version}
+                    </span>
+                    <time class="block text-[0.76rem] text-[var(--ink-soft)] tabular mt-0.5">
+                      {rel.date}
+                    </time>
+                  </div>
+                  <p class="text-[0.88rem] text-[var(--ink-soft)] leading-relaxed">{rel.summary}</p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      <aside class="space-y-8">
+        <div class="rule-heavy pt-3.5">
+          <h2 class="font-display font-bold uppercase text-[1.25rem] text-[var(--ink)] mb-4">
+            {t.detail.specs}
+          </h2>
+          <dl class="divide-y divide-[var(--line)] text-[0.86rem]">
+            <div class="py-3">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.pricing}
+              </dt>
+              <dd class="mt-1 font-medium text-[var(--ink)]">{product.priceDetail}</dd>
+            </div>
+
+            <div class="py-3">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.platforms}
+              </dt>
+              <dd class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                {product.platforms.map((pl) => (
+                  <a href={`${localePath('/', locale)}?platform=${encodeURIComponent(pl)}`} class="ed-link text-[0.84rem]">
+                    {pl}
+                  </a>
+                ))}
+              </dd>
+            </div>
+
+            <div class="py-3">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.syncBackends}
+              </dt>
+              <dd class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                {product.syncBackends.map((sb) => (
+                  <a href={`${localePath('/', locale)}?sync=${encodeURIComponent(sb)}`} class="ed-link text-[0.84rem]">
+                    {sb}
+                  </a>
+                ))}
+              </dd>
+            </div>
+
+            <div class="py-3">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.protocols}
+              </dt>
+              <dd class="mt-1.5 flex flex-wrap gap-x-3 gap-y-1">
+                {product.protocols.map((pr) => (
+                  <a href={`${localePath('/', locale)}?protocol=${encodeURIComponent(pr)}`} class="ed-link text-[0.84rem]">
+                    {pr}
+                  </a>
+                ))}
+              </dd>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-4">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.nativeUi}
+              </dt>
+              <dd class="font-medium text-[var(--ink)]">
+                {product.native ? t.detail.nativeYes : t.detail.nativeNo}
+              </dd>
+            </div>
+
+            <div class="py-3 flex items-center justify-between gap-4">
+              <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                {t.detail.license}
+              </dt>
+              <dd class="font-medium text-[var(--ink)]">
+                {product.openSource ? product.license ?? t.card.openSource : t.detail.proprietary}
+              </dd>
+            </div>
+            {healthEntry?.ok && (
+              <div class="py-3 flex items-center justify-between gap-4">
+                <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                  {t.compat.verifiedLive}
+                </dt>
+                <dd class="font-mono-ed text-[0.78rem] font-semibold text-[var(--chip-os)] tabular">
+                  HTTP {healthEntry.status} · {siteHealth.checkedAt}
+                </dd>
+              </div>
+            )}
+          </dl>
+        </div>
+
+        {product.deployment && (
+          <div class="rule-heavy pt-3.5">
+            <h2 class="font-display font-bold uppercase text-[1.25rem] text-[var(--ink)] mb-3">
+              {t.deployment.title}
+            </h2>
+            <dl class="divide-y divide-[var(--line)] text-[0.84rem]">
+              <div class="py-2.5">
+                <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                  {t.deployment.minRam}
+                </dt>
+                <dd class="mt-1 font-mono-ed font-semibold text-[var(--ink)] tabular">
+                  {product.deployment.minRam}
+                </dd>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <dt class="text-[var(--ink-soft)]">{t.deployment.minCpu}</dt>
+                <dd class="font-mono-ed font-medium text-[var(--ink)] tabular">{product.deployment.minCpu}</dd>
+              </div>
+              <div class="py-2.5">
+                <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                  {t.deployment.database}
+                </dt>
+                <dd class="mt-1 font-medium text-[var(--ink)]">{product.deployment.database}</dd>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <dt class="text-[var(--ink-soft)]">{t.deployment.runtime}</dt>
+                <dd class="text-right font-medium text-[var(--ink)]">{product.deployment.runtime}</dd>
+              </div>
+              <div class="py-2.5 flex items-center justify-between gap-4">
+                <dt class="text-[var(--ink-soft)]">{t.deployment.docker} / {t.deployment.arm64}</dt>
+                <dd class="font-mono-ed text-[0.8rem] font-semibold">
+                  <span class={product.deployment.docker ? 'text-[var(--chip-os)]' : 'text-[var(--ink-soft)] opacity-60'}>
+                    {product.deployment.docker ? '✓ Docker' : '— Docker'}
+                  </span>
+                  <span class="mx-1.5 text-[var(--line)]">/</span>
+                  <span class={product.deployment.arm64 ? 'text-[var(--chip-os)]' : 'text-[var(--ink-soft)] opacity-60'}>
+                    {product.deployment.arm64 ? '✓ ARM64' : '— ARM64'}
+                  </span>
+                </dd>
+              </div>
+              {product.deployment.note && (
+                <div class="py-2.5">
+                  <dt class="text-[0.7rem] uppercase tracking-[0.06em] font-semibold text-[var(--ink-soft)]">
+                    {t.deployment.notes}
+                  </dt>
+                  <dd class="mt-1 text-[0.8rem] text-[var(--ink-soft)] leading-relaxed">
+                    {product.deployment.note}
+                  </dd>
+                </div>
+              )}
+            </dl>
+          </div>
+        )}
+
+        {product.compatibility && (
+          <div class="rule-heavy pt-3.5">
+            <h2 class="font-display font-bold uppercase text-[1.25rem] text-[var(--ink)] mb-3">
+              {t.compat.title}
+            </h2>
+            <dl class="divide-y divide-[var(--line)] text-[0.84rem]">
+              {[
+                [t.compat.googleReaderApi, product.compatibility.googleReaderApi],
+                [t.compat.feverApi, product.compatibility.feverApi],
+                [t.compat.twoWayTags, product.compatibility.twoWayTags],
+                [t.compat.offlineFullText, product.compatibility.offlineFullText],
+                [t.compat.iCloudSync, product.compatibility.iCloudSync],
+                [t.compat.pushNotifications, product.compatibility.pushNotifications],
+              ].map(([label, supported]) => (
+                <div class="py-2 flex items-center justify-between gap-4">
+                  <dt class="text-[var(--ink-soft)]">{label}</dt>
+                  <dd class="font-mono-ed font-semibold">
+                    {supported ? (
+                      <span class="text-[var(--chip-os)]">✓ {t.alternatives.yes}</span>
+                    ) : (
+                      <span class="text-[var(--ink-soft)] opacity-60">—</span>
+                    )}
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+        )}
+
+        {product.github && (
+          <div class="rule-heavy pt-3.5">
+            <div class="flex items-baseline justify-between mb-3">
+              <h2 class="font-display font-bold uppercase text-[1.25rem] text-[var(--ink)]">
+                {t.detail.githubActivity}
+              </h2>
+              <span class="ed-chip ed-chip-os text-[0.7rem] font-semibold uppercase tracking-[0.06em]">
+                {activityLabel(product.github.activity, locale)}
+              </span>
+            </div>
+
+            <dl class="divide-y divide-[var(--line)] text-[0.84rem] tabular">
+              <div class="py-2.5 flex justify-between">
+                <dt class="text-[var(--ink-soft)]">{t.detail.stars}</dt>
+                <dd class="font-mono-ed font-semibold text-[var(--ink)]">
+                  {product.github.stars.toLocaleString()}
+                  {product.github.weeklyTrend ? (
+                    <span class="text-[var(--chip-os)] ml-1.5">(+{product.github.weeklyTrend}/wk)</span>
+                  ) : null}
+                </dd>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <dt class="text-[var(--ink-soft)]">{t.detail.forks}</dt>
+                <dd class="font-mono-ed text-[var(--ink)]">{product.github.forks.toLocaleString()}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <dt class="text-[var(--ink-soft)]">{t.detail.latestRelease}</dt>
+                <dd class="font-mono-ed text-[var(--ink)]">{product.github.latestRelease ?? t.detail.rolling}</dd>
+              </div>
+              <div class="py-2.5 flex justify-between">
+                <dt class="text-[var(--ink-soft)]">{t.detail.lastCommit}</dt>
+                <dd class="font-mono-ed text-[var(--ink)]">{product.github.lastCommit}</dd>
+              </div>
+            </dl>
+          </div>
+        )}
+
+        <div class="border-y border-[var(--ink)] py-4">
+          <h3 class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)] mb-2.5">
+            {t.detail.comparePrefix} {product.name}
+          </h3>
+          <ul class="space-y-2 text-[0.86rem]">
+            {alternatives.slice(0, 3).map((alt) => (
+              <li>
+                <a href={localePath(`/compare?apps=${product.slug},${alt.slug}`, locale)} class="ed-link font-medium">
+                  {product.name} vs {alt.name} →
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+    </div>
+
+    {compatibleClients.length > 0 && (
+      <section class="mt-16">
+        <div class="rule-heavy pt-3 pb-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--line)]">
+          <h2 class="font-display font-bold text-[1.8rem] leading-[1.08] text-[var(--ink)]">
+            {t.detail.compatibleClients} {product.name}
+          </h2>
+          {product.slug === 'freshrss' && (
+            <a href={localePath('/collections/freshrss-clients', locale)} class="ed-link text-[0.84rem] font-semibold">
+              {t.detail.viewFreshrssCol}
+            </a>
+          )}
+        </div>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+          {compatibleClients.slice(0, 6).map((client) => <ProductCard product={client} locale={locale} />)}
+        </div>
+      </section>
+    )}
+
+    {alternatives.length > 0 && (
+      <section class="mt-16">
+        <div class="rule-heavy pt-3 pb-4 flex flex-col sm:flex-row sm:items-baseline justify-between gap-2 border-b border-[var(--line)]">
+          <h2 class="font-display font-bold text-[1.8rem] leading-[1.08] text-[var(--ink)]">
+            {product.name} {t.detail.alternativesHeading}
+          </h2>
+          <a href={localePath(`/alternatives/${product.slug}`, locale)} class="ed-link text-[0.84rem] font-semibold">
+            {t.detail.fullCompareTable} ({alternatives.length}) →
+          </a>
+        </div>
+        <div class="mt-6 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+          {alternatives.slice(0, 3).map((alt) => <ProductCard product={alt} locale={locale} />)}
+        </div>
+      </section>
+    )}
+  </article>
+</BaseLayout>

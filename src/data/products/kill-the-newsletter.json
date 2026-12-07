@@ -1,0 +1,112 @@
+{
+  "name": "Kill the Newsletter!",
+  "tagline": "Minimal open-source tool converting email newsletters into Atom/RSS feeds.",
+  "description": "Kill the Newsletter! creates instant, private email addresses that convert incoming email newsletters directly into Atom feeds—letting you read Substack and email digests inside FreshRSS, Miniflux, Reeder, or NetNewsWire without clogging your inbox.",
+  "category": "tool",
+  "website": "https://kill-the-newsletter.com/",
+  "repo": "leafac/kill-the-newsletter",
+  "platforms": [
+    "Web",
+    "Self-hosted"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "Atom",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "128 MB (no external DB)",
+    "minRamZh": "128 MB（无独立数据库）",
+    "minCpu": "1 vCPU",
+    "database": "Filesystem / SQLite",
+    "databaseZh": "文件系统 / SQLite",
+    "runtime": "Node.js + SMTP (port 25)",
+    "docker": true,
+    "arm64": true,
+    "note": "Requires inbound TCP port 25 and domain MX record to receive emails.",
+    "noteZh": "需服务器放行 25 端口并配置域名 MX 记录才能收信。"
+  },
+  "features": [
+    "Instant inbox-to-Atom",
+    "No account required",
+    "Self-hostable",
+    "Works with any RSS reader"
+  ],
+  "highlights": [
+    "Zero sign-up required—generate a newsletter-to-Atom feed in 2 seconds",
+    "Brings email newsletters into FreshRSS, Miniflux, Reeder, or NetNewsWire for free",
+    "Clean, tiny open-source codebase you can also self-host"
+  ],
+  "tradeoffs": [
+    "Single-purpose bridge (not a reader itself)",
+    "Public instance does not require login, so keep feed URLs private"
+  ],
+  "alternatives": [
+    "feedbin",
+    "inoreader",
+    "readwise-reader",
+    "rsshub"
+  ],
+  "github": {
+    "stars": 2450,
+    "forks": 158,
+    "lastCommit": "2026-10-12",
+    "latestRelease": "v2.4.0",
+    "weeklyTrend": 14,
+    "activity": "steady"
+  },
+  "accentColor": "#0F172A",
+  "addedAt": "2026-11-30",
+  "ecosystem": "Open Web",
+  "releases": [
+    {
+      "version": "v2.4.0",
+      "date": "2026-10-12",
+      "summary": "Latest release of Kill the Newsletter! with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/kill-the-newsletter.webp",
+  "screenshots": [
+    {
+      "url": "/previews/kill-the-newsletter.svg",
+      "caption": "Kill the Newsletter! interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "免注册一键将邮件 Newsletter 转为 Atom/RSS 订阅源的极简开源工具。",
+      "description": "Kill the Newsletter! 只需输入名称即可生成专属收信邮箱与对应的 Atom 订阅地址，让你直接在 FreshRSS、Miniflux 或 Reeder 里阅读各类邮件通讯，彻底告别收件箱拥堵。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "无需注册账号，2 秒生成专属 Newsletter 转 Atom 订阅链接",
+        "免费让 FreshRSS、Miniflux、NetNewsWire 等纯 RSS 工具也能读邮件通讯",
+        "代码精简，支持自行私有化部署"
+      ],
+      "tradeoffs": [
+        "专注单一转源桥接功能",
+        "公共实例无账号保护，需妥善保管生成的订阅链接"
+      ]
+    }
+  }
+}

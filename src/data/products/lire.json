@@ -1,0 +1,122 @@
+{
+  "name": "Lire",
+  "tagline": "Full-text native RSS reader for iOS and macOS with one-time purchase.",
+  "description": "Lire is a fast, native RSS client for iPhone, iPad, and Mac famous for its automatic full-text extraction and offline caching. Unlike subscription-heavy competitors, Lire is offered as a one-time purchase and connects directly to FreshRSS, Miniflux, Feedbin, Inoreader, Feedly, and BazQux.",
+  "category": "reader",
+  "website": "https://lireapp.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "$9.99 one-time purchase",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Tiny Tiny RSS",
+    "Fever API",
+    "Google Reader API",
+    "BazQux",
+    "Local"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Offline reading",
+    "Bionic Reading",
+    "VoiceOver & TTS",
+    "Custom fonts & themes",
+    "Keyword muting"
+  ],
+  "highlights": [
+    "One-time purchase with no recurring subscription required",
+    "Industry-leading automatic full-text fetching for truncated RSS feeds",
+    "First-class support for FreshRSS, Miniflux, Fever API, and Google Reader API"
+  ],
+  "tradeoffs": [
+    "Apple platforms only",
+    "Visual style is slightly denser than Reeder or Unread"
+  ],
+  "alternatives": [
+    "reeder",
+    "netnewswire",
+    "unread",
+    "feeeed"
+  ],
+  "releases": [
+    {
+      "version": "4.6.2",
+      "date": "2026-10-12",
+      "summary": "Improved FreshRSS two-way tag sync and faster offline image caching."
+    }
+  ],
+  "accentColor": "#7C3AED",
+  "icon": "/icons/lire.webp",
+  "screenshots": [
+    {
+      "url": "/previews/lire.webp",
+      "label": "iOS Overview",
+      "labelZh": "iOS 总览",
+      "caption": "Lire iOS interface featuring automatic full-text fetching and clean lists",
+      "captionZh": "Lire iOS 端自动全文提取与清爽列表总览",
+      "theme": "mixed",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/lire-ipad.webp",
+      "caption": "Full-text offline reading and split-column navigation on iPadOS",
+      "captionZh": "iPadOS 分屏浏览与离线全文提取视图",
+      "label": "iPad Split & Article",
+      "labelZh": "iPad 分屏与正文",
+      "theme": "light",
+      "device": "tablet"
+    },
+    {
+      "url": "/previews/lire-more.webp",
+      "caption": "Custom reading typography, Bionic mode, and voice narration controls",
+      "captionZh": "自定义排版、仿生阅读与朗读控制界面",
+      "label": "Reading Modes",
+      "labelZh": "阅读模式与主题",
+      "theme": "dark",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-03",
+  "i18n": {
+    "zh": {
+      "tagline": "主打自动全文抓取与一次性买断的苹果原生阅读器。",
+      "description": "Lire 是一款专为 iPhone、iPad 与 Mac 打造的原生 RSS 客户端，以强大的离线全文提取能力闻名。在订阅制盛行的当下仍坚持一次性买断，同时完整支持 FreshRSS、Miniflux、Feedbin、Inoreader、Feedly 与 BazQux 同步。",
+      "priceDetail": "$9.99 一次性买断",
+      "highlights": [
+        "一次性买断制，无需按月或按年持续付费",
+        "自动全文抓取与离线缓存能力出众，轻松应对截断输出的 RSS 源",
+        "对 FreshRSS、Miniflux、Fever API 与 Google Reader API 支持完善"
+      ],
+      "tradeoffs": [
+        "仅限苹果生态设备",
+        "界面信息密度相对偏高，不如 Reeder 或 Unread 那样留白舒展"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}

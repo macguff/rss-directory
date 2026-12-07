@@ -1,0 +1,136 @@
+{
+  "name": "NetNewsWire",
+  "tagline": "Native, free, and open-source RSS reader for Mac, iPhone, and iPad.",
+  "description": "NetNewsWire is a beloved, fast, completely free and open-source native feed reader built specifically for Apple platforms. It respects system conventions, launches instantaneously, has zero tracking or paywalls, and syncs effortlessly via iCloud, FreshRSS, Miniflux, Feedbin, Feedly, Inoreader, and BazQux.",
+  "category": "reader",
+  "website": "https://netnewswire.com/",
+  "repo": "Ranchero-Software/NetNewsWire",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "100% Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Feedly",
+    "Inoreader",
+    "BazQux",
+    "NewsBlur",
+    "iCloud",
+    "Local"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Offline reading",
+    "Keyboard shortcuts",
+    "iCloud sync",
+    "Smart feeds",
+    "Zero tracking"
+  ],
+  "highlights": [
+    "Completely free and MIT open source with no ads or subscriptions",
+    "True native AppKit/UIKit performance with instant scrolling across thousands of articles",
+    "Direct FreshRSS, Feedbin, and iCloud sync built right in"
+  ],
+  "tradeoffs": [
+    "Apple platforms only",
+    "Intentionally focused on classic RSS/Atom without AI summaries or newsletter inbox"
+  ],
+  "alternatives": [
+    "reeder",
+    "lire",
+    "unread",
+    "feeeed"
+  ],
+  "github": {
+    "stars": 9240,
+    "forks": 612,
+    "lastCommit": "2026-11-28",
+    "latestRelease": "v6.2.1",
+    "weeklyTrend": 42,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "v6.2.1",
+      "date": "2026-11-15",
+      "summary": "Enhanced FreshRSS sync token handling, faster OPML import, and updated Reader View."
+    },
+    {
+      "version": "v6.2.0",
+      "date": "2026-09-02",
+      "summary": "Improved iPad split-view navigation and customizable theme stylesheets."
+    }
+  ],
+  "accentColor": "#2563EB",
+  "icon": "/icons/netnewswire.webp",
+  "screenshots": [
+    {
+      "url": "/previews/netnewswire.webp",
+      "label": "Light · Overview",
+      "labelZh": "浅色总览",
+      "caption": "Native iOS Feeds, Timeline, and Article views side by side",
+      "captionZh": "iOS 原生浅色模式：订阅列表、时间线与正文视图",
+      "theme": "light",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/netnewswire-dark.webp",
+      "caption": "Native iOS Dark Mode across Feeds, Today Timeline, and Full-Text Article view",
+      "captionZh": "iOS 原生深色模式下的订阅列表、今日时间线与正文阅读",
+      "label": "Dark Mode",
+      "labelZh": "深色模式",
+      "theme": "dark",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/netnewswire-ipad.webp",
+      "caption": "Multi-column iPadOS split view with full keyboard navigation",
+      "captionZh": "iPadOS 多栏分屏阅读视图与完整键盘导航",
+      "label": "iPad Split View",
+      "labelZh": "iPad 分栏",
+      "theme": "light",
+      "device": "tablet"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-01",
+  "i18n": {
+    "zh": {
+      "tagline": "完全免费、开源且纯粹原生的苹果端 RSS 阅读器。",
+      "description": "NetNewsWire 是 Mac、iPhone 与 iPad 上历史悠久且备受喜爱的开源原生 RSS 客户端。零广告、零追踪、完全免费，启动与滚动速度极快，并原生支持 iCloud、FreshRSS、Miniflux、Feedbin、Feedly、Inoreader 与 BazQux 同步。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "100% 免费且 MIT 协议开源，无内购、无订阅、无追踪",
+        "纯原生 AppKit / UIKit 架构，处理数万篇订阅依然丝滑流畅",
+        "开箱即支持 FreshRSS、Miniflux、Feedbin 与 iCloud 同步"
+      ],
+      "tradeoffs": [
+        "仅限苹果平台使用",
+        "刻意保持经典 RSS 阅读器定位，不内置 AI 摘要或邮件通讯收件箱"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  }
+}

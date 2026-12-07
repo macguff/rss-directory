@@ -1,0 +1,125 @@
+{
+  "name": "Tiny Tiny RSS",
+  "tagline": "Veteran, highly customizable self-hosted news feed aggregator.",
+  "description": "Tiny Tiny RSS (TT-RSS) is a battle-tested self-hosted web-based RSS/Atom aggregator powered by PHP and PostgreSQL. Loved by power users who run their own Docker stacks, it features a rich plugin system, flexible filter rules, full-text plugins, and optional Fever API compatibility.",
+  "category": "self-hosted",
+  "website": "https://tt-rss.org/",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Self-hosted)",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Tiny Tiny RSS",
+    "Fever API"
+  ],
+  "features": [
+    "Plugin architecture",
+    "Rules & filters",
+    "Multi-user",
+    "Docker ready",
+    "Keyboard shortcuts",
+    "Custom CSS themes"
+  ],
+  "highlights": [
+    "Mature, deeply customizable plugin and filter rule architecture",
+    "Reliable Docker Compose deployment with PostgreSQL full-text search",
+    "Completely free and self-owned with zero external dependencies"
+  ],
+  "tradeoffs": [
+    "Requires PostgreSQL and Docker for supported deployment",
+    "Fewer modern iOS clients support TT-RSS natively compared to FreshRSS"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "commafeed",
+    "newsblur"
+  ],
+  "releases": [
+    {
+      "version": "2026.10",
+      "date": "2026-10-28",
+      "summary": "Rolling Docker updates with PHP 8.4 compatibility and faster feed sanitizer."
+    }
+  ],
+  "accentColor": "#EA580C",
+  "icon": "/icons/tt-rss.svg",
+  "screenshots": [
+    {
+      "url": "/previews/tt-rss.webp",
+      "label": "Dark · Main View",
+      "labelZh": "深色主视图",
+      "caption": "Tiny Tiny RSS self-hosted web aggregator with feed tree and filter rules",
+      "captionZh": "Tiny Tiny RSS 自托管深色主界面与订阅树",
+      "theme": "dark",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/tt-rss-alt1.webp",
+      "caption": "Expanded inline article reading mode with plugin actions",
+      "captionZh": "展开式内联正文阅读与插件快捷操作栏",
+      "label": "Expanded Articles",
+      "labelZh": "展开阅读流",
+      "theme": "dark",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/tt-rss-alt2.webp",
+      "caption": "Granular server preferences, filter rules, and feed management",
+      "captionZh": "细粒度服务端过滤规则与订阅源管理面板",
+      "label": "Preferences & Filters",
+      "labelZh": "规则与偏好设置",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-09",
+  "i18n": {
+    "zh": {
+      "tagline": "历史悠久、插件与规则高度可定制的自托管 RSS 聚合器。",
+      "description": "Tiny Tiny RSS（TT-RSS）是一款久经考验的 PHP + PostgreSQL 自托管 Web 聚合器，深受 Homelab 折腾玩家喜爱。拥有成熟的插件机制、灵活的正则过滤规则、全文插件与可选的 Fever API 扩展。",
+      "priceDetail": "免费开源（自托管部署）",
+      "highlights": [
+        "插件架构与过滤规则极为灵活，适合高度定制化阅读流水线",
+        "Docker Compose 部署成熟稳定，支持 PostgreSQL 全文检索",
+        "完全免费且数据自主掌控，无外部云端依赖"
+      ],
+      "tradeoffs": [
+        "官方仅支持 Docker + PostgreSQL 部署方式",
+        "原生兼容 TT-RSS 的现代 iOS 客户端数量少于 FreshRSS"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "512 MB (incl. PostgreSQL)",
+    "minRamZh": "512 MB（含必填 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "PostgreSQL (Required)",
+    "databaseZh": "PostgreSQL（强制必填）",
+    "runtime": "PHP-FPM + Nginx + Updater",
+    "docker": true,
+    "arm64": true,
+    "note": "Official Docker Compose runs app, updater daemon, web proxy, and PostgreSQL containers.",
+    "noteZh": "官方 Docker Compose 包含主应用、更新守护进程、Nginx 与 PostgreSQL 多容器。"
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "Nextcloud News",
+  "tagline": "Self-hosted RSS/Atom feed reader app deeply integrated with Nextcloud.",
+  "description": "Nextcloud News turns your existing Nextcloud server into a full-featured self-hosted RSS/Atom aggregator with a clean web UI, REST API, and dedicated mobile/desktop client support (NewsFlash, RSS Guard, Fiery Feeds, Newsboat).",
+  "category": "self-hosted",
+  "website": "https://apps.nextcloud.com/apps/news",
+  "repo": "nextcloud/news",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Nextcloud App)",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Nextcloud News"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "1 GB (incl. Nextcloud + DB)",
+    "minRamZh": "1 GB（含 Nextcloud 本体 + 数据库）",
+    "minCpu": "2 vCPU",
+    "database": "PostgreSQL or MariaDB (via Nextcloud)",
+    "databaseZh": "PostgreSQL 或 MariaDB（随 Nextcloud）",
+    "runtime": "PHP (Nextcloud App)",
+    "docker": true,
+    "arm64": true,
+    "note": "Must run inside a full Nextcloud instance; cannot be deployed standalone.",
+    "noteZh": "必须寄生在完整的 Nextcloud 实例之上，无法独立部署。"
+  },
+  "features": [
+    "Nextcloud integration",
+    "Multi-user auth",
+    "Dedicated REST API",
+    "Official Android app",
+    "OPML import/export"
+  ],
+  "highlights": [
+    "One-click install inside existing Nextcloud instances with shared user auth",
+    "Dedicated REST API supported by NewsFlash, RSS Guard, Fiery Feeds, and Newsboat",
+    "Clean modern Vue web interface matching Nextcloud design"
+  ],
+  "tradeoffs": [
+    "Requires running a Nextcloud server",
+    "Fewer iOS clients support Nextcloud News API compared to FreshRSS"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "tt-rss",
+    "commafeed"
+  ],
+  "github": {
+    "stars": 1960,
+    "forks": 315,
+    "lastCommit": "2026-11-28",
+    "latestRelease": "25.1.0",
+    "weeklyTrend": 14,
+    "activity": "active"
+  },
+  "accentColor": "#0082C9",
+  "addedAt": "2026-11-22",
+  "releases": [
+    {
+      "version": "25.1.0",
+      "date": "2026-11-28",
+      "summary": "Latest release of Nextcloud News with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/nextcloud-news.webp",
+  "screenshots": [
+    {
+      "url": "/previews/nextcloud-news.webp",
+      "caption": "Nextcloud News interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "与 Nextcloud 私有云无缝整合的自托管 RSS 应用。",
+      "description": "Nextcloud News 可在现有 Nextcloud 实例中一键安装，无需独立搭建账号体系即可拥有自托管 RSS 聚合服务，并提供独立 REST API 供 NewsFlash、RSS Guard、Newsboat 等客户端连接。",
+      "priceDetail": "完全免费且 AGPL-3.0 开源",
+      "highlights": [
+        "已有 Nextcloud 服务器即可一键启用，复用统一账号与权限",
+        "拥有独立 REST API，支持多款开源桌面与移动客户端",
+        "现代 Vue 界面与 Nextcloud 视觉风格统一"
+      ],
+      "tradeoffs": [
+        "强依赖 Nextcloud 环境",
+        "主流 iOS 原生客户端对其 API 支持少于 FreshRSS"
+      ]
+    }
+  }
+}

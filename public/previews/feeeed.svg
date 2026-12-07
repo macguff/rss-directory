@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#EAEFED"/>
+  <!-- Subtle architectural grid lines -->
+  <line x1="0" y1="499.5" x2="800" y2="499.5" stroke="#CFD7D4" stroke-width="1"/>
+
+  <!-- Left Device: Feed Index -->
+  <g transform="translate(128, 34)">
+    <rect x="0" y="0" width="248" height="432" rx="22" fill="#FAFBF9" stroke="#9EAAA6" stroke-width="2"/>
+    <rect x="92" y="14" width="64" height="6" rx="3" fill="#CFD7D4"/>
+
+    <text x="20" y="54" font-family="Fira Sans Condensed, Arial Narrow, sans-serif" font-size="20" font-weight="800" fill="#1F2A27">TODAY</text>
+    <text x="228" y="52" text-anchor="end" font-family="Fira Sans, sans-serif" font-size="10.5" font-weight="600" fill="#F97316">18 UNREAD</text>
+    <line x1="20" y1="64" x2="228" y2="64" stroke="#1F2A27" stroke-width="2"/>
+
+    <!-- Featured Story -->
+    <rect x="20" y="76" width="208" height="96" rx="2" fill="#EFF3F1" stroke="#CFD7D4" stroke-width="1"/>
+    <rect x="20" y="76" width="4" height="96" fill="#F97316"/>
+    <text x="34" y="96" font-family="Fira Sans, sans-serif" font-size="8.5" font-weight="700" letter-spacing="0.8" fill="#F97316">OPEN WEB</text>
+    <text x="34" y="116" font-family="Fira Sans Condensed, Arial Narrow, sans-serif" font-size="14" font-weight="700" fill="#1F2A27">The quiet return of</text>
+    <text x="34" y="133" font-family="Fira Sans Condensed, Arial Narrow, sans-serif" font-size="14" font-weight="700" fill="#1F2A27">independent blogs</text>
+    <text x="34" y="156" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">Daring Fireball · 4 min</text>
+
+    <!-- List rows separated by hairlines -->
+    
+      <g transform="translate(20, 188)">
+        <text x="0" y="16" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A27">Why RSS still wins in 2026</text>
+        <text x="0" y="32" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">Stratechery · 14m</text>
+        <line x1="0" y1="44" x2="208" y2="44" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(20, 242)">
+        <text x="0" y="16" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A27">Self-hosting FreshRSS 1.25</text>
+        <text x="0" y="32" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">Selfh.st · 1h</text>
+        <line x1="0" y1="44" x2="208" y2="44" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(20, 296)">
+        <text x="0" y="16" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A27">Open protocols &amp; ATProto</text>
+        <text x="0" y="32" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">IndieWeb · 3h</text>
+        <line x1="0" y1="44" x2="208" y2="44" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(20, 350)">
+        <text x="0" y="16" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#1F2A27">Calm reading typography</text>
+        <text x="0" y="32" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">Craig Mod · 5h</text>
+        <line x1="0" y1="44" x2="208" y2="44" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+  </g>
+
+  <!-- Right Device: Editorial Reader View -->
+  <g transform="translate(424, 54)">
+    <rect x="0" y="0" width="248" height="412" rx="22" fill="#FAFBF9" stroke="#9EAAA6" stroke-width="2"/>
+    <rect x="92" y="14" width="64" height="6" rx="3" fill="#CFD7D4"/>
+
+    <text x="20" y="48" font-family="Fira Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="0.8" fill="#F97316">FEEEED · FULL TEXT</text>
+    <text x="20" y="74" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#1F2A27">Owning Your</text>
+    <text x="20" y="95" font-family="Georgia, serif" font-size="17" font-weight="700" fill="#1F2A27">Information Diet</text>
+    <text x="20" y="114" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#5F6E6A">Open Web Journal · Offline cached</text>
+    <line x1="20" y1="126" x2="228" y2="126" stroke="#CFD7D4" stroke-width="1"/>
+
+    <!-- Minimal figure placeholder -->
+    <rect x="20" y="140" width="208" height="72" rx="2" fill="#EFF3F1" stroke="#CFD7D4"/>
+    <line x1="34" y1="186" x2="214" y2="186" stroke="#F97316" stroke-width="2" opacity="0.65"/>
+    <rect x="34" y="156" width="76" height="6" fill="#1F2A27" opacity="0.28"/>
+    <rect x="34" y="168" width="120" height="5" fill="#5F6E6A" opacity="0.32"/>
+
+    <!-- Clean text lines -->
+    <rect x="20" y="228" width="206" height="6" fill="#1F2A27" opacity="0.72"/>
+    <rect x="20" y="242" width="192" height="6" fill="#5F6E6A" opacity="0.5"/>
+    <rect x="20" y="256" width="200" height="6" fill="#5F6E6A" opacity="0.5"/>
+    <rect x="20" y="270" width="146" height="6" fill="#5F6E6A" opacity="0.5"/>
+
+    <rect x="20" y="294" width="204" height="6" fill="#5F6E6A" opacity="0.4"/>
+    <rect x="20" y="308" width="188" height="6" fill="#5F6E6A" opacity="0.4"/>
+    <rect x="20" y="322" width="174" height="6" fill="#5F6E6A" opacity="0.4"/>
+
+    <!-- Bottom bar -->
+    <line x1="20" y1="364" x2="228" y2="364" stroke="#CFD7D4" stroke-width="1"/>
+    <text x="20" y="384" font-family="Fira Sans, sans-serif" font-size="9" font-weight="600" fill="#5F6E6A">Aa  ·  READER  ·  SAVE  ·  SHARE</text>
+  </g>
+</svg>

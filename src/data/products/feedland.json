@@ -1,0 +1,103 @@
+{
+  "name": "FeedLand",
+  "tagline": "Open-source \"River of News\" RSS reader & OPML network by Dave Winer.",
+  "description": "Created by RSS co-creator Dave Winer, FeedLand is an open-source, community-oriented RSS reader and OPML subscription database that organizes feeds into chronological \"Rivers\" and lets readers discover what others follow.",
+  "category": "self-hosted",
+  "website": "https://feedland.com/",
+  "repo": "scripting/feedland",
+  "platforms": [
+    "Web",
+    "Self-hosted"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "512 MB (incl. MySQL)",
+    "minRamZh": "512 MB（含必填 MySQL）",
+    "minCpu": "1 vCPU",
+    "database": "MySQL 8 (Required)",
+    "databaseZh": "MySQL 8（强制必填）",
+    "runtime": "Node.js",
+    "docker": true,
+    "arm64": true,
+    "note": "Node.js backend paired with mandatory MySQL 8 database.",
+    "noteZh": "Node.js 服务加上强制依赖的 MySQL 8 数据库。"
+  },
+  "features": [
+    "River of News view",
+    "Shared OPML lists",
+    "Feed discovery",
+    "Open-source Node.js",
+    "WebSockets updates"
+  ],
+  "highlights": [
+    "Built by RSS pioneer Dave Winer with first-class OPML sharing and feed discovery",
+    "Reverse-chronological \"River of News\" layout eliminates unread-count pressure",
+    "MIT open source and self-hostable"
+  ],
+  "tradeoffs": [
+    "Unconventional workflow compared to standard 3-pane readers",
+    "No mobile sync API for third-party apps"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "glance",
+    "newsblur"
+  ],
+  "github": {
+    "stars": 385,
+    "forks": 46,
+    "lastCommit": "2026-11-25",
+    "weeklyTrend": 5,
+    "activity": "active"
+  },
+  "accentColor": "#EA580C",
+  "addedAt": "2026-11-21",
+  "ecosystem": "Open Web",
+  "releases": [],
+  "icon": "/icons/feedland.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedland.svg",
+      "caption": "FeedLand interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "RSS 联合创始人 Dave Winer 打造的开源“新闻之河”与 OPML 发现平台。",
+      "description": "FeedLand 由 RSS 协议奠基人之一 Dave Winer 开源打造，采用无未读压力的“River of News”时间流形态，鼓励公开 OPML 订阅清单与开放网络源发现。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "原生围绕 OPML 共享与订阅源社交发现设计",
+        "“新闻之河”实时信息流彻底告别未读数焦虑",
+        "MIT 开源且支持自行部署"
+      ],
+      "tradeoffs": [
+        "交互逻辑与传统三栏阅读器差异较大",
+        "无面向第三方移动端的同步 API"
+      ]
+    }
+  }
+}

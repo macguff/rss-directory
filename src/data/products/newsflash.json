@@ -1,0 +1,108 @@
+{
+  "name": "NewsFlash",
+  "tagline": "The premier native GTK4 / Libadwaita open-source RSS reader for Linux.",
+  "description": "NewsFlash is a gorgeous, modern native Linux RSS client built in Rust and GTK4/Libadwaita. It seamlessly integrates with FreshRSS, Miniflux, Feedbin, Inoreader, Feedly, NewsBlur, Nextcloud News, Fever API, and local RSS with full-text scraping and offline reading.",
+  "category": "reader",
+  "website": "https://flathub.org/apps/io.gitlab.news_flash.NewsFlash",
+  "repo": "news-flash/news_flash_gtk",
+  "platforms": [
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Flatpak)",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "NewsBlur",
+    "Nextcloud News",
+    "Fever API",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Rust + GTK4 native",
+    "Full-text scraper",
+    "Two-way tag sync",
+    "Offline reading",
+    "Dark mode",
+    "Keyboard shortcuts"
+  ],
+  "highlights": [
+    "Benchmark native Linux desktop craft written in Rust + GTK4/Libadwaita",
+    "Supports nearly every sync backend including FreshRSS, Miniflux, Nextcloud News, and Feedbin",
+    "Fast built-in full-text article scraper and desktop notifications"
+  ],
+  "tradeoffs": [
+    "Linux desktop only",
+    "Best installed via Flatpak/Flathub"
+  ],
+  "alternatives": [
+    "rss-guard",
+    "liferea",
+    "fluent-reader",
+    "feedflow"
+  ],
+  "github": {
+    "stars": 1650,
+    "forks": 98,
+    "lastCommit": "2026-12-01",
+    "latestRelease": "v3.3.5",
+    "weeklyTrend": 18,
+    "activity": "active"
+  },
+  "accentColor": "#F59E0B",
+  "addedAt": "2026-12-05",
+  "releases": [
+    {
+      "version": "v3.3.5",
+      "date": "2026-12-01",
+      "summary": "Latest release of NewsFlash with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/newsflash.svg",
+  "screenshots": [
+    {
+      "url": "/previews/newsflash.webp",
+      "caption": "NewsFlash interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "Linux 桌面端颜值与体验首屈一指的 Rust + GTK4 原生开源阅读器。",
+      "description": "NewsFlash 使用 Rust 与 GTK4/Libadwaita 编写，是 Linux 桌面的标杆级原生 RSS 阅读器。完整支持 FreshRSS、Miniflux、Feedbin、Nextcloud News、Inoreader 与本地源，内置正文抓取与桌面通知。",
+      "priceDetail": "完全免费且 GPL-3.0 开源（Flatpak）",
+      "highlights": [
+        "Rust + GTK4 原生性能与 GNOME 现代桌面视觉体验",
+        "后端支持极其全面，含 FreshRSS、Miniflux、Nextcloud News 与双向标签",
+        "内置高速正文抓取与系统级新文章通知"
+      ],
+      "tradeoffs": [
+        "仅限 Linux 桌面平台",
+        "推荐通过 Flatpak / Flathub 安装"
+      ]
+    }
+  }
+}

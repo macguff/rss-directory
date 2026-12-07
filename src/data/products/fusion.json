@@ -1,0 +1,110 @@
+{
+  "name": "Fusion",
+  "tagline": "Modern, ultra-lightweight self-hosted RSS reader built with Go & SQLite.",
+  "description": "Fusion is a rising minimalist self-hosted RSS reader designed for homelabs and low-RAM VPS setups. Built with Go, SQLite, and a clean responsive React UI, it offers bookmarks, sniffing for RSS URLs, dark mode, and effortless single-container Docker deployment.",
+  "category": "self-hosted",
+  "website": "https://github.com/0x2E/fusion",
+  "repo": "0x2E/fusion",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "64 MB (incl. SQLite)",
+    "minRamZh": "64 MB（含 SQLite）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite (built-in)",
+    "databaseZh": "内置 SQLite（零外部依赖）",
+    "runtime": "Go (single binary)",
+    "docker": true,
+    "arm64": true,
+    "note": "Runs effortlessly on a 256 MB VPS or Raspberry Pi Zero.",
+    "noteZh": "可在 256 MB 极简 VPS 或树莓派上轻松常驻。"
+  },
+  "features": [
+    "Tiny memory footprint",
+    "Single Docker container",
+    "Embedded SQLite",
+    "Feed auto-discovery",
+    "Responsive mobile web"
+  ],
+  "highlights": [
+    "Featherweight Go + SQLite footprint (under 30MB RAM) ideal for homelabs",
+    "Clean, modern responsive web interface that feels great on mobile browsers too",
+    "Zero-hassle Docker Compose setup with built-in feed sniffer"
+  ],
+  "tradeoffs": [
+    "No Fever or Google Reader API yet for third-party native apps",
+    "Focused on single-user simplicity"
+  ],
+  "alternatives": [
+    "miniflux",
+    "yarr",
+    "freshrss",
+    "commafeed"
+  ],
+  "github": {
+    "stars": 2940,
+    "forks": 118,
+    "lastCommit": "2026-12-02",
+    "latestRelease": "v1.4.2",
+    "weeklyTrend": 48,
+    "activity": "active"
+  },
+  "accentColor": "#0F172A",
+  "addedAt": "2026-12-06",
+  "releases": [
+    {
+      "version": "v1.4.2",
+      "date": "2026-12-02",
+      "summary": "Latest release of Fusion with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/fusion.webp",
+  "screenshots": [
+    {
+      "url": "/previews/fusion.webp",
+      "caption": "Fusion interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "专为 Homelab 打造的新锐超轻量 Go + SQLite 自托管阅读器。",
+      "description": "Fusion 是 r/selfhosted 社区近来备受欢迎的极简自托管 RSS 阅读器，基于 Go + SQLite 与现代响应式 Web 界面，内存占用不足 30MB，单容器 Docker 秒级启动。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "内存占用极低（<30MB），非常适合 NAS 与小内存 VPS",
+        "自带现代清爽的响应式 Web 界面，手机浏览器访问体验也很顺手",
+        "内置网页订阅源自动嗅探，单容器零依赖部署"
+      ],
+      "tradeoffs": [
+        "暂未提供 Fever / Google Reader API 对接原生 App",
+        "定位单用户轻量自用"
+      ]
+    }
+  }
+}

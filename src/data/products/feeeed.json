@@ -1,0 +1,92 @@
+{
+  "name": "Feeeed",
+  "tagline": "Your personal internet feed—calm, visual, and algorithm-free.",
+  "description": "Feeeed reimagines RSS as a delightful personal daily newspaper on iOS. Beyond RSS and Atom feeds, it brings together newsletters, YouTube channels, Reddit, podcasts, weather, and daily reminders into a playful, card-based timeline without engagement algorithms or unread-count anxiety.",
+  "category": "reader",
+  "website": "https://feeeed.nateparrott.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free · Optional one-time/supporter upgrades",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Local",
+    "iCloud"
+  ],
+  "features": [
+    "Visual card stream",
+    "YouTube feeds",
+    "Newsletter support",
+    "Custom widgets",
+    "Calm no-badge reading",
+    "Keyword filters"
+  ],
+  "highlights": [
+    "Playful, magazine-like iOS interface that eliminates unread-count guilt",
+    "Great feed discovery and frictionless subscription from Safari Share Sheet",
+    "Combines RSS, YouTube, newsletters, and daily widgets in one personal feed"
+  ],
+  "tradeoffs": [
+    "No FreshRSS, Miniflux, or third-party backend sync",
+    "iOS / iPadOS only"
+  ],
+  "alternatives": [
+    "reeder",
+    "netnewswire",
+    "folo",
+    "unread"
+  ],
+  "releases": [
+    {
+      "version": "2.8",
+      "date": "2026-10-20",
+      "summary": "Added customizable home-screen digest widgets and improved newsletter parsing."
+    }
+  ],
+  "accentColor": "#F97316",
+  "icon": "/icons/feeeed.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feeeed.webp",
+      "caption": "Playful visual card feed mixing articles, videos, and daily digest cards",
+      "device": "mobile"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-02",
+  "i18n": {
+    "zh": {
+      "tagline": "轻松无压、视觉化的个人互联网信息流。",
+      "description": "Feeeed 在 iOS 上把 RSS 重构为一份充满趣味的私人日报。除了 RSS/Atom，它还能把 Newsletter、YouTube 频道、Reddit、播客与小组件融进卡片式阅读流，弱化未读小红点焦虑，让刷信息源变得轻松愉快。",
+      "priceDetail": "免费使用 · 可选一次性支持者内购",
+      "highlights": [
+        "杂志卡片式 iOS 设计，大幅缓解“未读数焦虑”",
+        "订阅源发现体验极佳，配合 Safari 分享扩展一键订阅",
+        "将 RSS、YouTube、Newsletter 与每日小组件整合到同一信息流"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS、Miniflux 等第三方服务端同步",
+        "仅支持 iOS / iPadOS"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": true
+  }
+}

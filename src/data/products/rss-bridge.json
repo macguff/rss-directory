@@ -1,0 +1,114 @@
+{
+  "name": "RSS-Bridge",
+  "tagline": "Self-hosted PHP feed generator turning websites without RSS into clean feeds.",
+  "description": "RSS-Bridge is a lightweight, battle-tested open-source PHP project that generates RSS, Atom, and JSON feeds for hundreds of websites that lack native feeds—often paired directly with FreshRSS or Miniflux.",
+  "category": "tool",
+  "website": "https://github.com/RSS-Bridge/rss-bridge",
+  "repo": "RSS-Bridge/rss-bridge",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "Unlicense",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "128 MB (no DB)",
+    "minRamZh": "128 MB（无数据库）",
+    "minCpu": "1 vCPU",
+    "database": "None (file cache)",
+    "databaseZh": "无需数据库（文件缓存）",
+    "runtime": "PHP 8.1+",
+    "docker": true,
+    "arm64": true,
+    "note": "Stateless scraping bridge; requires only local cache storage.",
+    "noteZh": "无状态抓取桥接服务，仅需本地缓存目录。"
+  },
+  "features": [
+    "400+ site bridges",
+    "Lightweight PHP",
+    "No headless browser needed",
+    "JSON Feed output",
+    "Docker ready"
+  ],
+  "highlights": [
+    "Much lighter on RAM than Node/Puppeteer generators—runs easily on Raspberry Pi",
+    "400+ community bridges outputting Atom, RSS, and JSON Feed",
+    "Public-domain (Unlicense) and pairs effortlessly with FreshRSS"
+  ],
+  "tradeoffs": [
+    "Fewer total routes than RSSHub",
+    "Sites requiring heavy JS execution are harder to scrape in pure PHP"
+  ],
+  "alternatives": [
+    "rsshub",
+    "changedetection",
+    "politepol",
+    "huginn"
+  ],
+  "github": {
+    "stars": 7650,
+    "forks": 1740,
+    "lastCommit": "2026-12-04",
+    "latestRelease": "2026-11-18",
+    "weeklyTrend": 32,
+    "activity": "active"
+  },
+  "accentColor": "#F97316",
+  "addedAt": "2026-12-03",
+  "ecosystem": "Open Web",
+  "releases": [
+    {
+      "version": "2026-11-18",
+      "date": "2026-12-04",
+      "summary": "Latest release of RSS-Bridge with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/rss-bridge.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rss-bridge.webp",
+      "caption": "RSS-Bridge interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "轻量极简的 PHP 自托管转源神器，RSSHub 的经典轻量替代方案。",
+      "description": "RSS-Bridge 是一款久经考验的公有领域开源 PHP 工具，内置 400+ 站点桥接器，可将无原生 RSS 的网站转为标准 Atom/RSS/JSON Feed，极适合与 FreshRSS 搭配部署。",
+      "priceDetail": "完全免费且 Unlicense 开源",
+      "highlights": [
+        "纯 PHP 架构无需无头浏览器，树莓派/低配 NAS 内存占用极低",
+        "内置 400+ 社区维护的网站适配器，支持输出 JSON Feed",
+        "与 FreshRSS、Miniflux 搭配极佳"
+      ],
+      "tradeoffs": [
+        "覆盖路由总量少于 RSSHub",
+        "面对强依赖前端 JS 渲染的网站抓取能力弱于无头浏览器方案"
+      ]
+    }
+  }
+}

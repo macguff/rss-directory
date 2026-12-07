@@ -1,0 +1,138 @@
+{
+  "name": "Reeder",
+  "tagline": "A minimal, ultra-polished reading experience for Apple platforms.",
+  "description": "Reeder is one of the most iconic native RSS clients on iOS, iPadOS, and macOS. Known for buttery typography, gesture-driven triage, and crisp visual craft, Reeder Classic supports major third-party sync services like FreshRSS, Miniflux, and Feedbin with a one-time purchase, while the newer Reeder introduces a unified iCloud timeline across RSS, Mastodon, Bluesky, and YouTube.",
+  "category": "reader",
+  "website": "https://reederapp.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "$4.99–$9.99 one-time (Reeder Classic) · Subscription for New Reeder",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "ActivityPub",
+    "AT Protocol"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Fever API",
+    "iCloud",
+    "Local",
+    "BazQux"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Bionic Reading",
+    "Offline reading",
+    "Read-it-later",
+    "Custom gestures",
+    "Keyboard shortcuts"
+  ],
+  "highlights": [
+    "Benchmark native SwiftUI/AppKit craft on iPhone, iPad, and Mac",
+    "Reeder Classic supports FreshRSS & Miniflux via Fever/Google Reader API with a one-time purchase",
+    "Built-in Bionic Reading and crisp typography controls"
+  ],
+  "tradeoffs": [
+    "Apple ecosystem only (no Android, Windows, or Web)",
+    "New Reeder shifted toward a unified feed timeline without classic unread counts"
+  ],
+  "alternatives": [
+    "netnewswire",
+    "lire",
+    "unread",
+    "feeeed",
+    "folo"
+  ],
+  "releases": [
+    {
+      "version": "Reeder Classic 5.4",
+      "date": "2026-08-18",
+      "summary": "Improved FreshRSS sync reliability, macOS Sequoia refinements, and updated Reader View parser."
+    },
+    {
+      "version": "Reeder 2025.6",
+      "date": "2026-06-10",
+      "summary": "Added Bluesky AT Protocol list timelines and improved iCloud sync speed."
+    }
+  ],
+  "accentColor": "#E86A33",
+  "icon": "/icons/reeder.webp",
+  "screenshots": [
+    {
+      "url": "/previews/reeder.webp",
+      "label": "Light · 3-Pane",
+      "labelZh": "浅色三栏",
+      "caption": "Three-pane minimal reading workspace on macOS (Light theme)",
+      "captionZh": "macOS 经典浅色三栏阅读工作区",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/reeder-dark.webp",
+      "caption": "Low-glare dark reading workspace across feeds, timeline, and article view",
+      "captionZh": "低眩光深色三栏界面，适合夜间专注阅读",
+      "label": "Dark Mode",
+      "labelZh": "深色模式",
+      "theme": "dark",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/reeder-mixed.webp",
+      "caption": "Dark sidebar paired with crisp light reading canvas",
+      "captionZh": "深色侧边栏搭配纸感浅色阅读区",
+      "label": "Mixed Theme",
+      "labelZh": "混合配色",
+      "theme": "mixed",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/reeder-bionic.webp",
+      "caption": "Built-in Bionic Reading typography mode for faster long-form scanning",
+      "captionZh": "内置仿生阅读排版模式，提升长文扫读速度",
+      "label": "Bionic Reading",
+      "labelZh": "仿生正文阅读",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-10-01",
+  "i18n": {
+    "zh": {
+      "tagline": "苹果生态极具口碑的极简原生 RSS 阅读体验。",
+      "description": "Reeder 是 iOS、iPadOS 与 macOS 上最具代表性的原生 RSS 客户端之一，以细腻排版、顺滑手势与高度克制的视觉工艺著称。Reeder Classic 支持一次性买断并直连 FreshRSS、Miniflux、Feedbin 等主流同步后端；新版 Reeder 则转向基于 iCloud 的统一信息流，打通 RSS、Mastodon、Bluesky 与 YouTube。",
+      "priceDetail": "Reeder Classic 买断约 $4.99–$9.99 · 新版 Reeder 为订阅制",
+      "highlights": [
+        "iPhone、iPad 与 Mac 标杆级原生 SwiftUI/AppKit 交互手感",
+        "Reeder Classic 买断即可通过 Fever / Google Reader API 稳定同步 FreshRSS 与 Miniflux",
+        "内置仿生阅读（Bionic Reading）与精细的排版主题控制"
+      ],
+      "tradeoffs": [
+        "仅支持苹果生态（无 Android、Windows 或 Web 版）",
+        "新版 Reeder 弱化了传统未读计数与三栏工作流，偏重统一时间线"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  }
+}

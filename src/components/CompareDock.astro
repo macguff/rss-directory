@@ -1,0 +1,154 @@
+---
+import { localePath, UI, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale?: Locale;
+}
+
+const { locale = 'en' } = Astro.props;
+const t = UI[locale];
+const compareBase = localePath('/compare', locale);
+---
+
+<div
+  id="compare-dock"
+  data-compare-base={compareBase}
+  data-label-add={t.card.compare}
+  data-label-selected={t.card.selected}
+  class="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 hidden max-w-[95vw] sm:max-w-4xl w-auto"
+>
+  <div class="flex items-center gap-3 px-4 py-2.5 bg-[var(--ink)] text-[var(--bg)] border border-[var(--ink)] rounded-[2px]">
+    <span class="font-display uppercase tracking-[0.05em] text-[0.78rem] font-bold opacity-70 hidden sm:inline shrink-0">
+      {t.card.compareNow}
+    </span>
+
+    <div id="compare-dock-items" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+
+    <div class="h-5 w-px bg-[var(--bg)]/25 shrink-0"></div>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <button
+        id="compare-clear"
+        type="button"
+        class="text-[0.76rem] font-semibold opacity-75 hover:opacity-100 px-1.5 py-1 cursor-pointer"
+      >
+        {t.card.clear}
+      </button>
+      <a
+        id="compare-go"
+        href={compareBase}
+        class="inline-flex items-center gap-1 text-[0.78rem] font-semibold px-3 py-1.5 rounded-[2px] bg-[var(--accent)] text-[oklch(0.98_0.005_180)] hover:opacity-90 transition-opacity whitespace-nowrap"
+      >
+        {t.card.compareNow} (<span id="compare-count" class="tabular">0</span>) →
+      </a>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (() => {
+    const STORAGE_KEY = 'rssdir-compare-list';
+    const MAX_ITEMS = 4;
+    const dockEl = document.getElementById('compare-dock');
+    const compareBase = dockEl?.getAttribute('data-compare-base') || '/compare';
+    const labelAdd = dockEl?.getAttribute('data-label-add') || '+ Compare';
+    const labelSelected = dockEl?.getAttribute('data-label-selected') || '✓ Selected';
+
+    function loadList() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveList(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      renderDock(list);
+      syncButtons(list);
+    }
+
+    function syncButtons(list) {
+      const slugs = new Set(list.map((i) => i.slug));
+      document.querySelectorAll('[data-compare-toggle]').forEach((btn) => {
+        const slug = btn.getAttribute('data-compare-toggle');
+        const label = btn.querySelector('[data-compare-label]');
+        const active = slugs.has(slug);
+        btn.classList.toggle('ed-btn-active', active);
+        if (label) label.textContent = active ? labelSelected : labelAdd;
+      });
+    }
+
+    function renderDock(list) {
+      const dock = document.getElementById('compare-dock');
+      const itemsEl = document.getElementById('compare-dock-items');
+      const countEl = document.getElementById('compare-count');
+      const goEl = document.getElementById('compare-go');
+      if (!dock || !itemsEl || !countEl || !goEl) return;
+
+      const isComparePage =
+        window.location.pathname === '/compare' ||
+        window.location.pathname.startsWith('/compare/') ||
+        window.location.pathname === '/zh/compare' ||
+        window.location.pathname.startsWith('/zh/compare/');
+
+      if (list.length === 0 || isComparePage) {
+        dock.classList.add('hidden');
+        return;
+      }
+
+      dock.classList.remove('hidden');
+      countEl.textContent = String(list.length);
+      goEl.setAttribute('href', `${compareBase}?apps=${list.map((i) => i.slug).join(',')}`);
+
+      itemsEl.innerHTML = list
+        .map(
+          (item) => `
+          <span class="inline-flex items-center gap-1.5 px-2 py-1 border border-current/25 rounded-[2px] text-[0.76rem] font-medium whitespace-nowrap">
+            <img src="${item.icon}" alt="" class="w-4 h-4 rounded-[2px]" />
+            <span>${item.name}</span>
+            <button type="button" data-remove-compare="${item.slug}" class="opacity-65 hover:opacity-100 ml-0.5 cursor-pointer" aria-label="Remove ${item.name}">×</button>
+          </span>
+        `
+        )
+        .join('');
+
+      itemsEl.querySelectorAll('[data-remove-compare]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const slug = btn.getAttribute('data-remove-compare');
+          saveList(loadList().filter((i) => i.slug !== slug));
+        });
+      });
+    }
+
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-compare-toggle]');
+      if (!btn) return;
+      e.preventDefault();
+      e.stopPropagation();
+
+      const slug = btn.getAttribute('data-compare-toggle');
+      const name = btn.getAttribute('data-compare-name') || slug;
+      const icon = btn.getAttribute('data-compare-icon') || '/favicon.svg';
+      const current = loadList();
+      const exists = current.some((i) => i.slug === slug);
+
+      if (exists) {
+        saveList(current.filter((i) => i.slug !== slug));
+      } else {
+        if (current.length >= MAX_ITEMS) {
+          current.shift();
+        }
+        saveList([...current, { slug, name, icon }]);
+      }
+    });
+
+    document.getElementById('compare-clear')?.addEventListener('click', () => saveList([]));
+
+    const initial = loadList();
+    renderDock(initial);
+    syncButtons(initial);
+  })();
+</script>

@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#161C1B"/>
+
+  <g transform="translate(36, 30)">
+    <rect width="728" height="440" rx="3" fill="#1E2524" stroke="#465451" stroke-width="1.5"/>
+
+    <!-- Window Bar -->
+    <rect width="728" height="32" fill="#19201F"/>
+    <line x1="0" y1="32" x2="728" y2="32" stroke="#323E3C" stroke-width="1"/>
+    <circle cx="18" cy="16" r="4" fill="#9AA8A4" opacity="0.45"/>
+    <circle cx="32" cy="16" r="4" fill="#9AA8A4" opacity="0.45"/>
+    <circle cx="46" cy="16" r="4" fill="#9AA8A4" opacity="0.45"/>
+    <text x="364" y="20" text-anchor="middle" font-family="Fira Sans, sans-serif" font-size="10.5" font-weight="600" letter-spacing="0.4" fill="#9AA8A4">FOLO</text>
+
+    <!-- Pane 1: Sidebar -->
+    <rect x="0" y="32" width="148" height="408" fill="#19201F"/>
+    <line x1="148" y1="32" x2="148" y2="440" stroke="#323E3C" stroke-width="1"/>
+
+    <rect x="14" y="48" width="120" height="2" fill="#EBF0EE"/>
+    <text x="14" y="68" font-family="Fira Sans, sans-serif" font-size="11" font-weight="700" fill="#FF5C00">Today</text>
+    <text x="134" y="68" text-anchor="end" font-family="ui-monospace, monospace" font-size="10.5" font-weight="700" fill="#FF5C00">24</text>
+    <line x1="14" y1="78" x2="134" y2="78" stroke="#323E3C" stroke-width="1"/>
+
+    
+      <text x="14" y="102" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">All Unread</text>
+      <line x1="14" y1="110" x2="134" y2="110" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+      <text x="14" y="130" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">Starred</text>
+      <line x1="14" y1="138" x2="134" y2="138" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+      <text x="14" y="158" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">Tech &amp; Dev</text>
+      <line x1="14" y1="166" x2="134" y2="166" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+      <text x="14" y="186" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">Design</text>
+      <line x1="14" y1="194" x2="134" y2="194" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+      <text x="14" y="214" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">Self-Hosted</text>
+      <line x1="14" y1="222" x2="134" y2="222" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+      <text x="14" y="242" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#9AA8A4">Open Web</text>
+      <line x1="14" y1="250" x2="134" y2="250" stroke="#323E3C" stroke-width="0.7" opacity="0.6"/>
+
+    <text x="14" y="418" font-family="ui-monospace, monospace" font-size="9" fill="#9AA8A4">SYNCED · JUST NOW</text>
+
+    <!-- Pane 2: Article List -->
+    <line x1="364" y1="32" x2="364" y2="440" stroke="#323E3C" stroke-width="1"/>
+    
+      <g transform="translate(148, 36)">
+        <rect width="216" height="76" fill="#262F2E"/>
+        <rect width="3" height="76" fill="#FF5C00"/>
+        <text x="14" y="26" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="700" fill="#EBF0EE">The Future of Open RSS</text>
+        <text x="14" y="44" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#FF5C00">Stratechery · 8m</text>
+        <rect x="14" y="54" width="136" height="4" fill="#9AA8A4" opacity="0.25"/>
+        <line x1="14" y1="76" x2="202" y2="76" stroke="#323E3C" stroke-width="1"/>
+      </g>
+      <g transform="translate(148, 114)">
+        <rect width="216" height="76" fill="transparent"/>
+        <rect width="3" height="76" fill="transparent"/>
+        <text x="14" y="26" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#EBF0EE">SwiftUI Performance Notes</text>
+        <text x="14" y="44" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#9AA8A4">NSHipster · 25m</text>
+        <rect x="14" y="54" width="136" height="4" fill="#9AA8A4" opacity="0.25"/>
+        <line x1="14" y1="76" x2="202" y2="76" stroke="#323E3C" stroke-width="1"/>
+      </g>
+      <g transform="translate(148, 192)">
+        <rect width="216" height="76" fill="transparent"/>
+        <rect width="3" height="76" fill="transparent"/>
+        <text x="14" y="26" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#EBF0EE">Self-Hosting FreshRSS 1.25</text>
+        <text x="14" y="44" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#9AA8A4">Selfh.st · 1h</text>
+        <rect x="14" y="54" width="136" height="4" fill="#9AA8A4" opacity="0.25"/>
+        <line x1="14" y1="76" x2="202" y2="76" stroke="#323E3C" stroke-width="1"/>
+      </g>
+      <g transform="translate(148, 270)">
+        <rect width="216" height="76" fill="transparent"/>
+        <rect width="3" height="76" fill="transparent"/>
+        <text x="14" y="26" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#EBF0EE">JSON Feed &amp; ActivityPub</text>
+        <text x="14" y="44" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#9AA8A4">IndieWeb · 3h</text>
+        <rect x="14" y="54" width="136" height="4" fill="#9AA8A4" opacity="0.25"/>
+        <line x1="14" y1="76" x2="202" y2="76" stroke="#323E3C" stroke-width="1"/>
+      </g>
+      <g transform="translate(148, 348)">
+        <rect width="216" height="76" fill="transparent"/>
+        <rect width="3" height="76" fill="transparent"/>
+        <text x="14" y="26" font-family="Fira Sans, sans-serif" font-size="11.5" font-weight="600" fill="#EBF0EE">Calm Reading Environments</text>
+        <text x="14" y="44" font-family="Fira Sans, sans-serif" font-size="9.5" fill="#9AA8A4">Craig Mod · 5h</text>
+        <rect x="14" y="54" width="136" height="4" fill="#9AA8A4" opacity="0.25"/>
+        <line x1="14" y1="76" x2="202" y2="76" stroke="#323E3C" stroke-width="1"/>
+      </g>
+
+    <!-- Pane 3: Reader Article -->
+    <g transform="translate(388, 54)">
+      <text x="0" y="10" font-family="Fira Sans, sans-serif" font-size="9" font-weight="700" letter-spacing="0.9" fill="#FF5C00">FULL TEXT · FOLO</text>
+      <text x="0" y="38" font-family="Fira Sans Condensed, Arial Narrow, sans-serif" font-size="22" font-weight="800" fill="#EBF0EE">THE FUTURE OF OPEN RSS</text>
+      <text x="0" y="56" font-family="Fira Sans, sans-serif" font-size="10" fill="#9AA8A4">Published today · 5 min read · Zero algorithmic noise</text>
+      <line x1="0" y1="68" x2="314" y2="68" stroke="#323E3C" stroke-width="1"/>
+
+      <!-- Editorial Figure Block -->
+      <rect x="0" y="82" width="314" height="96" rx="2" fill="#262F2E" stroke="#323E3C"/>
+      <rect x="16" y="100" width="126" height="8" fill="#EBF0EE" opacity="0.28"/>
+      <rect x="16" y="116" width="184" height="6" fill="#9AA8A4" opacity="0.28"/>
+      <rect x="16" y="148" width="282" height="3" fill="#FF5C00" opacity="0.65"/>
+
+      <!-- Clean Paragraphs -->
+      <rect x="0" y="198" width="312" height="6.5" fill="#EBF0EE" opacity="0.72"/>
+      <rect x="0" y="213" width="296" height="6.5" fill="#9AA8A4" opacity="0.48"/>
+      <rect x="0" y="228" width="304" height="6.5" fill="#9AA8A4" opacity="0.48"/>
+      <rect x="0" y="243" width="228" height="6.5" fill="#9AA8A4" opacity="0.48"/>
+
+      <rect x="0" y="268" width="308" height="6.5" fill="#9AA8A4" opacity="0.38"/>
+      <rect x="0" y="283" width="288" height="6.5" fill="#9AA8A4" opacity="0.38"/>
+      <rect x="0" y="298" width="256" height="6.5" fill="#9AA8A4" opacity="0.38"/>
+
+      <!-- Pull-quote callout -->
+      <line x1="0" y1="326" x2="314" y2="326" stroke="#EBF0EE" stroke-width="1"/>
+      <text x="0" y="346" font-family="Fira Sans, sans-serif" font-size="10" fill="#9AA8A4">Subscribe directly via RSS, Atom, JSON Feed, or FreshRSS.</text>
+      <line x1="0" y1="358" x2="314" y2="358" stroke="#EBF0EE" stroke-width="1"/>
+    </g>
+  </g>
+</svg>

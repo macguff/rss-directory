@@ -1,0 +1,110 @@
+{
+  "name": "Stringer",
+  "tagline": "Self-hosted, anti-social RSS reader with zero social clutter.",
+  "description": "Stringer is a minimalist open-source self-hosted RSS reader written in Ruby on Rails. Built around the philosophy of calm, private reading with no social features, no algorithms, and fast keyboard navigation.",
+  "category": "self-hosted",
+  "website": "https://github.com/stringer-rss/stringer",
+  "repo": "stringer-rss/stringer",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Fever API"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "512 MB (incl. PostgreSQL)",
+    "minRamZh": "512 MB（含必填 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "PostgreSQL (Required)",
+    "databaseZh": "PostgreSQL（强制必填）",
+    "runtime": "Ruby on Rails",
+    "docker": true,
+    "arm64": true,
+    "note": "Rails web server plus scheduled fetcher and mandatory PostgreSQL.",
+    "noteZh": "Rails 应用进程 + 定时抓取器 + 必填 PostgreSQL 组合。"
+  },
+  "features": [
+    "Zero social bloat",
+    "Keyboard shortcuts",
+    "Fever API",
+    "Docker ready",
+    "OPML import/export"
+  ],
+  "highlights": [
+    "Calm, anti-social reading philosophy with clean minimalist web layout",
+    "Includes Fever API compatibility for mobile readers",
+    "Simple single-user setup with Docker or Heroku/Fly.io"
+  ],
+  "tradeoffs": [
+    "Requires PostgreSQL and Ruby runtime",
+    "Fewer power-user features than FreshRSS or Miniflux"
+  ],
+  "alternatives": [
+    "miniflux",
+    "yarr",
+    "fusion",
+    "freshrss"
+  ],
+  "github": {
+    "stars": 4650,
+    "forks": 455,
+    "lastCommit": "2026-11-19",
+    "latestRelease": "2026.11",
+    "weeklyTrend": 11,
+    "activity": "steady"
+  },
+  "accentColor": "#E11D48",
+  "addedAt": "2026-11-15",
+  "releases": [
+    {
+      "version": "2026.11",
+      "date": "2026-11-19",
+      "summary": "Latest release of Stringer with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/stringer.webp",
+  "screenshots": [
+    {
+      "url": "/previews/stringer.webp",
+      "caption": "Stringer interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "坚持“反社交”极简理念的开源自托管 RSS 阅读器。",
+      "description": "Stringer 是一款基于 Ruby 的开源自托管阅读器，倡导完全私密、无社交噪音的安静阅读体验，支持全键盘快捷操作与 Fever API。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "极度克制的反社交阅读理念，无任何干扰元素",
+        "支持 Fever API 对接第三方移动阅读器",
+        "开源社区长期维护，支持 Docker 快速部署"
+      ],
+      "tradeoffs": [
+        "依赖 Ruby 与 PostgreSQL 环境",
+        "扩展能力与过滤规则不如 FreshRSS"
+      ]
+    }
+  }
+}

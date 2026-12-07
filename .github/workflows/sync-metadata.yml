@@ -1,0 +1,44 @@
+name: Sync GitHub Metadata & Link Health
+
+on:
+  schedule:
+    # Run every Monday at 03:00 UTC
+    - cron: '0 3 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync GitHub stars, releases & activity
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: npm run sync:github
+
+      - name: Verify product website link health
+        run: npm run check:links
+
+      - name: Verify Astro + Pagefind build
+        run: npm run build
+
+      - name: Commit updated product metadata & health report
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add src/data/products/ src/data/site-health.json
+          git diff --staged --quiet || (git commit -m "chore(data): sync GitHub metrics and link health" && git push)

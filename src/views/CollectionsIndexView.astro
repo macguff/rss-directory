@@ -1,0 +1,85 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllProducts } from '../lib/products';
+import { getLocalizedCollections } from '../lib/collections';
+import { localePath, UI, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const products = await getAllProducts(locale);
+const collections = getLocalizedCollections(locale);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.collections.title}
+  description={t.collections.desc}
+  activeNav="collections"
+>
+  <section class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-10 pb-12">
+    <header class="rule-heavy pt-5 pb-7 border-b border-[var(--line)]">
+      <span class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent)]">
+        {t.collections.kicker}
+      </span>
+      <h1
+        class:list={[
+          'mt-1 font-display font-extrabold text-[var(--ink)]',
+          locale === 'zh'
+            ? 'text-[clamp(2rem,4vw,3.1rem)] leading-[1.1]'
+            : 'uppercase text-[clamp(2.2rem,4.5vw,3.6rem)] leading-[0.95] tracking-[-0.025em]',
+        ]}
+      >
+        {t.collections.title}
+      </h1>
+      <p class="mt-3 text-[0.98rem] text-[var(--ink-soft)] max-w-[66ch]">
+        {t.collections.desc}
+      </p>
+    </header>
+
+    <div class="divide-y divide-[var(--line)] border-b border-[var(--line)]">
+      {collections.map((col) => {
+        const items = products.filter(col.filter);
+        return (
+          <a
+            href={localePath(`/collections/${col.slug}`, locale)}
+            class="group py-6 grid grid-cols-1 md:grid-cols-[minmax(220px,0.85fr)_minmax(0,1.4fr)_auto] gap-x-8 gap-y-3 items-center hover:bg-[var(--bg-soft)]/50 transition-colors"
+          >
+            <div>
+              <div class="ed-meta mb-1">
+                <span class="ed-chip">{col.badge}</span>
+                <span class="ed-chip ed-chip-accent tabular">{items.length} {t.collections.entries}</span>
+              </div>
+              <h2 class="font-display font-bold text-[1.4rem] leading-[1.1] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                {col.title}
+              </h2>
+            </div>
+
+            <p class="text-[0.88rem] text-[var(--ink-soft)] max-w-[62ch] leading-relaxed">
+              {col.description}
+            </p>
+
+            <div class="flex items-center justify-between md:justify-end gap-4">
+              <div class="flex items-center gap-1.5">
+                {items.slice(0, 4).map((item) => (
+                  <img
+                    src={item.icon}
+                    alt={item.name}
+                    title={item.name}
+                    class="w-6 h-6 rounded-[3px]"
+                  />
+                ))}
+              </div>
+              <span class="text-[0.82rem] font-semibold text-[var(--accent-deep)] group-hover:text-[var(--accent)] whitespace-nowrap">
+                {t.home.open}
+              </span>
+            </div>
+          </a>
+        );
+      })}
+    </div>
+  </section>
+</BaseLayout>

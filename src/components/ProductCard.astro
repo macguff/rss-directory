@@ -1,0 +1,129 @@
+---
+import { formatStars, pricingLabel, type Product } from '../lib/products';
+import { localePath, UI, type Locale } from '../lib/i18n';
+
+interface Props {
+  product: Product;
+  locale?: Locale;
+}
+
+const { product, locale = 'en' } = Astro.props;
+const t = UI[locale];
+const previewUrl = product.screenshots[0]?.url ?? '/previews/reeder.svg';
+const domain = product.website.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
+const detailHref = localePath(`/readers/${product.slug}`, locale);
+
+const pricingChipClass: Record<Product['pricingModel'], string> = {
+  free: 'ed-chip-free',
+  freemium: 'ed-chip-paid',
+  'one-time': 'ed-chip-paid',
+  subscription: 'ed-chip-saas',
+};
+---
+
+<article
+  class="product-card-item flex flex-col pb-6 border-b border-[var(--line)]"
+  data-product-card
+  data-slug={product.slug}
+  data-name={product.name.toLowerCase()}
+  data-tagline={product.tagline.toLowerCase()}
+  data-category={product.category}
+  data-platforms={product.platforms.join(',')}
+  data-sync={product.syncBackends.join(',')}
+  data-protocols={product.protocols.join(',')}
+  data-pricing={product.pricingModel}
+  data-native={product.native ? 'true' : 'false'}
+  data-opensource={product.openSource ? 'true' : 'false'}
+  data-stars={product.github?.stars ?? 0}
+  data-featured={product.featured ? '1' : '0'}
+  data-ecosystem={product.ecosystem}
+  data-greader={product.compatibility?.googleReaderApi ? 'true' : 'false'}
+  data-fever={product.compatibility?.feverApi ? 'true' : 'false'}
+  data-twoway={product.compatibility?.twoWayTags ? 'true' : 'false'}
+  data-offline={product.compatibility?.offlineFullText ? 'true' : 'false'}
+  data-icloud={product.compatibility?.iCloudSync ? 'true' : 'false'}
+  data-push={product.compatibility?.pushNotifications ? 'true' : 'false'}
+>
+  <!-- Hairline-framed visual preview (hidden in Editorial List mode) -->
+  <a
+    href={detailHref}
+    class="product-card-grid-media block aspect-[16/10] w-full overflow-hidden border border-[var(--line)] rounded-[2px] bg-[var(--bg-soft)] mb-3.5 group"
+  >
+    <img
+      src={previewUrl}
+      alt={`${product.name} interface preview`}
+      loading="lazy"
+      class="w-full h-full object-cover transition-opacity duration-200 group-hover:opacity-90"
+    />
+  </a>
+
+  <!-- Structured body -->
+  <div class="product-card-body flex-1 flex flex-col">
+    <div>
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <img
+            src={product.icon}
+            alt=""
+            width="26"
+            height="26"
+            class="w-[26px] h-[26px] rounded-[3px] shrink-0"
+          />
+          <h3 class="font-display font-bold text-[1.35rem] leading-[1.08] tracking-[-0.01em] text-[var(--ink)] truncate">
+            <a href={detailHref} class="hover:text-[var(--accent)] transition-colors">
+              {product.name}
+            </a>
+          </h3>
+        </div>
+
+        <button
+          type="button"
+          data-compare-toggle={product.slug}
+          data-compare-name={product.name}
+          data-compare-icon={product.icon}
+          class="shrink-0 px-2 py-0.5 text-[0.72rem] font-semibold border border-[var(--line)] rounded-[2px] text-[var(--ink-soft)] hover:border-[var(--ink)] hover:text-[var(--ink)] transition-colors cursor-pointer"
+          aria-label={`Compare ${product.name}`}
+        >
+          <span data-compare-label>{t.card.compare}</span>
+        </button>
+      </div>
+
+      <!-- Typographic slash-separated metadata -->
+      <div class="ed-meta mt-2">
+        {product.openSource && <span class="ed-chip ed-chip-os">{t.card.openSource}</span>}
+        <span class:list={['ed-chip', pricingChipClass[product.pricingModel]]}>
+          {pricingLabel(product.pricingModel, locale)}
+        </span>
+        {product.native && <span class="ed-chip">{t.card.native}</span>}
+        {product.syncBackends.includes('FreshRSS') && product.category === 'reader' && (
+          <span class="ed-chip ed-chip-accent">FreshRSS</span>
+        )}
+        {product.category === 'self-hosted' && <span class="ed-chip">{t.card.selfHosted}</span>}
+      </div>
+    </div>
+
+    <div class="mt-2.5 flex-1 flex flex-col justify-between">
+      <p class="text-[0.88rem] leading-[1.58] text-[var(--ink-soft)] max-w-[68ch]">
+        {product.tagline}
+      </p>
+
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 text-[0.78rem]">
+        <span class="text-[var(--ink-soft)]">
+          {product.platforms.slice(0, 4).join(' · ')}
+          {product.platforms.length > 4 ? ` +${product.platforms.length - 4}` : ''}
+        </span>
+
+        <div class="flex items-center gap-3 tabular">
+          {product.github && (
+            <span class="text-[var(--ink-soft)] font-mono-ed text-[0.74rem]" title={`${product.github.stars.toLocaleString()} GitHub stars`}>
+              ★ {formatStars(product.github.stars)}
+            </span>
+          )}
+          <a href={detailHref} class="ed-link font-medium">
+            {domain}
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,337 @@
+{
+  "checkedAt": "2026-12-06",
+  "total": 54,
+  "healthy": 47,
+  "brokenCount": 7,
+  "passRate": 87,
+  "broken": [
+    {
+      "slug": "feeder-co",
+      "name": "Feeder.co",
+      "url": "https://feeder.co/",
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "slug": "feedly",
+      "name": "Feedly",
+      "url": "https://feedly.com/",
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "slug": "inoreader",
+      "name": "Inoreader",
+      "url": "https://www.inoreader.com/",
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "slug": "folo",
+      "name": "Folo",
+      "url": "https://folo.is/",
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "slug": "newsblur",
+      "name": "NewsBlur",
+      "url": "https://newsblur.com/",
+      "status": 0,
+      "error": "fetch failed"
+    },
+    {
+      "slug": "plenary",
+      "name": "Plenary",
+      "url": "https://plenary.app/",
+      "status": 0,
+      "error": "The operation was aborted due to timeout"
+    },
+    {
+      "slug": "rsshub",
+      "name": "RSSHub",
+      "url": "https://docs.rsshub.app/",
+      "status": 0,
+      "error": "fetch failed"
+    }
+  ],
+  "entries": {
+    "akregator": {
+      "url": "https://apps.kde.org/akregator/",
+      "ok": true,
+      "status": 200
+    },
+    "an-otter-rss-reader": {
+      "url": "https://anotterrss.com/",
+      "ok": true,
+      "status": 200
+    },
+    "changedetection": {
+      "url": "https://changedetection.io/",
+      "ok": true,
+      "status": 200
+    },
+    "commafeed": {
+      "url": "https://www.commafeed.com/",
+      "ok": true,
+      "status": 200
+    },
+    "capy-reader": {
+      "url": "https://capyreader.com/",
+      "ok": true,
+      "status": 200
+    },
+    "bazqux": {
+      "url": "https://bazqux.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feedbin": {
+      "url": "https://feedbin.com/",
+      "ok": true,
+      "status": 200
+    },
+    "blogtrottr": {
+      "url": "https://blogtrottr.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feeeed": {
+      "url": "https://feeeed.nateparrott.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feeder-co": {
+      "url": "https://feeder.co/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "feedflow": {
+      "url": "https://www.feedflow.dev/",
+      "ok": true,
+      "status": 200
+    },
+    "feedly": {
+      "url": "https://feedly.com/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "feedland": {
+      "url": "https://feedland.com/",
+      "ok": true,
+      "status": 200
+    },
+    "fiery-feeds": {
+      "url": "https://apps.apple.com/app/fiery-feeds-rss-reader/id1158763303",
+      "ok": true,
+      "status": 200
+    },
+    "feedme": {
+      "url": "https://github.com/seazon/FeedMe",
+      "ok": true,
+      "status": 200
+    },
+    "feeder": {
+      "url": "https://gitlab.com/spacecowboy/Feeder",
+      "ok": true,
+      "status": 200
+    },
+    "focus-reader": {
+      "url": "https://focusreader.app/",
+      "ok": true,
+      "status": 200
+    },
+    "fluent-reader": {
+      "url": "https://hyliu.me/fluent-reader/",
+      "ok": true,
+      "status": 200
+    },
+    "glance": {
+      "url": "https://github.com/glanceapp/glance",
+      "ok": true,
+      "status": 200
+    },
+    "huginn": {
+      "url": "https://github.com/huginn/huginn",
+      "ok": true,
+      "status": 200
+    },
+    "inoreader": {
+      "url": "https://www.inoreader.com/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "folo": {
+      "url": "https://folo.is/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "freshrss": {
+      "url": "https://freshrss.org/",
+      "ok": true,
+      "status": 200
+    },
+    "fusion": {
+      "url": "https://github.com/0x2E/fusion",
+      "ok": true,
+      "status": 200
+    },
+    "kill-the-newsletter": {
+      "url": "https://kill-the-newsletter.com/",
+      "ok": true,
+      "status": 200
+    },
+    "netnewswire": {
+      "url": "https://netnewswire.com/",
+      "ok": true,
+      "status": 200
+    },
+    "newsblur": {
+      "url": "https://newsblur.com/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "miniflux": {
+      "url": "https://miniflux.app/",
+      "ok": true,
+      "status": 200
+    },
+    "news-explorer": {
+      "url": "https://betamagic.nl/products/newsexplorer.html",
+      "ok": true,
+      "status": 200
+    },
+    "lire": {
+      "url": "https://lireapp.com/",
+      "ok": true,
+      "status": 200
+    },
+    "leaf": {
+      "url": "https://rockysandstudio.com/",
+      "ok": true,
+      "status": 200
+    },
+    "liferea": {
+      "url": "https://lzone.de/liferea/",
+      "ok": true,
+      "status": 200
+    },
+    "newsify": {
+      "url": "https://newsify.co/",
+      "ok": true,
+      "status": 200
+    },
+    "newsboat": {
+      "url": "https://newsboat.org/",
+      "ok": true,
+      "status": 200
+    },
+    "readkit": {
+      "url": "https://readkit.app/",
+      "ok": true,
+      "status": 200
+    },
+    "newsflash": {
+      "url": "https://flathub.org/apps/io.gitlab.news_flash.NewsFlash",
+      "ok": true,
+      "status": 200
+    },
+    "nextcloud-news": {
+      "url": "https://apps.nextcloud.com/apps/news",
+      "ok": true,
+      "status": 200
+    },
+    "readwise-reader": {
+      "url": "https://readwise.io/read",
+      "ok": true,
+      "status": 200
+    },
+    "politepol": {
+      "url": "https://politepol.com/",
+      "ok": true,
+      "status": 200
+    },
+    "plenary": {
+      "url": "https://plenary.app/",
+      "ok": false,
+      "status": 0,
+      "error": "The operation was aborted due to timeout"
+    },
+    "rsshub": {
+      "url": "https://docs.rsshub.app/",
+      "ok": false,
+      "status": 0,
+      "error": "fetch failed"
+    },
+    "reeder": {
+      "url": "https://reederapp.com/",
+      "ok": true,
+      "status": 200
+    },
+    "selfoss": {
+      "url": "https://selfoss.aditu.de/",
+      "ok": true,
+      "status": 200
+    },
+    "siftrss": {
+      "url": "https://siftrss.com/",
+      "ok": true,
+      "status": 200
+    },
+    "rss-guard": {
+      "url": "https://github.com/martinrotter/rssguard",
+      "ok": true,
+      "status": 200
+    },
+    "rss-bridge": {
+      "url": "https://github.com/RSS-Bridge/rss-bridge",
+      "ok": true,
+      "status": 200
+    },
+    "stringer": {
+      "url": "https://github.com/stringer-rss/stringer",
+      "ok": true,
+      "status": 200
+    },
+    "readyou": {
+      "url": "https://github.com/Ashinch/ReadYou",
+      "ok": true,
+      "status": 200
+    },
+    "tt-rss": {
+      "url": "https://tt-rss.org/",
+      "ok": true,
+      "status": 200
+    },
+    "vienna": {
+      "url": "https://www.vienna-rss.com/",
+      "ok": true,
+      "status": 200
+    },
+    "yarr": {
+      "url": "https://github.com/nkanaev/yarr",
+      "ok": true,
+      "status": 200
+    },
+    "tapestry": {
+      "url": "https://usetapestry.com/",
+      "ok": true,
+      "status": 200
+    },
+    "unread": {
+      "url": "https://www.goldenhillsoftware.com/unread/",
+      "ok": true,
+      "status": 200
+    },
+    "the-old-reader": {
+      "url": "https://theoldreader.com/",
+      "ok": true,
+      "status": 200
+    }
+  }
+}

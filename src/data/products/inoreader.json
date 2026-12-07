@@ -1,0 +1,117 @@
+{
+  "name": "Inoreader",
+  "tagline": "Power-user RSS platform with rules, monitoring, and automation.",
+  "description": "Inoreader is a feature-rich cloud RSS reader and content monitoring suite built for researchers, power readers, and teams. It supports complex automation rules, keyword alerts, web page change tracking, newsletters, podcasts, WebSub push delivery, and syncs with major third-party native apps.",
+  "category": "service",
+  "website": "https://www.inoreader.com/",
+  "platforms": [
+    "Web",
+    "iOS",
+    "iPadOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free tier (150 feeds) · Pro from $7.50/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "WebSub",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Inoreader"
+  ],
+  "features": [
+    "Rules & filters",
+    "Keyword monitoring",
+    "Newsletter inbox",
+    "Web page monitoring",
+    "AI summaries",
+    "Webhook & Zapier automation"
+  ],
+  "highlights": [
+    "Unmatched automation engine with if-this-then-that filtering, tagging, and webhooks",
+    "Tracks feeds, newsletters, Telegram channels, podcasts, and raw web pages",
+    "Great third-party sync compatibility with Reeder, NetNewsWire, Lire, and Unread"
+  ],
+  "tradeoffs": [
+    "Free tier displays ads and caps feeds at 150",
+    "Interface can feel busy for users seeking minimalist reading"
+  ],
+  "alternatives": [
+    "feedly",
+    "feedbin",
+    "freshrss",
+    "newsblur",
+    "folo"
+  ],
+  "releases": [
+    {
+      "version": "2026.11",
+      "date": "2026-11-08",
+      "summary": "Expanded Intelligence Briefing digests and faster real-time WebSub delivery."
+    }
+  ],
+  "accentColor": "#1D4ED8",
+  "icon": "/icons/inoreader.webp",
+  "screenshots": [
+    {
+      "url": "/previews/inoreader.webp",
+      "label": "Discover & Feeds",
+      "labelZh": "订阅与发现",
+      "caption": "Inoreader landscape workspace combining topic discovery and feed lists",
+      "captionZh": "Inoreader 横屏工作台与主题订阅发现",
+      "theme": "light",
+      "device": "tablet"
+    },
+    {
+      "url": "/previews/inoreader-rules.webp",
+      "caption": "Clean distraction-free article reading with highlight and rule tagging",
+      "captionZh": "清爽正文阅读界面，支持高亮批注与规则打标",
+      "label": "Article & Reading",
+      "labelZh": "正文与阅读视图",
+      "theme": "light",
+      "device": "tablet"
+    },
+    {
+      "url": "/previews/inoreader-monitor.webp",
+      "caption": "Keyword monitoring feeds, newsletters, and automation workflows",
+      "captionZh": "关键词监控流、邮件通讯与自动化工作流",
+      "label": "Monitoring & Alerts",
+      "labelZh": "监控与提醒",
+      "theme": "light",
+      "device": "tablet"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-08",
+  "i18n": {
+    "zh": {
+      "tagline": "面向重度阅读者与信息监控的自动化 RSS 云平台。",
+      "description": "Inoreader 是功能极为全面的云端 RSS 聚合与信息监控平台，适合研究员、产品经理与高频信息消费者。提供强大的自动化过滤规则、关键词监控、网页变更追踪、Newsletter、播客与 WebSub 实时推送，并支持对接第三方客户端。",
+      "priceDetail": "免费版（150 源）· Pro 订阅 $7.50/月起",
+      "highlights": [
+        "业内最强的规则引擎，支持自动化打标、去重、推送与 Webhook 联动",
+        "可同时追踪 RSS、邮件通讯、Telegram 频道、播客及无 RSS 网页",
+        "兼容 Reeder、NetNewsWire、Lire、Unread 等主流第三方客户端"
+      ],
+      "tradeoffs": [
+        "免费版含广告且限制 150 个订阅源",
+        "功能繁多，界面对追求极简阅读的用户略显厚重"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}

@@ -1,0 +1,257 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import {
+  formatStars,
+  getAlternativesFor,
+  pricingLabel,
+  type Product,
+} from '../lib/products';
+import { localePath, UI, type Locale } from '../lib/i18n';
+import { buildBreadcrumbJsonLd, buildFaqJsonLd, buildItemListJsonLd } from '../lib/seo';
+
+interface Props {
+  product: Product;
+  allProducts: Product[];
+  locale: Locale;
+}
+
+const { product, allProducts, locale } = Astro.props;
+const t = UI[locale];
+const alternatives = getAlternativesFor(product, allProducts);
+const compareSlugs = [product.slug, ...alternatives.slice(0, 3).map((a) => a.slug)].join(',');
+
+const pageTitle =
+  locale === 'zh'
+    ? `${product.name} 替代品推荐与对比（2026）`
+    : `Best ${product.name} Alternatives in 2026`;
+
+const ossAlts = alternatives.filter((a) => a.openSource);
+const freeAlts = alternatives.filter((a) => a.pricingModel === 'free');
+const freshAlts = alternatives.filter((a) => a.syncBackends.includes('FreshRSS'));
+
+const faqs =
+  locale === 'zh'
+    ? [
+        {
+          question: `${product.name} 最好的替代品有哪些？`,
+          answer: `根据平台覆盖、同步生态与定价模型，最值得关注的 ${product.name} 替代品包括：${alternatives
+            .slice(0, 4)
+            .map((a) => `${a.name}（${pricingLabel(a.pricingModel, 'zh')}）`)
+            .join('、')}。`,
+        },
+        ...(ossAlts.length > 0
+          ? [
+              {
+                question: `有没有免费或开源的 ${product.name} 替代方案？`,
+                answer: `有。共有 ${ossAlts.length} 款开源替代品，包括 ${ossAlts
+                  .slice(0, 4)
+                  .map((a) => a.name)
+                  .join('、')}${freeAlts.length > 0 ? `；其中 ${freeAlts.slice(0, 4).map((a) => a.name).join('、')} 完全免费使用` : ''}。`,
+              },
+            ]
+          : []),
+        ...(freshAlts.length > 0
+          ? [
+              {
+                question: `哪些 ${product.name} 替代品支持 FreshRSS 同步？`,
+                answer: `支持对接 FreshRSS 自托管服务端的替代品包括：${freshAlts
+                  .slice(0, 5)
+                  .map((a) => a.name)
+                  .join('、')}。`,
+              },
+            ]
+          : []),
+      ]
+    : [
+        {
+          question: `What are the best alternatives to ${product.name} in 2026?`,
+          answer: `Top vetted alternatives to ${product.name} include ${alternatives
+            .slice(0, 4)
+            .map((a) => `${a.name} (${pricingLabel(a.pricingModel, 'en')})`)
+            .join(', ')}.`,
+        },
+        ...(ossAlts.length > 0
+          ? [
+              {
+                question: `Are there free or open-source ${product.name} alternatives?`,
+                answer: `Yes. Open-source alternatives include ${ossAlts
+                  .slice(0, 4)
+                  .map((a) => a.name)
+                  .join(', ')}${freeAlts.length > 0 ? `, with ${freeAlts.slice(0, 4).map((a) => a.name).join(', ')} available completely free` : ''}.`,
+              },
+            ]
+          : []),
+        ...(freshAlts.length > 0
+          ? [
+              {
+                question: `Which ${product.name} alternatives support FreshRSS sync?`,
+                answer: `Alternatives supporting FreshRSS synchronization include ${freshAlts
+                  .slice(0, 5)
+                  .map((a) => a.name)
+                  .join(', ')}.`,
+              },
+            ]
+          : []),
+      ];
+
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rss.ibn5100.de';
+const altJsonLd = [
+  buildItemListJsonLd(pageTitle, alternatives, siteOrigin, locale),
+  buildBreadcrumbJsonLd([
+    { name: t.nav.discover, url: `${siteOrigin}${localePath('/', locale)}` },
+    { name: product.name, url: `${siteOrigin}${localePath(`/readers/${product.slug}`, locale)}` },
+    { name: t.alternatives.titleSuffix, url: `${siteOrigin}${localePath(`/alternatives/${product.slug}`, locale)}` },
+  ]),
+  buildFaqJsonLd(faqs),
+];
+---
+
+<BaseLayout
+  locale={locale}
+  title={pageTitle}
+  description={t.alternatives.desc(product.name, alternatives.length)}
+  activeNav="discover"
+  ogImage={product.screenshots[0]?.url}
+  jsonLd={altJsonLd}
+>
+  <section data-pagefind-body class="max-w-[1320px] mx-auto px-4 sm:px-8 pt-8 pb-12">
+    <nav class="text-[0.78rem] text-[var(--ink-soft)] flex items-center gap-2 mb-6">
+      <a href={localePath('/', locale)} class="ed-link">{t.nav.discover}</a>
+      <span>/</span>
+      <a href={localePath(`/readers/${product.slug}`, locale)} class="ed-link">{product.name}</a>
+      <span>/</span>
+      <span class="text-[var(--ink)] font-semibold">{t.alternatives.titleSuffix}</span>
+    </nav>
+
+    <header class="rule-heavy pt-5 pb-7 border-b border-[var(--line)] flex flex-col lg:flex-row lg:items-end justify-between gap-6">
+      <div class="flex items-start gap-4">
+        <img src={product.icon} alt="" class="w-12 h-12 rounded-[4px] shrink-0 mt-1" />
+        <div>
+          <span class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent)]">
+            {t.alternatives.kicker}
+          </span>
+          <h1
+            class:list={[
+              'mt-1 font-display font-extrabold text-[var(--ink)]',
+              locale === 'zh'
+                ? 'text-[clamp(1.9rem,3.6vw,2.9rem)] leading-[1.1]'
+                : 'uppercase text-[clamp(2rem,4vw,3.3rem)] leading-[0.96] tracking-[-0.025em]',
+            ]}
+          >
+            {t.alternatives.titlePrefix} {product.name} {t.alternatives.titleSuffix}
+          </h1>
+          <p class="mt-2.5 text-[0.96rem] text-[var(--ink-soft)] max-w-[66ch]">
+            {t.alternatives.desc(product.name, alternatives.length)}
+          </p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 shrink-0">
+        <a href={localePath(`/compare?apps=${compareSlugs}`, locale)} class="ed-btn ed-btn-primary">
+          {t.alternatives.compareTop}
+        </a>
+        <a href={localePath(`/readers/${product.slug}`, locale)} class="ed-btn">
+          {product.name} {t.alternatives.detailsSuffix}
+        </a>
+      </div>
+    </header>
+
+    <div class="mt-10">
+      <h2 class="font-display font-bold uppercase text-[1.4rem] text-[var(--ink)] pb-2 border-b border-[var(--ink)]">
+        {t.alternatives.tableHeading} {product.name}
+      </h2>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-[0.86rem] border-collapse">
+          <thead>
+            <tr class="border-b border-[var(--ink)] text-[0.7rem] font-semibold uppercase tracking-[0.06em] text-[var(--ink-soft)]">
+              <th class="py-3 pr-4">{t.alternatives.colApp}</th>
+              <th class="py-3 px-4">{t.alternatives.colPlatforms}</th>
+              <th class="py-3 px-4">{t.alternatives.colPricing}</th>
+              <th class="py-3 px-4">{t.alternatives.colOpenSource}</th>
+              <th class="py-3 px-4">{t.alternatives.colFreshRSS}</th>
+              <th class="py-3 px-4">{t.alternatives.colStars}</th>
+              <th class="py-3 pl-4 text-right">{t.alternatives.colCompare}</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--line)]">
+            <tr class="bg-[var(--bg-soft)]/70">
+              <td class="py-3.5 pr-4 font-display font-bold text-[1.08rem] text-[var(--ink)] whitespace-nowrap">
+                <a href={localePath(`/readers/${product.slug}`, locale)} class="inline-flex items-center gap-2.5">
+                  <img src={product.icon} alt="" class="w-5 h-5 rounded-[2px]" />
+                  <span>{product.name}</span>
+                  <span class="font-sans text-[0.68rem] uppercase tracking-[0.06em] text-[var(--accent)] font-semibold">
+                    {t.alternatives.baseline}
+                  </span>
+                </a>
+              </td>
+              <td class="py-3.5 px-4 text-[0.8rem] text-[var(--ink-soft)]">{product.platforms.slice(0, 3).join(' · ')}</td>
+              <td class="py-3.5 px-4 text-[0.8rem] font-semibold">{pricingLabel(product.pricingModel, locale)}</td>
+              <td class="py-3.5 px-4 text-[0.8rem]">{product.openSource ? t.alternatives.yes : t.alternatives.no}</td>
+              <td class="py-3.5 px-4 text-[0.8rem]">{product.syncBackends.includes('FreshRSS') ? t.alternatives.yes : '—'}</td>
+              <td class="py-3.5 px-4 text-[0.8rem] font-mono-ed tabular">{formatStars(product.github?.stars)}</td>
+              <td class="py-3.5 pl-4 text-right text-[0.76rem] text-[var(--ink-soft)]">—</td>
+            </tr>
+
+            {alternatives.map((alt) => (
+              <tr class="hover:bg-[var(--bg-soft)]/40 transition-colors">
+                <td class="py-3.5 pr-4 font-display font-bold text-[1.08rem] text-[var(--ink)] whitespace-nowrap">
+                  <a href={localePath(`/readers/${alt.slug}`, locale)} class="inline-flex items-center gap-2.5 hover:text-[var(--accent)]">
+                    <img src={alt.icon} alt="" class="w-5 h-5 rounded-[2px]" />
+                    <span>{alt.name}</span>
+                  </a>
+                </td>
+                <td class="py-3.5 px-4 text-[0.8rem] text-[var(--ink-soft)]">{alt.platforms.slice(0, 3).join(' · ')}</td>
+                <td class="py-3.5 px-4 text-[0.8rem] font-semibold">{pricingLabel(alt.pricingModel, locale)}</td>
+                <td class="py-3.5 px-4 text-[0.8rem]">
+                  {alt.openSource ? (
+                    <span class="text-[var(--chip-os)] font-semibold">{t.alternatives.yes}</span>
+                  ) : (
+                    <span class="text-[var(--ink-soft)]">{t.alternatives.no}</span>
+                  )}
+                </td>
+                <td class="py-3.5 px-4 text-[0.8rem]">
+                  {alt.syncBackends.includes('FreshRSS') ? (
+                    <span class="text-[var(--accent-deep)] font-semibold">{t.alternatives.yes}</span>
+                  ) : (
+                    <span class="text-[var(--ink-soft)]">—</span>
+                  )}
+                </td>
+                <td class="py-3.5 px-4 text-[0.8rem] font-mono-ed tabular">{formatStars(alt.github?.stars)}</td>
+                <td class="py-3.5 pl-4 text-right whitespace-nowrap">
+                  <a href={localePath(`/compare?apps=${product.slug},${alt.slug}`, locale)} class="ed-link text-[0.8rem] font-semibold">
+                    vs {product.name} →
+                  </a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-7">
+      {alternatives.map((alt) => <ProductCard product={alt} locale={locale} />)}
+    </div>
+
+    <!-- GEO & SEO Data-Driven Quick FAQ -->
+    {faqs.length > 0 && (
+      <section class="mt-16">
+        <div class="rule-heavy pt-3 pb-3 border-b border-[var(--line)]">
+          <h2 class="font-display font-bold uppercase text-[1.45rem] text-[var(--ink)]">
+            {locale === 'zh' ? '常见问题与选型速答' : 'Quick Answers & FAQ'}
+          </h2>
+        </div>
+        <dl class="divide-y divide-[var(--line)]">
+          {faqs.map((faq) => (
+            <div class="py-4 grid grid-cols-1 md:grid-cols-[minmax(220px,0.8fr)_minmax(0,1.5fr)] gap-3 md:gap-8">
+              <dt class="font-semibold text-[0.92rem] text-[var(--ink)]">{faq.question}</dt>
+              <dd class="text-[0.88rem] text-[var(--ink-soft)] leading-relaxed">{faq.answer}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+  </section>
+</BaseLayout>

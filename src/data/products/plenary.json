@@ -1,0 +1,81 @@
+{
+  "name": "Plenary",
+  "tagline": "Offline-first Android RSS reader, podcast player, and read-it-later app.",
+  "description": "Plenary combines RSS/Atom feeds, podcasts, and offline web article saving into one clean Android app. It excels at background syncing, automatic full-text downloads, and reading without an internet connection.",
+  "category": "reader",
+  "website": "https://plenary.app/",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free core · One-time Premium unlock",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Offline full-text",
+    "Podcast player",
+    "Read-it-later",
+    "Background download",
+    "Custom typography"
+  ],
+  "highlights": [
+    "Strong offline article + image caching for low-connectivity reading",
+    "Combines RSS feeds, podcasts, and saved links in one app",
+    "One-time purchase upgrade available"
+  ],
+  "tradeoffs": [
+    "No FreshRSS or Miniflux server sync",
+    "Android only"
+  ],
+  "alternatives": [
+    "feeder",
+    "readyou",
+    "capy-reader",
+    "focus-reader"
+  ],
+  "accentColor": "#6366F1",
+  "addedAt": "2026-11-14",
+  "releases": [],
+  "icon": "/icons/plenary.svg",
+  "screenshots": [
+    {
+      "url": "/previews/plenary.svg",
+      "caption": "Plenary interface preview",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "离线优先的 Android RSS 阅读、播客与稍后阅读一体化应用。",
+      "description": "Plenary 将 RSS 订阅、播客收听与网页离线保存融为一体，主打强大的后台自动全文抓取与离线阅读体验。",
+      "priceDetail": "免费核心 · 支持一次性买断高级版",
+      "highlights": [
+        "出色的离线全文与图片缓存能力",
+        "一站式整合 RSS、播客与稍后阅读链接",
+        "支持一次性买断升级"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS 或 Miniflux 服务端同步",
+        "仅支持 Android"
+      ]
+    }
+  }
+}

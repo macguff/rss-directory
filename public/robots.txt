@@ -1,0 +1,28 @@
+User-agent: *
+Allow: /
+
+# Explicitly welcome AI search & retrieval agents (GEO)
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+Sitemap: https://rss.ibn5100.de/sitemap-index.xml
+
+# Machine-readable LLM indexes (https://llmstxt.org/)
+# https://rss.ibn5100.de/llms.txt
+# https://rss.ibn5100.de/llms-full.txt
+# https://rss.ibn5100.de/api/products.json

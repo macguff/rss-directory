@@ -1,0 +1,139 @@
+{
+  "name": "Fluent Reader",
+  "tagline": "Modern open-source cross-platform RSS reader with Fluent Design.",
+  "description": "Fluent Reader is a clean, cross-platform open-source RSS reader inspired by Microsoft Fluent Design. Available across macOS, Windows, Linux, iOS, and Android, it supports local RSS fetching as well as syncing with FreshRSS, Miniflux, Fever API, Google Reader API, Inoreader, and Feedbin.",
+  "category": "reader",
+  "website": "https://hyliu.me/fluent-reader/",
+  "repo": "yang991178/fluent-reader",
+  "platforms": [
+    "macOS",
+    "Windows",
+    "Linux",
+    "iOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Optional paid store builds)",
+  "openSource": true,
+  "license": "BSD-3-Clause",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Fever API",
+    "Google Reader API",
+    "Local"
+  ],
+  "features": [
+    "Card & Magazine views",
+    "Full-text extraction",
+    "Rules & filters",
+    "Keyboard shortcuts",
+    "Cross-platform desktop",
+    "Dark mode"
+  ],
+  "highlights": [
+    "One of the nicest open-source RSS clients on Windows and Linux",
+    "Connects to FreshRSS, Miniflux, Feedbin, Inoreader, and Fever API",
+    "Supports local regex filtering rules and clean card/list/magazine layouts"
+  ],
+  "tradeoffs": [
+    "Electron-based on desktop (higher RAM usage than native apps)",
+    "Development cadence is slower than newer projects"
+  ],
+  "alternatives": [
+    "folo",
+    "netnewswire",
+    "readyou",
+    "capy-reader"
+  ],
+  "github": {
+    "stars": 16150,
+    "forks": 1180,
+    "lastCommit": "2026-07-14",
+    "latestRelease": "v1.1.4",
+    "weeklyTrend": 24,
+    "activity": "maintenance"
+  },
+  "releases": [
+    {
+      "version": "v1.1.4",
+      "date": "2026-07-10",
+      "summary": "Updated Electron runtime and fixed Fever API auth token edge cases."
+    }
+  ],
+  "accentColor": "#0EA5E9",
+  "icon": "/icons/fluent-reader.webp",
+  "screenshots": [
+    {
+      "url": "/previews/fluent-reader.webp",
+      "label": "Light · Cards",
+      "labelZh": "浅色卡片流",
+      "caption": "Fluent Design card grid in Light mode across Windows, macOS & Linux",
+      "captionZh": "Fluent Design 浅色卡片网格视图",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/fluent-reader-dark.webp",
+      "caption": "Crisp dark mode interface with translucent Fluent sidebar",
+      "captionZh": "深色模式桌面界面，清爽低对比度阅读体验",
+      "label": "Dark Mode",
+      "labelZh": "深色模式",
+      "theme": "dark",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/fluent-reader-article.webp",
+      "caption": "Distraction-free article overlay with full-text extraction and custom fonts",
+      "captionZh": "沉浸式正文阅读浮层，支持一键提取全文与自定义字体",
+      "label": "Article View",
+      "labelZh": "正文阅读",
+      "theme": "light",
+      "device": "desktop"
+    },
+    {
+      "url": "/previews/fluent-reader-search.webp",
+      "caption": "Instant local search and regex rule filtering across all feeds",
+      "captionZh": "全库即时检索与本地正则规则过滤",
+      "label": "Search & Filters",
+      "labelZh": "搜索与过滤",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-11",
+  "i18n": {
+    "zh": {
+      "tagline": "采用 Fluent Design 语言的开源跨平台桌面与移动阅读器。",
+      "description": "Fluent Reader 是一款灵感源自微软 Fluent Design 的开源跨平台 RSS 客户端，覆盖 macOS、Windows、Linux、iOS 与 Android，支持本地抓取以及 FreshRSS、Miniflux、Fever API、Google Reader API、Inoreader 与 Feedbin 同步。",
+      "priceDetail": "免费开源（商店版可选付费支持）",
+      "highlights": [
+        "Windows 与 Linux 平台上颜值与体验俱佳的开源桌面阅读器之一",
+        "支持 FreshRSS、Miniflux、Feedbin、Inoreader 与 Fever API 同步",
+        "提供卡片、列表、杂志视图及本地正则过滤规则"
+      ],
+      "tradeoffs": [
+        "桌面端基于 Electron，内存占用高于纯原生应用",
+        "项目更新节奏较慢，处于稳定维护阶段"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  }
+}

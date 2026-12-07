@@ -1,0 +1,115 @@
+{
+  "name": "yarr",
+  "tagline": "Yet Another RSS Reader—self-hosted single binary in Go + SQLite.",
+  "description": "yarr is a delightfully simple, self-hosted RSS reader written in Go with SQLite storage and a clean Vue web UI. It compiles to a single lightweight binary (also runnable as a desktop app) with zero external database setup required.",
+  "category": "self-hosted",
+  "website": "https://github.com/nkanaev/yarr",
+  "repo": "nkanaev/yarr",
+  "platforms": [
+    "Self-hosted",
+    "Web",
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Fever API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "64 MB (incl. SQLite)",
+    "minRamZh": "64 MB（含 SQLite）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite (built-in)",
+    "databaseZh": "内置 SQLite",
+    "runtime": "Go (single binary)",
+    "docker": true,
+    "arm64": true,
+    "note": "Zero external DB required; single static binary.",
+    "noteZh": "单二进制文件，无需独立数据库容器。"
+  },
+  "features": [
+    "Single Go binary",
+    "Embedded SQLite",
+    "Full-text extraction",
+    "Keyboard shortcuts",
+    "Clean 3-pane web UI"
+  ],
+  "highlights": [
+    "Zero external database needed—runs as a single Go + SQLite binary or desktop app",
+    "Clean, fast three-pane web interface with built-in readability extraction",
+    "Supports Fever API for connecting external mobile readers"
+  ],
+  "tradeoffs": [
+    "Single-user design (no multi-user accounts)",
+    "No Google Reader API support"
+  ],
+  "alternatives": [
+    "miniflux",
+    "fusion",
+    "freshrss",
+    "commafeed"
+  ],
+  "github": {
+    "stars": 3180,
+    "forks": 245,
+    "lastCommit": "2026-10-19",
+    "latestRelease": "v2.4",
+    "weeklyTrend": 19,
+    "activity": "steady"
+  },
+  "accentColor": "#475569",
+  "addedAt": "2026-11-29",
+  "releases": [
+    {
+      "version": "v2.4",
+      "date": "2026-10-19",
+      "summary": "Latest release of yarr with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/yarr.webp",
+  "screenshots": [
+    {
+      "url": "/previews/yarr.webp",
+      "caption": "yarr interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "极简轻量的 Go + SQLite 单文件自托管 RSS 阅读器。",
+      "description": "yarr 是一款免外部数据库、开箱即用的 Go + SQLite 单二进制自托管阅读器（也可作为本地桌面程序运行），自带清爽三栏 Web 界面、正文提取与 Fever API。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "无需单独部署 MySQL/PostgreSQL，单文件即可启动",
+        "自带极简三栏 Web UI 与一键全文抓取",
+        "提供 Fever API，可对接部分移动客户端"
+      ],
+      "tradeoffs": [
+        "单用户架构，不支持多账号",
+        "不支持 Google Reader API"
+      ]
+    }
+  }
+}

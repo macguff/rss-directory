@@ -1,0 +1,101 @@
+{
+  "name": "Vienna",
+  "tagline": "Classic free and open-source native RSS/Atom reader for macOS.",
+  "description": "Vienna is a long-running, community-maintained open-source native macOS RSS/Atom reader. It supports Open Reader API sync (including FreshRSS, Inoreader, and BazQux), custom article styles, built-in browser tabs, and smart folders without subscriptions or telemetry.",
+  "category": "reader",
+  "website": "https://www.vienna-rss.com/",
+  "repo": "ViennaRSS/vienna-rss",
+  "platforms": [
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Inoreader",
+    "BazQux",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Open Reader sync",
+    "Custom CSS styles",
+    "Smart folders",
+    "Built-in browser tabs",
+    "Plugin scripts"
+  ],
+  "highlights": [
+    "Free, Apache-2.0 open source, and native macOS AppKit experience",
+    "Supports Open Reader / Google Reader API for FreshRSS and BazQux",
+    "Highly themeable article display via custom HTML/CSS styles"
+  ],
+  "tradeoffs": [
+    "macOS desktop only (no iOS companion app)",
+    "Visual chrome feels more traditional than newer SwiftUI apps"
+  ],
+  "alternatives": [
+    "netnewswire",
+    "reeder",
+    "readkit",
+    "fluent-reader"
+  ],
+  "github": {
+    "stars": 2680,
+    "forks": 245,
+    "lastCommit": "2026-11-24",
+    "latestRelease": "v3.9.4",
+    "weeklyTrend": 12,
+    "activity": "active"
+  },
+  "accentColor": "#0EA5E9",
+  "addedAt": "2026-11-28",
+  "releases": [
+    {
+      "version": "v3.9.4",
+      "date": "2026-11-24",
+      "summary": "Latest release of Vienna with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/vienna.webp",
+  "screenshots": [
+    {
+      "url": "/previews/vienna.webp",
+      "caption": "Vienna interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "经典免费开源的 macOS 原生 RSS/Atom 阅读器。",
+      "description": "Vienna 是 macOS 上由社区长期维护的开源原生阅读器，支持 Open Reader（FreshRSS、BazQux、Inoreader）同步、智能文件夹与自定义文章 CSS 样式，零广告且完全免费。",
+      "priceDetail": "完全免费且 Apache-2.0 开源",
+      "highlights": [
+        "免费开源的纯原生 macOS AppKit 应用",
+        "通过 Open Reader API 对接 FreshRSS 与 BazQux",
+        "支持高度自定义的文章排版样式表与扩展脚本"
+      ],
+      "tradeoffs": [
+        "仅支持 macOS，无 iOS 配套客户端",
+        "界面风格偏传统桌面应用"
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+---
+import CollectionDetailView from '../../../views/CollectionDetailView.astro';
+import { getAllProducts } from '../../../lib/products';
+import { getLocalizedCollections } from '../../../lib/collections';
+
+export async function getStaticPaths() {
+  const products = await getAllProducts('zh');
+  const collections = getLocalizedCollections('zh');
+  return collections.map((collection) => ({
+    params: { slug: collection.slug },
+    props: {
+      collection,
+      items: products.filter(collection.filter),
+    },
+  }));
+}
+
+const { collection, items } = Astro.props;
+---
+<CollectionDetailView collection={collection} items={items} locale="zh" />

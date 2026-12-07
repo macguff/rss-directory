@@ -1,0 +1,83 @@
+{
+  "name": "SiftRSS",
+  "tagline": "Simple free web utility to filter any RSS feed by keywords or regex.",
+  "description": "SiftRSS sits between a noisy RSS feed and your feed reader, letting you include or exclude items by keywords or regular expressions and outputting a clean filtered RSS feed URL.",
+  "category": "tool",
+  "website": "https://siftrss.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Include / Exclude rules",
+    "Regex filtering",
+    "No sign-up needed",
+    "Works with any reader"
+  ],
+  "highlights": [
+    "Instantly adds keyword & regex filtering to readers that lack built-in rules",
+    "Zero sign-up, completely free, clean output URL",
+    "Great for silencing sponsors, sports, or off-topic posts from high-volume feeds"
+  ],
+  "tradeoffs": [
+    "Simple utility without account dashboard to manage feeds",
+    "Dependent on third-party hosted service"
+  ],
+  "alternatives": [
+    "freshrss",
+    "inoreader",
+    "huginn",
+    "rsshub"
+  ],
+  "accentColor": "#4F46E5",
+  "addedAt": "2026-11-13",
+  "releases": [],
+  "icon": "/icons/siftrss.svg",
+  "screenshots": [
+    {
+      "url": "/previews/siftrss.svg",
+      "caption": "SiftRSS interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "免注册的免费 RSS 关键词与正则过滤清洗小工具。",
+      "description": "SiftRSS 像过滤器一样串联在原始订阅源和阅读器之间，按包含/排除关键词或正则表达式清洗噪音文章，输出干净的新 RSS 链接。",
+      "priceDetail": "完全免费",
+      "highlights": [
+        "为不支持过滤规则的极简阅读器补齐关键词与正则屏蔽能力",
+        "无需注册，粘贴源地址即可生成过滤后的新链接",
+        "非常适合屏蔽高频科技博客里的广告或无关板块"
+      ],
+      "tradeoffs": [
+        "极简无账号工具，无法集中管理已创建规则",
+        "依赖第三方在线服务"
+      ]
+    }
+  }
+}

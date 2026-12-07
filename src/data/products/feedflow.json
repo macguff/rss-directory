@@ -1,0 +1,106 @@
+{
+  "name": "FeedFlow",
+  "tagline": "Minimalist open-source Kotlin Multiplatform RSS reader for mobile & desktop.",
+  "description": "FeedFlow is a fast-growing, open-source cross-platform RSS reader built with Kotlin Multiplatform & native UIs (SwiftUI on iOS, Compose on Android/Desktop). It stays purposefully uncluttered while supporting local feeds, iCloud, FreshRSS, Miniflux, and BazQux.",
+  "category": "reader",
+  "website": "https://www.feedflow.dev/",
+  "repo": "prof18/feed-flow",
+  "platforms": [
+    "iOS",
+    "Android",
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "BazQux",
+    "Google Reader API",
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Native SwiftUI & Compose",
+    "Reader mode",
+    "iCloud & Dropbox sync",
+    "OPML import/export",
+    "Minimalist timeline"
+  ],
+  "highlights": [
+    "True cross-platform open source with native SwiftUI on iOS and Compose on Android/Desktop",
+    "Supports FreshRSS, Miniflux, BazQux, and iCloud sync",
+    "Actively maintained with a clean, distraction-free reading flow"
+  ],
+  "tradeoffs": [
+    "Intentionally minimalist (fewer power-user filter rules)",
+    "No Fever API support yet"
+  ],
+  "alternatives": [
+    "capy-reader",
+    "netnewswire",
+    "fluent-reader",
+    "readyou"
+  ],
+  "github": {
+    "stars": 1920,
+    "forks": 112,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "1.10.2",
+    "weeklyTrend": 36,
+    "activity": "active"
+  },
+  "accentColor": "#EA580C",
+  "addedAt": "2026-12-06",
+  "releases": [
+    {
+      "version": "1.10.2",
+      "date": "2026-12-05",
+      "summary": "Latest release of FeedFlow with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/feedflow.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedflow.webp",
+      "caption": "FeedFlow interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "覆盖全平台的开源极简 Kotlin Multiplatform RSS 阅读器。",
+      "description": "FeedFlow 采用 Kotlin Multiplatform 架构（iOS 端为原生 SwiftUI，Android 与桌面端为 Compose），在保持界面克制简洁的同时，已原生支持 FreshRSS、Miniflux、BazQux 与 iCloud 同步。",
+      "priceDetail": "完全免费且 Apache-2.0 开源",
+      "highlights": [
+        "难得的全平台开源客户端（iOS/Android/macOS/Windows/Linux）且移动端坚持原生 UI",
+        "支持 FreshRSS、Miniflux、BazQux 与 iCloud 同步",
+        "迭代非常活跃，界面极简无干扰"
+      ],
+      "tradeoffs": [
+        "刻意保持克制，高级过滤规则较少",
+        "暂不支持 Fever API"
+      ]
+    }
+  }
+}

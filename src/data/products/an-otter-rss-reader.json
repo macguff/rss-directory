@@ -1,0 +1,85 @@
+{
+  "name": "An Otter RSS Reader",
+  "tagline": "Friendly, lightweight native RSS reader for iOS and macOS with reading insights.",
+  "description": "An Otter RSS Reader is a charming, indie native feed reader for Apple platforms with fast iCloud sync, folder organization, clean full-text reader mode, and fun reading stats.",
+  "category": "reader",
+  "website": "https://anotterrss.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free core · Optional Otter+ supporter tier",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "iCloud sync",
+    "Full-text reader",
+    "Reading insights",
+    "Custom icons",
+    "OPML import/export"
+  ],
+  "highlights": [
+    "Warm, approachable native SwiftUI design built by an independent developer",
+    "Zero-setup iCloud synchronization across iPhone, iPad, and Mac",
+    "Built-in reading stats and feed organization"
+  ],
+  "tradeoffs": [
+    "No self-hosted FreshRSS/Miniflux sync",
+    "Apple platforms only"
+  ],
+  "alternatives": [
+    "netnewswire",
+    "feeeed",
+    "reeder",
+    "news-explorer"
+  ],
+  "accentColor": "#0D9488",
+  "addedAt": "2026-11-18",
+  "releases": [],
+  "icon": "/icons/an-otter-rss-reader.webp",
+  "screenshots": [
+    {
+      "url": "/previews/an-otter-rss-reader.webp",
+      "caption": "An Otter RSS Reader interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "轻巧友好的苹果端独立原生 RSS 阅读器。",
+      "description": "An Otter RSS Reader 是一款温暖轻快的苹果生态独立阅读器，主打零配置 iCloud 同步、简洁的全文阅读视图与有趣的个人阅读统计。",
+      "priceDetail": "核心免费 · 可选支持者升级",
+      "highlights": [
+        "独立开发者打造的轻巧原生 SwiftUI 界面",
+        "免配置 iCloud 跨 iPhone/iPad/Mac 同步",
+        "内置清爽的阅读统计与自定义图标"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS / Miniflux 等第三方后端",
+        "仅支持苹果平台"
+      ]
+    }
+  }
+}

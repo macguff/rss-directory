@@ -1,0 +1,94 @@
+{
+  "name": "Feedly",
+  "tagline": "Popular cloud RSS reader and AI-assisted market intelligence platform.",
+  "description": "Feedly is the most widely known cloud feed aggregator that rose after Google Reader's shutdown. It offers polished web and mobile apps, curated topic discovery, team boards, and Feedly AI (Leo) for deduplication, prioritization, and threat/market intelligence.",
+  "category": "service",
+  "website": "https://feedly.com/",
+  "platforms": [
+    "Web",
+    "iOS",
+    "iPadOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free (100 feeds) · Pro from $6/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Feedly"
+  ],
+  "features": [
+    "AI prioritization",
+    "Topic discovery",
+    "Team boards",
+    "Newsletter inbox",
+    "Deduplication",
+    "Multiple layout views"
+  ],
+  "highlights": [
+    "Easy onboarding with rich built-in topic directory and source search",
+    "Broad ecosystem support across third-party desktop and mobile apps",
+    "Strong AI deduplication and team sharing workflows"
+  ],
+  "tradeoffs": [
+    "Increasingly enterprise-oriented pricing and upsells",
+    "Closed source with strict limits on the free plan (100 feeds, 3 folders)"
+  ],
+  "alternatives": [
+    "inoreader",
+    "feedbin",
+    "freshrss",
+    "miniflux",
+    "folo",
+    "newsblur"
+  ],
+  "releases": [
+    {
+      "version": "2026.9",
+      "date": "2026-09-15",
+      "summary": "Updated Feedly AI topic filters and faster mobile offline caching."
+    }
+  ],
+  "accentColor": "#2BB24C",
+  "icon": "/icons/feedly.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedly.webp",
+      "caption": "Structured cloud newsfeed with AI topic prioritization and magazine layout",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-08",
+  "i18n": {
+    "zh": {
+      "tagline": "知名度最高的云端 RSS 阅读器与 AI 情报聚合平台。",
+      "description": "Feedly 是 Google Reader 关闭后最知名的云端 RSS 平台，提供成熟的 Web 与移动端应用、主题源发现、团队看板以及 Feedly AI（Leo）去重与优先级排序能力。",
+      "priceDetail": "免费版（100 源）· Pro 订阅 $6/月起",
+      "highlights": [
+        "上手门槛低，内置丰富的行业主题目录与订阅源搜索",
+        "第三方生态覆盖广，大量桌面与移动客户端均支持登录同步",
+        "AI 去重与团队协作看板适合情报整理场景"
+      ],
+      "tradeoffs": [
+        "商业化日益偏向企业情报市场，订阅费用与推销较多",
+        "闭源且免费版限制较紧（100 个源、3 个分组）"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}

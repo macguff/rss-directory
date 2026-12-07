@@ -1,0 +1,115 @@
+{
+  "name": "NewsBlur",
+  "tagline": "Open-source personal news reader with trainable intelligence filters.",
+  "description": "NewsBlur is an independent, open-source RSS service and reader that lets you train filters on authors, tags, titles, and publishers—highlighting what you love in green and hiding noise in red. It offers Web, iOS, and Android apps plus a self-hostable backend.",
+  "category": "service",
+  "website": "https://newsblur.com/",
+  "repo": "samuelclay/NewsBlur",
+  "platforms": [
+    "Web",
+    "iOS",
+    "iPadOS",
+    "Android",
+    "Self-hosted"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free (64 feeds) · Premium $36/year",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "NewsBlur"
+  ],
+  "features": [
+    "Intelligence trainer",
+    "Full-text extraction",
+    "Newsletter inbox",
+    "Social blurblogs",
+    "Saved stories & tags",
+    "Keyboard shortcuts"
+  ],
+  "highlights": [
+    "Trainable intelligence classifier surfaces high-signal articles without opaque algorithms",
+    "Entirely open-source indie platform running reliably for over a decade",
+    "Dedicated web, iOS, and Android apps plus third-party sync support"
+  ],
+  "tradeoffs": [
+    "Dense interface with a steeper learning curve than minimalist readers",
+    "Free tier is capped at 64 feeds"
+  ],
+  "alternatives": [
+    "feedbin",
+    "inoreader",
+    "feedly",
+    "freshrss"
+  ],
+  "github": {
+    "stars": 7450,
+    "forks": 920,
+    "lastCommit": "2026-12-02",
+    "weeklyTrend": 21,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "2026.11",
+      "date": "2026-11-22",
+      "summary": "Upgraded iOS offline sync engine and added topic-level classifier highlights."
+    }
+  ],
+  "accentColor": "#CA8A04",
+  "icon": "/icons/newsblur.webp",
+  "screenshots": [
+    {
+      "url": "/previews/newsblur.webp",
+      "caption": "Trainable Focus/Unread feed reader with full-site split view",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-12",
+  "i18n": {
+    "zh": {
+      "tagline": "可手动训练过滤器的独立开源新闻阅读服务。",
+      "description": "NewsBlur 是一款坚持独立运营超过十年的开源 RSS 平台，最大特色是可训练的“智能分类器”——你可以按作者、标题、标签与站点手动标绿（突出显示）或标红（隐藏噪音），同时提供 Web、iOS、Android 与自托管部署。",
+      "priceDetail": "免费版（64 源）· Premium 订阅 $36/年",
+      "highlights": [
+        "透明可控的训练式过滤器，无需黑盒算法即可筛出高信噪比文章",
+        "整套平台完全开源，长期稳定运营且尊重用户隐私",
+        "提供全端官方应用并支持第三方客户端同步"
+      ],
+      "tradeoffs": [
+        "界面信息密度较高，上手学习曲线比极简阅读器陡峭",
+        "免费档位上限为 64 个订阅源"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "deployment": {
+    "minRam": "4 GB (incl. PG + Mongo + Redis)",
+    "minRamZh": "4 GB（含 PG + Mongo + Redis + ES）",
+    "minCpu": "2–4 vCPU",
+    "database": "PostgreSQL + MongoDB + Redis + ES",
+    "databaseZh": "PostgreSQL + MongoDB + Redis + ES",
+    "runtime": "Python/Django + Node.js + Celery",
+    "docker": true,
+    "arm64": false,
+    "note": "Heavy multi-database stack built for full-text search & ML classifiers.",
+    "noteZh": "重型多数据库架构，适合高配服务器，普通小鸡不推荐自建。"
+  }
+}

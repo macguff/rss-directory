@@ -1,0 +1,81 @@
+{
+  "name": "The Old Reader",
+  "tagline": "Classic Google Reader-inspired hosted RSS service with simple social sharing.",
+  "description": "The Old Reader was created as a faithful spiritual successor to classic Google Reader. It offers an intuitive folder-based web interface, simple friend sharing, and API support for many desktop and mobile clients.",
+  "category": "service",
+  "website": "https://theoldreader.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free (100 feeds) · Premium $3/mo or $30/yr",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Google Reader API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Google Reader UI",
+    "Friend sharing",
+    "Full-text search",
+    "OPML import/export",
+    "API sync"
+  ],
+  "highlights": [
+    "Familiar, approachable classic Google Reader layout",
+    "Affordable premium plan ($3/mo) with generous free 100-feed tier",
+    "Works with classic Google Reader API clients"
+  ],
+  "tradeoffs": [
+    "Minimal feature evolution compared to Feedbin or Inoreader",
+    "Closed source"
+  ],
+  "alternatives": [
+    "feedbin",
+    "bazqux",
+    "inoreader",
+    "commafeed"
+  ],
+  "accentColor": "#DC2626",
+  "addedAt": "2026-11-09",
+  "releases": [],
+  "icon": "/icons/the-old-reader.svg",
+  "screenshots": [
+    {
+      "url": "/previews/the-old-reader.svg",
+      "caption": "The Old Reader interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "忠实还原经典 Google Reader 体验的托管型 RSS 服务。",
+      "description": "The Old Reader 诞生于 Google Reader 停服之际，延续了经典的文件夹树与轻量好友分享模式，上手简单且兼容传统 Google Reader API 客户端。",
+      "priceDetail": "免费版（100 源）· 高级版 $3/月 或 $30/年",
+      "highlights": [
+        "经典直观的 Google Reader 布局，零学习成本",
+        "免费档位可用 100 个订阅源，付费版价格亲民",
+        "兼容部分支持 Google Reader API 的客户端"
+      ],
+      "tradeoffs": [
+        "产品迭代节奏相对平缓",
+        "闭源托管服务"
+      ]
+    }
+  }
+}

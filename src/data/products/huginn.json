@@ -1,0 +1,107 @@
+{
+  "name": "Huginn",
+  "tagline": "Self-hosted open-source automation agents for scraping, filtering & emitting RSS.",
+  "description": "Huginn is a self-hosted, open-source IFTTT/Zapier-style automation engine built in Ruby. Its Website, RSS, Digest, and Webhook agents let power users scrape sites, transform entries, deduplicate stories, and publish custom RSS feeds.",
+  "category": "tool",
+  "website": "https://github.com/huginn/huginn",
+  "repo": "huginn/huginn",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "deployment": {
+    "minRam": "1 GB (incl. PG/MySQL)",
+    "minRamZh": "1 GB（含 PostgreSQL/MySQL）",
+    "minCpu": "1–2 vCPU",
+    "database": "PostgreSQL or MySQL (Required)",
+    "databaseZh": "PostgreSQL 或 MySQL（强制必填）",
+    "runtime": "Ruby on Rails + DelayedJob",
+    "docker": true,
+    "arm64": true,
+    "note": "Rails web worker + background job queue + DB; memory scales with active agents.",
+    "noteZh": "Rails 主进程 + 后台任务队列 + 数据库，Agent 越多内存越高。"
+  },
+  "features": [
+    "Agent pipelines",
+    "Web scraping",
+    "Custom RSS output",
+    "Digest builder",
+    "Webhooks & Slack/Telegram"
+  ],
+  "highlights": [
+    "Programmable self-hosted agent graphs for scraping, filtering, and merging RSS feeds",
+    "Can synthesize custom daily digest feeds or push alerts to Telegram/Slack",
+    "Completely self-owned MIT open-source automation"
+  ],
+  "tradeoffs": [
+    "Steeper learning curve and higher RAM footprint than simple feed tools",
+    "Overkill if you only need straightforward RSS reading"
+  ],
+  "alternatives": [
+    "changedetection",
+    "rsshub",
+    "rss-bridge",
+    "inoreader"
+  ],
+  "github": {
+    "stars": 44800,
+    "forks": 3980,
+    "lastCommit": "2026-11-28",
+    "weeklyTrend": 85,
+    "activity": "steady"
+  },
+  "accentColor": "#0284C7",
+  "addedAt": "2026-11-24",
+  "ecosystem": "Open Web",
+  "releases": [],
+  "icon": "/icons/huginn.webp",
+  "screenshots": [
+    {
+      "url": "/previews/huginn.webp",
+      "caption": "Huginn interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "极客向自托管开源自动化代理引擎，可编排抓取、过滤并输出自定义 RSS。",
+      "description": "Huginn 是一款自托管版 IFTTT 自动化引擎，通过自由编排网页抓取、过滤、合并、摘要与 Webhook Agent，能够构造高度定制化的专属 RSS 信息流水线。",
+      "priceDetail": "完全免费且 MIT 开源",
+      "highlights": [
+        "高度可编程的自托管 Agent 流水线，支持任意抓取、去重、合并并输出 RSS",
+        "可自动生成每日精选摘要或推送到 Telegram / Slack",
+        "完全开源自主掌控，GitHub 44k+ Stars 经典项目"
+      ],
+      "tradeoffs": [
+        "配置学习曲线较陡，内存占用高于轻量工具",
+        "仅做日常阅读时略显大材小用"
+      ]
+    }
+  }
+}

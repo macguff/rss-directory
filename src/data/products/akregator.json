@@ -1,0 +1,83 @@
+{
+  "name": "Akregator",
+  "tagline": "Official KDE desktop RSS & Atom feed reader for Linux.",
+  "description": "Akregator is the official open-source feed reader of the KDE Plasma desktop suite. It offers tabbed article browsing, local archiving, system tray notifications, and clean Kontact integration for KDE users.",
+  "category": "reader",
+  "website": "https://apps.kde.org/akregator/",
+  "repo": "KDE/akregator",
+  "platforms": [
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "KDE Plasma integration",
+    "Tabbed browsing",
+    "Local archiving",
+    "System tray alerts",
+    "OPML support"
+  ],
+  "highlights": [
+    "Seamless visual and system-tray integration on KDE Plasma",
+    "Built-in tabbed web view for opening full articles directly inside the app",
+    "Completely free and backed by the KDE community"
+  ],
+  "tradeoffs": [
+    "Local feeds only (no FreshRSS/Miniflux sync)",
+    "Linux / KDE focused"
+  ],
+  "alternatives": [
+    "newsflash",
+    "rss-guard",
+    "liferea",
+    "fluent-reader"
+  ],
+  "accentColor": "#1D4ED8",
+  "addedAt": "2026-11-08",
+  "releases": [],
+  "icon": "/icons/akregator.webp",
+  "screenshots": [
+    {
+      "url": "/previews/akregator.webp",
+      "caption": "Akregator interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "KDE Plasma 桌面官方出品的开源原生 RSS 阅读器。",
+      "description": "Akregator 是 KDE 套件官方维护的桌面 RSS/Atom 阅读器，提供标签页内嵌浏览、本地文章归档与系统托盘新消息提醒。",
+      "priceDetail": "完全免费且 GPL-2.0 开源",
+      "highlights": [
+        "与 KDE Plasma 桌面环境与通知系统无缝融合",
+        "支持应用内多标签页直接打开完整网页阅读",
+        "由 KDE 社区长期稳定维护"
+      ],
+      "tradeoffs": [
+        "仅支持本地订阅，无自托管云同步",
+        "主要面向 Linux / KDE 用户"
+      ]
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "name": "Blogtrottr",
+  "tagline": "Reliable RSS-to-Email delivery service with real-time or daily digests.",
+  "description": "Blogtrottr delivers updates from any RSS or Atom feed directly to your email inbox—either in real time or bundled into neat hourly/daily digests—making RSS accessible to anyone who lives in email.",
+  "category": "tool",
+  "website": "https://blogtrottr.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free with footer ads · Paid ad-free plans",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "RSS to Email",
+    "Daily & hourly digests",
+    "OPML import",
+    "Zero reader app needed"
+  ],
+  "highlights": [
+    "Turns any RSS blog into a clean email digest in seconds",
+    "Flexible real-time, hourly, or daily digest schedules",
+    "Great bridge for sharing RSS blogs with non-RSS friends"
+  ],
+  "tradeoffs": [
+    "Free plan includes small email ads",
+    "One-way email delivery only"
+  ],
+  "alternatives": [
+    "kill-the-newsletter",
+    "feeder-co",
+    "inoreader",
+    "feedbin"
+  ],
+  "accentColor": "#EA580C",
+  "addedAt": "2026-11-07",
+  "releases": [],
+  "icon": "/icons/blogtrottr.webp",
+  "screenshots": [
+    {
+      "url": "/previews/blogtrottr.webp",
+      "caption": "Blogtrottr interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "稳定老牌的 RSS 转邮件推送与每日摘要工具。",
+      "description": "Blogtrottr 可将任意 RSS/Atom 订阅源按实时、每小时或每日摘要的频率投递到你的电子邮箱，适合习惯在邮箱消费内容的用户。",
+      "priceDetail": "免费版含页脚广告 · 可付费去广告",
+      "highlights": [
+        "把任意博客 RSS 秒变邮件日报",
+        "支持实时、按小时或按天聚合发送频率",
+        "支持 OPML 批量导入"
+      ],
+      "tradeoffs": [
+        "免费版邮件底部带少量广告",
+        "仅单向邮件推送"
+      ]
+    }
+  }
+}

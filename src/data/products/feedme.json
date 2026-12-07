@@ -1,0 +1,105 @@
+{
+  "name": "FeedMe",
+  "tagline": "Feature-packed Android RSS client with legendary FreshRSS & offline support.",
+  "description": "FeedMe is a longtime favorite among Android self-hosters and power readers. It offers rock-solid sync with FreshRSS, Miniflux, Feedbin, Inoreader, Feedly, BazQux, Tiny Tiny RSS, and Fever API, paired with aggressive offline caching, TTS podcasts, and custom reading styles.",
+  "category": "reader",
+  "website": "https://github.com/seazon/FeedMe",
+  "repo": "seazon/FeedMe",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free (ad-free indie app)",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Tiny Tiny RSS",
+    "BazQux",
+    "Fever API",
+    "Google Reader API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Full offline caching",
+    "Two-way tag sync",
+    "Text-to-speech",
+    "Full-text extraction",
+    "Custom gestures",
+    "Podcast playback"
+  ],
+  "highlights": [
+    "Unmatched backend support on Android: FreshRSS, Miniflux, TT-RSS, BazQux, Feedbin, Inoreader",
+    "True two-way tag/label sync and deep offline full-text + image prefetching",
+    "Completely free and ad-free with high configurability"
+  ],
+  "tradeoffs": [
+    "Closed source (GitHub repo is for issue tracking)",
+    "UI feels more utilitarian than ReadYou or Capy Reader"
+  ],
+  "alternatives": [
+    "capy-reader",
+    "readyou",
+    "focus-reader",
+    "feedflow"
+  ],
+  "github": {
+    "stars": 1180,
+    "forks": 48,
+    "lastCommit": "2026-11-15",
+    "latestRelease": "4.6.0",
+    "weeklyTrend": 8,
+    "activity": "steady"
+  },
+  "accentColor": "#0284C7",
+  "addedAt": "2026-12-01",
+  "releases": [
+    {
+      "version": "4.6.0",
+      "date": "2026-11-15",
+      "summary": "Latest release of FeedMe with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/feedme.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedme.webp",
+      "caption": "FeedMe interface preview",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "Android 端自托管玩家口碑极高的全能离线 RSS 客户端。",
+      "description": "FeedMe 在 Android 自托管圈层久负盛名，原生支持 FreshRSS、Miniflux、TT-RSS、Feedbin、Inoreader、BazQux 等几乎全部后端，拥有强悍的双向标签同步、离线全文/图片预缓存与语音朗读。",
+      "priceDetail": "完全免费且无广告",
+      "highlights": [
+        "Android 端后端兼容性天花板，完整支持 FreshRSS 与 Miniflux",
+        "支持双向标签同步与深度离线全文/配图预加载",
+        "完全免费无广告，手势与排版选项极其丰富"
+      ],
+      "tradeoffs": [
+        "闭源应用（GitHub 仓库仅用于反馈 Issue）",
+        "视觉现代感略逊于 ReadYou 和 Capy Reader"
+      ]
+    }
+  }
+}

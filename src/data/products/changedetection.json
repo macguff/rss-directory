@@ -1,0 +1,113 @@
+{
+  "name": "changedetection.io",
+  "tagline": "Self-hosted webpage change monitor that emits RSS feeds for any site.",
+  "description": "changedetection.io monitors any webpage for visual or text changes—even JS-rendered pages—and exposes clean RSS feeds, webhooks, and push alerts whenever something updates, filling the gap for sites without native RSS.",
+  "category": "tool",
+  "website": "https://changedetection.io/",
+  "repo": "dgtlmoon/changedetection.io",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free & Open Source self-hosted · Managed cloud from $8.99/mo",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "deployment": {
+    "minRam": "256 MB (basic) / 1.5 GB (Playwright)",
+    "minRamZh": "256 MB（纯 HTML）/ 1.5 GB（含 Playwright）",
+    "minCpu": "1–2 vCPU",
+    "database": "Filesystem JSON (built-in)",
+    "databaseZh": "内置文件系统（无需外部数据库）",
+    "runtime": "Python (+ optional Playwright)",
+    "docker": true,
+    "arm64": true,
+    "note": "Plain HTTP diffs are tiny; JS rendering requires a Playwright browser container (+1 GB RAM).",
+    "noteZh": "纯网页监控很轻，若需渲染动态 JS 页面需附加 Playwright 容器（额外占 1 GB+）。"
+  },
+  "features": [
+    "CSS / XPath watch",
+    "Playwright JS rendering",
+    "RSS feed output",
+    "Visual diffing",
+    "Apprise notifications"
+  ],
+  "highlights": [
+    "Turns any static or JavaScript webpage change into an RSS feed or alert",
+    "Supports Playwright headless browser rendering for dynamic pages",
+    "Works great feeding directly into FreshRSS or Miniflux"
+  ],
+  "tradeoffs": [
+    "Designed for change monitoring rather than reading articles",
+    "Playwright mode uses more server RAM"
+  ],
+  "alternatives": [
+    "rsshub",
+    "rss-bridge",
+    "huginn",
+    "politepol"
+  ],
+  "github": {
+    "stars": 24900,
+    "forks": 1380,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "0.49.12",
+    "weeklyTrend": 165,
+    "activity": "active"
+  },
+  "accentColor": "#2563EB",
+  "addedAt": "2026-12-04",
+  "releases": [
+    {
+      "version": "0.49.12",
+      "date": "2026-12-05",
+      "summary": "Latest release of changedetection.io with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/changedetection.webp",
+  "screenshots": [
+    {
+      "url": "/previews/changedetection.webp",
+      "caption": "changedetection.io interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "开源自托管网页变更监控利器，可将任意页面更新转为 RSS 与提醒。",
+      "description": "changedetection.io 能持续监控任意静态或 JS 动态网页的内容变化，输出标准 RSS 订阅源、差异对比与多渠道推送通知，完美补齐无 RSS 网站的追踪空白。",
+      "priceDetail": "自托管免费开源 · 官方托管版 $8.99/月起",
+      "highlights": [
+        "支持 CSS/XPath 选择器与 Playwright 渲染，将无 RSS 网页变动转为标准 RSS 源",
+        "内置可视化差异对比与 Apprise 全渠道通知推送",
+        "可直接作为 FreshRSS / Miniflux 的上游订阅源使用"
+      ],
+      "tradeoffs": [
+        "定位是网页监控与转源工具，本身并非阅读器",
+        "启用 Playwright 浏览器渲染会增加服务器内存占用"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Leaf",
+  "tagline": "Clean, focused native macOS RSS reader with minimalist aesthetics.",
+  "description": "Leaf is a lightweight, native macOS feed reader built for serene desktop reading. It supports local RSS as well as Feedly, NewsBlur, Feedbin, and Feed Wrangler-style workflows with clean keyboard shortcuts and pocket/instapaper sharing.",
+  "category": "reader",
+  "website": "https://rockysandstudio.com/",
+  "platforms": [
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "$9.99 one-time purchase on Mac App Store",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Feedbin",
+    "Feedly",
+    "NewsBlur",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Native macOS UI",
+    "Keyboard shortcuts",
+    "Custom themes",
+    "Notification Center alerts",
+    "Offline reading"
+  ],
+  "highlights": [
+    "Clean, calm native macOS desktop layout with thoughtful themes",
+    "One-time purchase with no ongoing subscription",
+    "Supports Feedbin, Feedly, NewsBlur, and local feeds"
+  ],
+  "tradeoffs": [
+    "macOS only, no mobile app",
+    "No FreshRSS or Miniflux sync"
+  ],
+  "alternatives": [
+    "reeder",
+    "netnewswire",
+    "vienna",
+    "readkit"
+  ],
+  "accentColor": "#16A34A",
+  "addedAt": "2026-11-10",
+  "releases": [],
+  "icon": "/icons/leaf.webp",
+  "screenshots": [
+    {
+      "url": "/previews/leaf.webp",
+      "caption": "Leaf interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "极简克制的 macOS 一次性买断制原生阅读器。",
+      "description": "Leaf 是一款专注桌面安静阅读的 macOS 原生 RSS 应用，采用一次性买断，支持本地订阅及 Feedbin、Feedly、NewsBlur 同步，界面清爽、快捷键顺手。",
+      "priceDetail": "Mac App Store $9.99 一次性买断",
+      "highlights": [
+        "极简清爽的原生 macOS 界面与配色主题",
+        "一次性买断，无订阅费",
+        "支持 Feedbin、Feedly、NewsBlur 与本地源"
+      ],
+      "tradeoffs": [
+        "仅支持 macOS，无移动端",
+        "不支持 FreshRSS 或 Miniflux"
+      ]
+    }
+  }
+}

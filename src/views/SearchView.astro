@@ -1,0 +1,148 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getAllProducts } from '../lib/products';
+import { localePath, UI, type Locale } from '../lib/i18n';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const t = UI[locale];
+const products = await getAllProducts(locale);
+const readersPrefix = localePath('/readers', locale);
+
+const fallbackIndex = JSON.stringify(
+  products.map((p) => ({
+    slug: p.slug,
+    name: p.name,
+    tagline: p.tagline,
+    description: p.description,
+    icon: p.icon,
+    platforms: p.platforms,
+    syncBackends: p.syncBackends,
+    protocols: p.protocols,
+    pricingModel: p.pricingModel,
+  }))
+);
+---
+
+<BaseLayout
+  locale={locale}
+  title={t.search.title}
+  description={t.search.desc}
+  activeNav="search"
+>
+  <section class="max-w-[920px] mx-auto px-4 sm:px-8 pt-10 pb-16">
+    <header class="rule-heavy pt-5 pb-7 border-b border-[var(--line)]">
+      <span class="text-[0.72rem] font-semibold uppercase tracking-[0.06em] text-[var(--accent)]">
+        {t.search.kicker}
+      </span>
+      <h1
+        class:list={[
+          'mt-1 font-display font-extrabold text-[var(--ink)]',
+          locale === 'zh'
+            ? 'text-[clamp(2rem,4vw,3.1rem)] leading-[1.1]'
+            : 'uppercase text-[clamp(2.2rem,4.5vw,3.4rem)] leading-[0.95] tracking-[-0.025em]',
+        ]}
+      >
+        {t.search.title}
+      </h1>
+      <p class="mt-2.5 text-[0.96rem] text-[var(--ink-soft)] max-w-[62ch]">
+        {t.search.desc}
+      </p>
+    </header>
+
+    <div
+      id="pagefind-container"
+      data-readers-prefix={readersPrefix}
+      data-no-matches={t.search.noMatches}
+      data-placeholder={t.search.placeholder}
+      class="mt-8"
+    >
+      <div id="search"></div>
+
+      <div id="dev-fallback" class="hidden">
+        <input
+          id="fallback-input"
+          type="search"
+          placeholder={t.search.placeholder}
+          class="ed-input w-full h-11 px-3.5"
+        />
+        <p class="mt-2 text-[0.78rem] text-[var(--ink-soft)]">{t.search.fallbackNote}</p>
+        <div id="fallback-results" class="mt-6 divide-y divide-[var(--line)] border-t border-[var(--line)]"></div>
+      </div>
+    </div>
+  </section>
+
+  <script id="fallback-index" type="application/json" set:html={fallbackIndex}></script>
+  <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+
+  <script is:inline>
+    (() => {
+      const container = document.getElementById('pagefind-container');
+      const readersPrefix = container?.getAttribute('data-readers-prefix') || '/readers';
+      const noMatchesLabel = container?.getAttribute('data-no-matches') || 'No matches for';
+      const placeholder = container?.getAttribute('data-placeholder') || 'Search...';
+
+      const mountFallback = () => {
+        const box = document.getElementById('dev-fallback');
+        const input = document.getElementById('fallback-input');
+        const out = document.getElementById('fallback-results');
+        const items = JSON.parse(document.getElementById('fallback-index').textContent || '[]');
+        box.classList.remove('hidden');
+
+        const render = (q) => {
+          const term = q.trim().toLowerCase();
+          const matched = !term
+            ? items.slice(0, 8)
+            : items.filter((p) =>
+                [p.name, p.tagline, p.description, ...p.platforms, ...p.syncBackends, ...p.protocols]
+                  .join(' ')
+                  .toLowerCase()
+                  .includes(term)
+              );
+
+          out.innerHTML = matched.length
+            ? matched
+                .map(
+                  (p) => `
+                  <a href="${readersPrefix}/${p.slug}" class="flex items-start gap-3.5 py-4 hover:bg-[var(--bg-soft)]/50 transition-colors">
+                    <img src="${p.icon}" alt="" class="w-7 h-7 rounded-[3px] shrink-0 mt-0.5" />
+                    <div>
+                      <div class="font-display font-bold text-[1.2rem] text-[var(--ink)]">${p.name}</div>
+                      <div class="text-[0.76rem] text-[var(--ink-soft)] mt-0.5">${p.platforms.join(' · ')}</div>
+                      <p class="text-[0.86rem] text-[var(--ink-soft)] mt-1">${p.tagline}</p>
+                    </div>
+                  </a>`
+                )
+                .join('')
+            : `<p class="py-6 text-[0.88rem] text-[var(--ink-soft)]">${noMatchesLabel} "${q}"</p>`;
+        };
+
+        input.addEventListener('input', () => render(input.value));
+        render('');
+      };
+
+      const script = document.createElement('script');
+      script.src = '/pagefind/pagefind-ui.js';
+      script.onload = () => {
+        if (window.PagefindUI) {
+          new window.PagefindUI({
+            element: '#search',
+            showSubResults: true,
+            showImages: false,
+            resetStyles: false,
+            translations: {
+              placeholder,
+            },
+          });
+        } else {
+          mountFallback();
+        }
+      };
+      script.onerror = mountFallback;
+      document.head.appendChild(script);
+    })();
+  </script>
+</BaseLayout>

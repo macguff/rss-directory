@@ -1,0 +1,68 @@
+name: Submit an RSS / Open-Web Product
+description: Recommend a new RSS reader, self-hosted server, or open-web tool for RSS Directory.
+title: "[Submit] "
+labels: ["submission"]
+body:
+  - type: input
+    id: name
+    attributes:
+      label: Product Name
+      placeholder: e.g. Reeder, FreshRSS, FeedFlow
+    validations:
+      required: true
+  - type: input
+    id: website
+    attributes:
+      label: Official Website URL
+      placeholder: https://example.com
+    validations:
+      required: true
+  - type: input
+    id: repo
+    attributes:
+      label: GitHub Repository (if open source)
+      placeholder: owner/repo
+  - type: checkboxes
+    id: platforms
+    attributes:
+      label: Supported Platforms
+      options:
+        - label: iOS / iPadOS
+        - label: macOS
+        - label: Android
+        - label: Web
+        - label: Windows
+        - label: Linux
+        - label: Self-hosted
+        - label: CLI
+  - type: dropdown
+    id: pricing
+    attributes:
+      label: Pricing Model
+      options:
+        - Free / Open Source
+        - One-time purchase
+        - Freemium
+        - Subscription
+    validations:
+      required: true
+  - type: checkboxes
+    id: compat
+    attributes:
+      label: Sync & Reading Capabilities
+      options:
+        - label: FreshRSS compatible
+        - label: Miniflux compatible
+        - label: Google Reader API
+        - label: Fever API
+        - label: Two-way tag sync
+        - label: Offline full-text extraction
+        - label: iCloud sync
+        - label: Push notifications
+  - type: textarea
+    id: notes
+    attributes:
+      label: Why should this be listed? (Tagline, highlights, official screenshot URL)
+      placeholder: Short summary and link to official screenshots or press kit.
+    validations:
+      required: true

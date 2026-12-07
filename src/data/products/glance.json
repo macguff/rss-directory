@@ -1,0 +1,109 @@
+{
+  "name": "Glance",
+  "tagline": "Self-hosted personal dashboard putting RSS, Hacker News, Reddit & YouTube in one view.",
+  "description": "Glance is an ultra-fast, single-binary self-hosted dashboard written in Go that turns RSS feeds, Hacker News, Lobsters, Reddit, YouTube channels, GitHub releases, and weather into a sleek newspaper-like morning start page.",
+  "category": "self-hosted",
+  "website": "https://github.com/glanceapp/glance",
+  "repo": "glanceapp/glance",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "64 MB (no DB)",
+    "minRamZh": "64 MB（无数据库）",
+    "minCpu": "1 vCPU",
+    "database": "None (YAML config)",
+    "databaseZh": "无需数据库（纯 YAML）",
+    "runtime": "Go (single binary)",
+    "docker": true,
+    "arm64": true,
+    "note": "Ultra-low footprint dashboard with built-in RSS widget.",
+    "noteZh": "超低内存占用的自托管仪表盘与 RSS 面板。"
+  },
+  "features": [
+    "YAML config",
+    "RSS & YouTube widgets",
+    "HN / Reddit / GitHub feeds",
+    "Single Go binary",
+    "Sub-second loads"
+  ],
+  "highlights": [
+    "Gorgeous, super-fast morning start page uniting RSS with HN, Reddit, and GitHub releases",
+    "Declarative YAML config + single Go binary with minimal RAM usage",
+    "Explosive open-source popularity across the self-hosted community"
+  ],
+  "tradeoffs": [
+    "Dashboard start-page paradigm (no per-article read/unread tracking)",
+    "Not a sync backend for mobile RSS clients"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "fusion",
+    "rsshub"
+  ],
+  "github": {
+    "stars": 26800,
+    "forks": 1020,
+    "lastCommit": "2026-12-05",
+    "latestRelease": "v0.8.4",
+    "weeklyTrend": 320,
+    "activity": "active"
+  },
+  "accentColor": "#3B82F6",
+  "addedAt": "2026-12-06",
+  "ecosystem": "Open Web",
+  "releases": [
+    {
+      "version": "v0.8.4",
+      "date": "2026-12-05",
+      "summary": "Latest release of Glance with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/glance.webp",
+  "screenshots": [
+    {
+      "url": "/previews/glance.webp",
+      "caption": "Glance interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "爆火开源的 Go 自托管个人仪表盘，把 RSS、HN、Reddit 与 YouTube 融为一页。",
+      "description": "Glance 是 GitHub 上人气极高的单二进制 Go 自托管起始页，用简洁 YAML 即可把 RSS 源、Hacker News、Reddit、YouTube 频道与 GitHub Release 编排成毫秒级加载的私人晨报。",
+      "priceDetail": "完全免费且 AGPL-3.0 开源",
+      "highlights": [
+        "极速清爽的“私人晨报”形态，一屏掌握 RSS、社区热点与项目发版",
+        "声明式 YAML 配置 + Go 单文件部署，资源占用极低",
+        "自托管开源社区极具人气的明星项目"
+      ],
+      "tradeoffs": [
+        "偏向信息看板形态，不记录单篇文章的已读/未读状态",
+        "不能作为第三方移动阅读器的同步后端"
+      ]
+    }
+  }
+}

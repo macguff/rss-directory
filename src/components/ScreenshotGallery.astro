@@ -1,0 +1,319 @@
+---
+import type { Locale } from '../lib/i18n';
+import type { Product } from '../lib/products';
+
+interface Props {
+  productName: string;
+  screenshots: Product['screenshots'];
+  locale: Locale;
+}
+
+const { productName, screenshots, locale } = Astro.props;
+const isMulti = screenshots.length > 1;
+
+const normalized = screenshots.map((shot, idx) => ({
+  url: shot.url,
+  caption: (locale === 'zh' && shot.captionZh) ? shot.captionZh : shot.caption,
+  label:
+    (locale === 'zh' && shot.labelZh)
+      ? shot.labelZh
+      : shot.label ?? (locale === 'zh' ? `界面 ${idx + 1}` : `View ${idx + 1}`),
+  theme: shot.theme ?? 'mixed',
+  device: shot.device,
+}));
+
+const deviceText = (d: string) => {
+  if (locale !== 'zh') return d;
+  return { desktop: '桌面端', mobile: '移动端', tablet: '平板端' }[d] ?? d;
+};
+
+const themeText = (th: string) => {
+  if (locale !== 'zh') return th === 'dark' ? 'Dark' : th === 'light' ? 'Light' : '';
+  return th === 'dark' ? '深色' : th === 'light' ? '浅色' : '';
+};
+
+const first = normalized[0];
+const galleryData = JSON.stringify(
+  normalized.map((s) => ({
+    ...s,
+    deviceLabel: deviceText(s.device),
+    themeLabel: themeText(s.theme),
+  }))
+);
+---
+
+<div class="gallery-root" data-gallery-root>
+  {isMulti && (
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[var(--line)] mb-3">
+      <!-- Mobbin-style view / theme switcher tabs -->
+      <div class="flex flex-wrap items-center gap-1.5" role="tablist" aria-label="Interface views">
+        {normalized.map((shot, idx) => (
+          <button
+            type="button"
+            role="tab"
+            aria-selected={idx === 0 ? 'true' : 'false'}
+            data-gallery-tab={idx}
+            class:list={[
+              'gallery-tab inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.76rem] font-semibold rounded-[2px] border transition-colors cursor-pointer',
+              idx === 0
+                ? 'bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
+                : 'bg-transparent text-[var(--ink-soft)] border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]',
+            ]}
+          >
+            {shot.theme === 'light' && (
+              <span class="w-2 h-2 rounded-full bg-[#f4f7f5] border border-current inline-block shrink-0" aria-hidden="true"></span>
+            )}
+            {shot.theme === 'dark' && (
+              <span class="w-2 h-2 rounded-full bg-[#1a2220] border border-current inline-block shrink-0" aria-hidden="true"></span>
+            )}
+            <span>{shot.label}</span>
+          </button>
+        ))}
+      </div>
+
+      <!-- Counter & Prev/Next controls -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="font-mono-ed text-[0.74rem] text-[var(--ink-soft)] tabular" data-gallery-counter>
+          01 / {String(normalized.length).padStart(2, '0')}
+        </span>
+        <div class="inline-flex border border-[var(--line)] rounded-[2px] overflow-hidden">
+          <button
+            type="button"
+            data-gallery-prev
+            aria-label={locale === 'zh' ? '上一张截图' : 'Previous screenshot'}
+            class="w-7 h-7 flex items-center justify-center text-[0.82rem] text-[var(--ink)] hover:bg-[var(--bg-soft)] cursor-pointer border-r border-[var(--line)]"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            data-gallery-next
+            aria-label={locale === 'zh' ? '下一张截图' : 'Next screenshot'}
+            class="w-7 h-7 flex items-center justify-center text-[0.82rem] text-[var(--ink)] hover:bg-[var(--bg-soft)] cursor-pointer"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </div>
+  )}
+
+  <!-- Main Stage -->
+  <figure class="border border-[var(--line)] rounded-[2px] overflow-hidden bg-[var(--bg-soft)]">
+    <button
+      type="button"
+      data-gallery-zoom
+      aria-label={locale === 'zh' ? '放大查看高清原图' : 'Open fullscreen preview'}
+      class="block w-full relative group cursor-zoom-in text-left bg-[var(--bg-soft)]"
+    >
+      <img
+        data-gallery-main
+        src={first.url}
+        alt={`${productName} — ${first.label}: ${first.caption}`}
+        class="w-full aspect-[16/10] max-h-[540px] object-cover transition-opacity duration-150"
+      />
+      <span class="absolute bottom-3 right-3 px-2.5 py-1 text-[0.72rem] font-semibold bg-[var(--ink)]/90 text-[var(--bg)] rounded-[2px] opacity-0 group-hover:opacity-100 transition-opacity">
+        {locale === 'zh' ? '点击查看大图 ↗' : 'Inspect Fullscreen ↗'}
+      </span>
+    </button>
+
+    <figcaption class="px-4 py-2.5 text-[0.78rem] text-[var(--ink-soft)] border-t border-[var(--line)] bg-[var(--bg)] flex flex-wrap items-center justify-between gap-3">
+      <span data-gallery-caption>{first.caption}</span>
+      <div class="flex items-center gap-3 shrink-0">
+        <span
+          data-gallery-meta
+          class="uppercase tracking-[0.06em] font-semibold text-[0.7rem] text-[var(--ink-soft)]"
+        >
+          {[themeText(first.theme), deviceText(first.device)].filter(Boolean).join(' · ')}
+        </span>
+        <button
+          type="button"
+          data-gallery-zoom
+          class="text-[0.74rem] font-semibold text-[var(--accent-deep)] hover:text-[var(--accent)] underline underline-offset-4 decoration-[var(--line)] cursor-pointer"
+        >
+          {locale === 'zh' ? '全屏' : 'Fullscreen'}
+        </button>
+      </div>
+    </figcaption>
+  </figure>
+
+  <!-- Thumbnail Strip (shown when 2+ screenshots exist) -->
+  {isMulti && (
+    <div class="mt-3 grid grid-cols-3 sm:grid-cols-4 gap-2.5" aria-label="Screenshot thumbnails">
+      {normalized.map((shot, idx) => (
+        <button
+          type="button"
+          data-gallery-thumb={idx}
+          class:list={[
+            'gallery-thumb group text-left border rounded-[2px] overflow-hidden bg-[var(--bg-soft)] transition-colors cursor-pointer',
+            idx === 0
+              ? 'border-[var(--accent)] ring-1 ring-[var(--accent)]'
+              : 'border-[var(--line)] opacity-75 hover:opacity-100 hover:border-[var(--ink)]',
+          ]}
+        >
+          <img
+            src={shot.url}
+            alt={shot.label}
+            loading="lazy"
+            class="w-full aspect-[16/10] object-cover"
+          />
+          <div class="px-2 py-1 text-[0.68rem] font-semibold text-[var(--ink)] bg-[var(--bg)] border-t border-[var(--line)] truncate">
+            {shot.label}
+          </div>
+        </button>
+      ))}
+    </div>
+  )}
+
+  <!-- Native Fullscreen Lightbox Dialog -->
+  <dialog
+    data-gallery-dialog
+    class="m-auto p-0 bg-[var(--bg)] text-[var(--ink)] border border-[var(--ink)] rounded-[2px] max-w-[94vw] w-[1120px] max-h-[92vh] backdrop:bg-black/75"
+  >
+    <div class="flex items-center justify-between gap-4 px-4 py-3 border-b border-[var(--line)]">
+      <div class="min-w-0">
+        <span class="font-display font-bold uppercase text-[1.05rem] text-[var(--ink)] mr-2.5">
+          {productName}
+        </span>
+        <span data-lightbox-label class="text-[0.8rem] font-semibold text-[var(--accent)]">
+          {first.label}
+        </span>
+      </div>
+      <div class="flex items-center gap-2 shrink-0">
+        {isMulti && (
+          <>
+            <button type="button" data-gallery-prev class="ed-btn !py-1 !px-2.5">←</button>
+            <span data-lightbox-counter class="font-mono-ed text-[0.76rem] text-[var(--ink-soft)] tabular px-1">
+              01 / {String(normalized.length).padStart(2, '0')}
+            </span>
+            <button type="button" data-gallery-next class="ed-btn !py-1 !px-2.5">→</button>
+          </>
+        )}
+        <button type="button" data-gallery-close class="ed-btn !py-1 !px-3">
+          {locale === 'zh' ? '关闭 Esc' : 'Close Esc'}
+        </button>
+      </div>
+    </div>
+
+    <div class="bg-[var(--bg-soft)] flex items-center justify-center p-3 sm:p-5 overflow-auto max-h-[76vh]">
+      <img
+        data-lightbox-img
+        src={first.url}
+        alt={first.caption}
+        class="max-w-full max-h-[72vh] object-contain border border-[var(--line)]"
+      />
+    </div>
+
+    <div class="px-4 py-2.5 border-t border-[var(--line)] text-[0.8rem] text-[var(--ink-soft)] flex items-center justify-between gap-4">
+      <span data-lightbox-caption>{first.caption}</span>
+      <span data-lightbox-meta class="uppercase tracking-[0.06em] font-semibold text-[0.7rem] shrink-0">
+        {[themeText(first.theme), deviceText(first.device)].filter(Boolean).join(' · ')}
+      </span>
+    </div>
+  </dialog>
+
+  <script type="application/json" data-gallery-json set:html={galleryData}></script>
+</div>
+
+<script is:inline>
+  (() => {
+    const root = document.querySelector('[data-gallery-root]');
+    if (!root) return;
+    const shots = JSON.parse(root.querySelector('[data-gallery-json]')?.textContent || '[]');
+    if (!shots.length) return;
+
+    const mainImg = root.querySelector('[data-gallery-main]');
+    const captionEl = root.querySelector('[data-gallery-caption]');
+    const metaEl = root.querySelector('[data-gallery-meta]');
+    const counterEl = root.querySelector('[data-gallery-counter]');
+    const tabs = Array.from(root.querySelectorAll('[data-gallery-tab]'));
+    const thumbs = Array.from(root.querySelectorAll('[data-gallery-thumb]'));
+
+    const dialog = root.querySelector('[data-gallery-dialog]');
+    const lbImg = root.querySelector('[data-lightbox-img]');
+    const lbLabel = root.querySelector('[data-lightbox-label]');
+    const lbCaption = root.querySelector('[data-lightbox-caption]');
+    const lbMeta = root.querySelector('[data-lightbox-meta]');
+    const lbCounter = root.querySelector('[data-lightbox-counter]');
+
+    let active = 0;
+
+    function formatCounter(i) {
+      return `${String(i + 1).padStart(2, '0')} / ${String(shots.length).padStart(2, '0')}`;
+    }
+
+    function setSlide(idx) {
+      active = (idx + shots.length) % shots.length;
+      const s = shots[active];
+      const metaText = [s.themeLabel, s.deviceLabel].filter(Boolean).join(' · ');
+
+      if (mainImg) {
+        mainImg.src = s.url;
+        mainImg.alt = `${s.label}: ${s.caption}`;
+      }
+      if (captionEl) captionEl.textContent = s.caption;
+      if (metaEl) metaEl.textContent = metaText;
+      if (counterEl) counterEl.textContent = formatCounter(active);
+
+      if (lbImg) {
+        lbImg.src = s.url;
+        lbImg.alt = s.caption;
+      }
+      if (lbLabel) lbLabel.textContent = s.label;
+      if (lbCaption) lbCaption.textContent = s.caption;
+      if (lbMeta) lbMeta.textContent = metaText;
+      if (lbCounter) lbCounter.textContent = formatCounter(active);
+
+      tabs.forEach((btn, i) => {
+        const isCurrent = i === active;
+        btn.setAttribute('aria-selected', String(isCurrent));
+        btn.className = isCurrent
+          ? 'gallery-tab inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.76rem] font-semibold rounded-[2px] border transition-colors cursor-pointer bg-[var(--ink)] text-[var(--bg)] border-[var(--ink)]'
+          : 'gallery-tab inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[0.76rem] font-semibold rounded-[2px] border transition-colors cursor-pointer bg-transparent text-[var(--ink-soft)] border-[var(--line)] hover:border-[var(--ink)] hover:text-[var(--ink)]';
+      });
+
+      thumbs.forEach((btn, i) => {
+        const isCurrent = i === active;
+        btn.className = isCurrent
+          ? 'gallery-thumb group text-left border rounded-[2px] overflow-hidden bg-[var(--bg-soft)] transition-colors cursor-pointer border-[var(--accent)] ring-1 ring-[var(--accent)]'
+          : 'gallery-thumb group text-left border rounded-[2px] overflow-hidden bg-[var(--bg-soft)] transition-colors cursor-pointer border-[var(--line)] opacity-75 hover:opacity-100 hover:border-[var(--ink)]';
+      });
+    }
+
+    tabs.forEach((btn) =>
+      btn.addEventListener('click', () => setSlide(Number(btn.getAttribute('data-gallery-tab'))))
+    );
+    thumbs.forEach((btn) =>
+      btn.addEventListener('click', () => setSlide(Number(btn.getAttribute('data-gallery-thumb'))))
+    );
+
+    root.querySelectorAll('[data-gallery-prev]').forEach((btn) =>
+      btn.addEventListener('click', () => setSlide(active - 1))
+    );
+    root.querySelectorAll('[data-gallery-next]').forEach((btn) =>
+      btn.addEventListener('click', () => setSlide(active + 1))
+    );
+
+    root.querySelectorAll('[data-gallery-zoom]').forEach((btn) =>
+      btn.addEventListener('click', () => {
+        if (dialog && typeof dialog.showModal === 'function') {
+          dialog.showModal();
+          window.rssTrack?.('gallery_fullscreen', { shot: shots[active]?.label || '' });
+        }
+      })
+    );
+
+    root.querySelector('[data-gallery-close]')?.addEventListener('click', () => dialog?.close());
+
+    dialog?.addEventListener('click', (e) => {
+      if (e.target === dialog) dialog.close();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (shots.length <= 1) return;
+      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
+      if (e.key === 'ArrowRight') setSlide(active + 1);
+      if (e.key === 'ArrowLeft') setSlide(active - 1);
+    });
+  })();
+</script>

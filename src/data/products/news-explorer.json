@@ -1,0 +1,87 @@
+{
+  "name": "News Explorer",
+  "tagline": "Native Apple-ecosystem RSS, JSON Feed, and YouTube reader with iCloud sync.",
+  "description": "News Explorer is a full-featured native feed reader spanning iPhone, iPad, Mac, Apple Watch, and Apple TV. Offered as a one-time purchase, it syncs effortlessly over iCloud and supports RSS, Atom, JSON Feed, Mastodon, YouTube, podcasts, and reader view.",
+  "category": "reader",
+  "website": "https://betamagic.nl/products/newsexplorer.html",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "$4.99–$9.99 one-time purchase",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "ActivityPub"
+  ],
+  "syncBackends": [
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": true
+  },
+  "features": [
+    "iCloud sync",
+    "Timeline & Newspaper views",
+    "YouTube & Podcasts",
+    "Full-text reader view",
+    "Keyword filters",
+    "Apple TV & Watch"
+  ],
+  "highlights": [
+    "True one-time purchase covering rich native Apple-platform features",
+    "Reliable iCloud sync across iPhone, iPad, Mac, Watch, and Apple TV",
+    "Supports RSS, JSON Feed, YouTube channels, and Mastodon timelines"
+  ],
+  "tradeoffs": [
+    "No FreshRSS, Miniflux, or third-party server sync",
+    "Apple devices only"
+  ],
+  "alternatives": [
+    "reeder",
+    "netnewswire",
+    "feeeed",
+    "lire"
+  ],
+  "accentColor": "#DC2626",
+  "addedAt": "2026-11-26",
+  "releases": [],
+  "icon": "/icons/news-explorer.webp",
+  "screenshots": [
+    {
+      "url": "/previews/news-explorer.webp",
+      "caption": "News Explorer interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "覆盖苹果全终端的一次性买断制 iCloud RSS 阅读器。",
+      "description": "News Explorer 是支持 iPhone、iPad、Mac、Apple Watch 与 Apple TV 的苹果全生态原生阅读器，采用一次性买断，基于 iCloud 同步 RSS、Atom、JSON Feed、YouTube、播客与 Mastodon 源。",
+      "priceDetail": "约 $4.99–$9.99 一次性买断",
+      "highlights": [
+        "一次性买断无订阅，涵盖全套苹果原生设备体验",
+        "基于 iCloud 在 iPhone/iPad/Mac/Watch/TV 间稳定同步",
+        "内置全文阅读模式、报纸视图与关键词过滤"
+      ],
+      "tradeoffs": [
+        "不支持 FreshRSS 或 Miniflux 等自托管后端",
+        "仅限苹果生态"
+      ]
+    }
+  }
+}

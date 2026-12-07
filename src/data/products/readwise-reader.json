@@ -1,0 +1,88 @@
+{
+  "name": "Readwise Reader",
+  "tagline": "All-in-one reading workspace uniting RSS, newsletters, PDFs, EPUBs & highlights.",
+  "description": "Readwise Reader is a comprehensive cross-platform reading and knowledge-management app that brings RSS feeds, email newsletters, read-it-later articles, PDFs, EPUBs, and YouTube transcripts into one unified inbox with AI Ghostreader and deep Notion/Obsidian sync.",
+  "category": "service",
+  "website": "https://readwise.io/read",
+  "platforms": [
+    "Web",
+    "iOS",
+    "iPadOS",
+    "Android",
+    "macOS",
+    "Windows"
+  ],
+  "native": false,
+  "pricingModel": "subscription",
+  "priceDetail": "$9.99/month (30-day free trial)",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Highlighting & notes",
+    "Newsletter inbox",
+    "PDF & EPUB support",
+    "AI Ghostreader",
+    "Obsidian & Notion sync",
+    "Text-to-speech"
+  ],
+  "highlights": [
+    "Best-in-class highlighting, annotation, and Obsidian/Notion/Logseq PKM export",
+    "Unifies RSS, newsletters, PDFs, EPUBs, and YouTube transcripts in one inbox",
+    "Full offline caching and realistic AI text-to-speech across web and mobile"
+  ],
+  "tradeoffs": [
+    "Higher subscription price ($9.99/mo) with no free tier",
+    "Closed platform—does not sync with FreshRSS or Miniflux"
+  ],
+  "alternatives": [
+    "inoreader",
+    "feedbin",
+    "folo",
+    "feedly"
+  ],
+  "accentColor": "#D97706",
+  "addedAt": "2026-12-03",
+  "ecosystem": "Open Web",
+  "releases": [],
+  "icon": "/icons/readwise-reader.svg",
+  "screenshots": [
+    {
+      "url": "/previews/readwise-reader.webp",
+      "caption": "Readwise Reader interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "i18n": {
+    "zh": {
+      "tagline": "将 RSS、邮件通讯、PDF、电子书与高亮笔记合一的深度阅读工作台。",
+      "description": "Readwise Reader 面向知识管理与重度阅读者，把 RSS 订阅、Newsletter、稍后阅读网页、PDF、EPUB 与 YouTube 字幕整合到同一收件箱，支持划线批注并自动同步至 Obsidian / Notion。",
+      "priceDetail": "$9.99/月（30 天免费试用）",
+      "highlights": [
+        "业内顶级的划线批注体验，无缝同步到 Obsidian、Notion 与 Logseq",
+        "一站式承接 RSS、Newsletter、PDF、EPUB 与视频文字稿",
+        "跨端离线缓存与高质量语音朗读体验出色"
+      ],
+      "tradeoffs": [
+        "月费较高且无免费档位",
+        "封闭云端体系，不支持对接 FreshRSS 或 Miniflux"
+      ]
+    }
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "name": "ReadYou",
+  "tagline": "Modern Material You open-source RSS reader for Android.",
+  "description": "ReadYou is a sleek, native Android RSS reader designed with Material You (Material 3) dynamic color theming. It supports local subscriptions as well as syncing with FreshRSS, Fever API, and Google Reader API servers, offering full-text parsing and clean reading modes.",
+  "category": "reader",
+  "website": "https://github.com/Ashinch/ReadYou",
+  "repo": "Ashinch/ReadYou",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Fever API",
+    "Google Reader API",
+    "Local"
+  ],
+  "features": [
+    "Material You theming",
+    "Full-text extraction",
+    "Offline reading",
+    "Custom reading styles",
+    "OPML import/export"
+  ],
+  "highlights": [
+    "Beautiful native Jetpack Compose & Material 3 design on Android",
+    "Direct FreshRSS, Fever API, and Google Reader API syncing",
+    "Completely free, ad-free, and open source"
+  ],
+  "tradeoffs": [
+    "Android only",
+    "Occasional sync quirks with very large feed libraries"
+  ],
+  "alternatives": [
+    "capy-reader",
+    "fluent-reader",
+    "folo",
+    "inoreader"
+  ],
+  "github": {
+    "stars": 5620,
+    "forks": 310,
+    "lastCommit": "2026-11-18",
+    "latestRelease": "v0.12.4",
+    "weeklyTrend": 38,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "v0.12.4",
+      "date": "2026-11-10",
+      "summary": "Improved Google Reader API pagination and customizable swipe gestures."
+    }
+  ],
+  "accentColor": "#10B981",
+  "icon": "/icons/readyou.webp",
+  "screenshots": [
+    {
+      "url": "/previews/readyou.webp",
+      "label": "Overview",
+      "labelZh": "三屏总览",
+      "caption": "Material You Android views: Feeds, Article Flow, and Clean Reader",
+      "captionZh": "Android Material You 三屏总览：订阅、文章流与正文阅读",
+      "theme": "light",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/readyou-feeds.webp",
+      "caption": "Dynamic Material 3 folder hierarchy and chronological article stream",
+      "captionZh": "Material 3 动态取色订阅目录与时间线文章流",
+      "label": "Feeds & Flow",
+      "labelZh": "订阅列表与信息流",
+      "theme": "light",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/readyou-article.webp",
+      "caption": "Clean full-text article parser paired with sync & appearance settings",
+      "captionZh": "清爽正文阅读模式与同步/外观定制设置",
+      "label": "Article & Settings",
+      "labelZh": "正文阅读与设置",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-05",
+  "i18n": {
+    "zh": {
+      "tagline": "遵循 Material You 设计的开源原生 Android RSS 阅读器。",
+      "description": "ReadYou 是一款基于 Jetpack Compose 与 Material 3 打造的现代 Android 原生开源阅读器，支持动态取色、本地订阅、全文解析，以及 FreshRSS、Fever API 与 Google Reader API 服务端同步。",
+      "priceDetail": "完全免费且 GPL-3.0 开源",
+      "highlights": [
+        "纯正的 Material You（Material 3）动态主题与原生 Android 流畅度",
+        "原生支持 FreshRSS、Fever API 与 Google Reader API 同步",
+        "完全免费、无广告且持续由开源社区维护"
+      ],
+      "tradeoffs": [
+        "仅支持 Android 平台",
+        "超大订阅量下偶有同步细节问题"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}

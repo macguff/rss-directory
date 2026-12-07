@@ -1,0 +1,114 @@
+{
+  "name": "Miniflux",
+  "tagline": "Minimalist and opinionated self-hosted feed reader built in Go.",
+  "description": "Miniflux is a blazing-fast, single-binary self-hosted RSS reader written in Go and backed by PostgreSQL. Designed for speed, keyboard-first reading, and privacy, it strips away clutter while offering full-text fetching, media proxy, integrations (Wallabag, Pinboard, Telegram, webhooks), and Fever/Google Reader API compatibility.",
+  "category": "self-hosted",
+  "website": "https://miniflux.app/",
+  "repo": "miniflux/v2",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Managed hosting $15/yr)",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Miniflux",
+    "Fever API",
+    "Google Reader API"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Keyboard shortcuts",
+    "Webhooks & integrations",
+    "Media proxy",
+    "Single Go binary",
+    "Multi-user"
+  ],
+  "highlights": [
+    "Single lightweight Go binary with near-zero maintenance and instant page loads",
+    "First-class integrations with Wallabag, Instapaper, Pocket, Notion, and custom webhooks",
+    "Works seamlessly with Reeder, NetNewsWire, Lire, Unread, and Capy Reader"
+  ],
+  "tradeoffs": [
+    "Requires PostgreSQL (no SQLite support)",
+    "Intentionally spartan UI with minimal visual customization"
+  ],
+  "alternatives": [
+    "freshrss",
+    "commafeed",
+    "tt-rss",
+    "feedbin"
+  ],
+  "github": {
+    "stars": 8310,
+    "forks": 780,
+    "lastCommit": "2026-12-04",
+    "latestRelease": "2.2.5",
+    "weeklyTrend": 58,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "2.2.5",
+      "date": "2026-11-29",
+      "summary": "Added improved scraper rules, OAuth2 token refresh fixes, and YouTube Shorts filtering."
+    }
+  ],
+  "accentColor": "#16A34A",
+  "icon": "/icons/miniflux.webp",
+  "screenshots": [
+    {
+      "url": "/previews/miniflux.webp",
+      "caption": "Ultra-fast, distraction-free keyboard-driven reading list",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-01",
+  "i18n": {
+    "zh": {
+      "tagline": "基于 Go 语言打造的极简主义自托管 RSS 阅读器。",
+      "description": "Miniflux 是一款以速度、隐私和键盘优先阅读为核心理念的自托管 RSS 服务端，采用 Go 单二进制程序 + PostgreSQL 架构。内置全文抓取、媒体代理、Webhook 及 Wallabag / Telegram / Notion 集成，同时兼容 Fever 与 Google Reader API。",
+      "priceDetail": "免费开源（官方托管服务 $15/年）",
+      "highlights": [
+        "Go 单文件部署，维护成本极低，页面加载几乎瞬时完成",
+        "原生集成 Wallabag、Instapaper、Notion、Telegram 与自定义 Webhook",
+        "与 Reeder、NetNewsWire、Lire、Unread、Capy Reader 等原生客户端配合顺畅"
+      ],
+      "tradeoffs": [
+        "强依赖 PostgreSQL（不支持 SQLite）",
+        "界面极度克制，自定义视觉外观的空间有限"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "256 MB (incl. PostgreSQL)",
+    "minRamZh": "256 MB（含必填 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "PostgreSQL 14+ (Required)",
+    "databaseZh": "PostgreSQL 14+（强制必填）",
+    "runtime": "Go (single binary)",
+    "docker": true,
+    "arm64": true,
+    "note": "Go binary itself uses ~32 MB RAM, but PostgreSQL is mandatory (~150–200 MB overhead).",
+    "noteZh": "Go 主程序仅占约 32 MB，但强制依赖 PostgreSQL（整套栈建议预留 256–512 MB）。"
+  }
+}

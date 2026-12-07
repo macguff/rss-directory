@@ -1,0 +1,120 @@
+{
+  "name": "Unread",
+  "tagline": "Typography-obsessed RSS reader crafted for pure reading joy.",
+  "description": "Unread by Golden Hill Software is a serene, native RSS reader for iPhone, iPad, and Mac built around exquisite typography, gesture navigation, and webpage text extraction. It connects to FreshRSS, Miniflux, Feedbin, Feedly, Inoreader, NewsBlur, and Unread Cloud.",
+  "category": "reader",
+  "website": "https://www.goldenhillsoftware.com/unread/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "subscription",
+  "priceDetail": "Free with limits · $29.99/yr subscription",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Feedly",
+    "Inoreader",
+    "Fever API",
+    "NewsBlur",
+    "Local"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Custom color themes",
+    "Gesture navigation",
+    "Keyboard shortcuts",
+    "Offline reading",
+    "Article actions"
+  ],
+  "highlights": [
+    "Best-in-class editorial typography and carefully balanced reading themes",
+    "Direct FreshRSS and Miniflux sync with fast local caching",
+    "Thoughtful one-handed gestures on iPhone and full keyboard control on Mac"
+  ],
+  "tradeoffs": [
+    "Annual subscription is pricier than one-time or free alternatives",
+    "Apple ecosystem only"
+  ],
+  "alternatives": [
+    "reeder",
+    "netnewswire",
+    "lire",
+    "feeeed"
+  ],
+  "releases": [
+    {
+      "version": "4.3",
+      "date": "2026-11-04",
+      "summary": "Added per-feed reader view overrides and improved Miniflux category sync."
+    }
+  ],
+  "accentColor": "#0F172A",
+  "icon": "/icons/unread.webp",
+  "screenshots": [
+    {
+      "url": "/previews/unread.webp",
+      "label": "Overview",
+      "labelZh": "阅读总览",
+      "caption": "Unread typography showcase across Day, Dusk, and Compact List views",
+      "captionZh": "Unread 浅色、黄昏深色与紧凑列表多视图总览",
+      "theme": "mixed",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/unread-day.webp",
+      "caption": "Editorial serif typography and expansive article list in Day theme",
+      "captionZh": "浅色日间主题下的衬线正文排版与展开式文章列表",
+      "label": "Light · Article & List",
+      "labelZh": "浅色正文与列表",
+      "theme": "light",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/unread-dusk.webp",
+      "caption": "Curated Dusk dark theme and handcrafted color theme palette",
+      "captionZh": "考究的黄昏深色主题与多套手工调校配色方案",
+      "label": "Dark · Themes",
+      "labelZh": "深色与配色主题",
+      "theme": "dark",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-04",
+  "i18n": {
+    "zh": {
+      "tagline": "极致打磨排版与手势的沉浸式原生 RSS 阅读器。",
+      "description": "Unread 由 Golden Hill Software 出品，专注为 iPhone、iPad 与 Mac 提供杂志级的阅读排版体验、顺手的单手手势与精准正文提取，并支持同步 FreshRSS、Miniflux、Feedbin、Feedly、Inoreader 与 NewsBlur。",
+      "priceDetail": "免费试用 · 高级订阅 $29.99/年",
+      "highlights": [
+        "业界顶级的字体排版、配色主题与沉浸式阅读体验",
+        "原生支持 FreshRSS 与 Miniflux 同步及快速本地缓存",
+        "iPhone 单手操作手势与 Mac 键盘快捷键设计极其考究"
+      ],
+      "tradeoffs": [
+        "年费订阅价格明显高于买断制或开源方案",
+        "仅支持苹果生态"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  }
+}

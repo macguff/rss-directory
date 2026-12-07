@@ -1,0 +1,85 @@
+{
+  "name": "Feeder",
+  "tagline": "Privacy-first, 100% open-source native Android RSS reader with zero tracking.",
+  "description": "Feeder is one of the most respected free and open-source local RSS/Atom/JSON Feed readers on Android (available on F-Droid and Google Play). It runs completely locally on-device with full-text extraction, text-to-speech, Material 3 UI, and optional encrypted sync.",
+  "category": "reader",
+  "website": "https://gitlab.com/spacecowboy/Feeder",
+  "repo": "spacecowboy/Feeder",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (F-Droid / Play Store)",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "On-device privacy",
+    "Full-text parsing",
+    "Text-to-speech",
+    "Per-feed notifications",
+    "Material 3 UI",
+    "F-Droid available"
+  ],
+  "highlights": [
+    "Zero ads, zero trackers, GPL-3.0 open source on F-Droid and Play Store",
+    "Fast on-device background fetching with granular per-feed push alerts",
+    "Clean Material 3 design with built-in full-text parser and TTS"
+  ],
+  "tradeoffs": [
+    "Local-first only (no FreshRSS or Miniflux server sync)",
+    "Android only"
+  ],
+  "alternatives": [
+    "readyou",
+    "capy-reader",
+    "feedflow",
+    "feedme"
+  ],
+  "accentColor": "#15803D",
+  "addedAt": "2026-12-02",
+  "releases": [],
+  "icon": "/icons/feeder.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feeder.webp",
+      "caption": "Feeder interface preview",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "隐私优先、零追踪的开源原生 Android 本地阅读器。",
+      "description": "Feeder 是 F-Droid 与 Google Play 上口碑极佳的纯开源 Android RSS 阅读器，支持本地后台抓源、全文解析、朗读（TTS）与按源推送通知，完全无广告无追踪。",
+      "priceDetail": "完全免费且 GPL-3.0 开源",
+      "highlights": [
+        "F-Droid 明星开源应用，零广告、零追踪、纯本地运行",
+        "支持细粒度单源更新通知、离线全文抓取与语音朗读",
+        "原生 Material 3 界面轻快稳定"
+      ],
+      "tradeoffs": [
+        "主打本地订阅，不支持对接 FreshRSS / Miniflux",
+        "仅支持 Android"
+      ]
+    }
+  }
+}

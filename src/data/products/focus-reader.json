@@ -1,0 +1,92 @@
+{
+  "name": "FocusReader",
+  "tagline": "Polished native Android RSS reader supporting FreshRSS, Miniflux, and Feedbin.",
+  "description": "FocusReader is a refined native Android RSS client featuring clean typography, automatic full-text parsing, two-way syncing with FreshRSS, Miniflux, Feedbin, Inoreader, Feedly, Tiny Tiny RSS, and BazQux, plus customizable themes and swipe actions.",
+  "category": "reader",
+  "website": "https://focusreader.app/",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "freemium",
+  "priceDetail": "Free core · One-time Pro or subscription",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Tiny Tiny RSS",
+    "BazQux",
+    "Fever API",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Full-text extraction",
+    "Two-way tag sync",
+    "Custom themes",
+    "Offline caching",
+    "Podcast & YouTube view",
+    "Swipe gestures"
+  ],
+  "highlights": [
+    "Connects cleanly to FreshRSS, Miniflux, TT-RSS, Feedbin, and BazQux on Android",
+    "Balanced modern visual polish with strong full-text extraction",
+    "Supports one-time purchase option for Pro features"
+  ],
+  "tradeoffs": [
+    "Closed source",
+    "Android only"
+  ],
+  "alternatives": [
+    "capy-reader",
+    "feedme",
+    "readyou",
+    "feedflow"
+  ],
+  "accentColor": "#E11D48",
+  "addedAt": "2026-11-30",
+  "releases": [],
+  "icon": "/icons/focus-reader.webp",
+  "screenshots": [
+    {
+      "url": "/previews/focus-reader.webp",
+      "caption": "FocusReader interface preview",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "精致流畅的 Android 原生阅读器，全面兼容主流自托管后端。",
+      "description": "FocusReader 是一款注重阅读美感与排版细节的 Android 原生 RSS 客户端，支持 FreshRSS、Miniflux、Feedbin、Inoreader、TT-RSS 与 BazQux 双向同步，内置全文提取与离线缓存。",
+      "priceDetail": "基础免费 · 支持订阅或一次性买断 Pro",
+      "highlights": [
+        "完美对接 FreshRSS、Miniflux、TT-RSS 与 Feedbin",
+        "视觉精致度与自动全文提取体验均衡",
+        "提供 Pro 一次性买断选项"
+      ],
+      "tradeoffs": [
+        "闭源商业软件",
+        "仅限 Android 平台"
+      ]
+    }
+  }
+}

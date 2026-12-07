@@ -1,0 +1,84 @@
+{
+  "name": "BazQux Reader",
+  "tagline": "Blazing-fast indie hosted RSS service with comment streams & broad client sync.",
+  "description": "BazQux Reader is an independent, ad-free hosted RSS service beloved for its ultra-fast web UI, built-in blog comment fetching, smart filters, and wide Google Reader API support across Reeder, NetNewsWire, Lire, FeedMe, ReadKit, and Newsboat.",
+  "category": "service",
+  "website": "https://bazqux.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "subscription",
+  "priceDetail": "$30/year (30-day free trial)",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "BazQux",
+    "Google Reader API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Comment streams",
+    "Keyword filters",
+    "Full-text search",
+    "Google Reader API",
+    "Fast web reader"
+  ],
+  "highlights": [
+    "One of the fastest hosted web RSS readers with clean, keyboard-first ergonomics",
+    "Native sync across Reeder, NetNewsWire, Lire, FeedMe, ReadKit, and Newsboat",
+    "Fetches blog & Hacker News comments alongside articles"
+  ],
+  "tradeoffs": [
+    "Paid subscription only after 30-day trial",
+    "No official first-party mobile app (relies on third-party native apps)"
+  ],
+  "alternatives": [
+    "feedbin",
+    "inoreader",
+    "freshrss",
+    "miniflux"
+  ],
+  "accentColor": "#16A34A",
+  "addedAt": "2026-11-27",
+  "releases": [],
+  "icon": "/icons/bazqux.svg",
+  "screenshots": [
+    {
+      "url": "/previews/bazqux.webp",
+      "caption": "BazQux Reader interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "极速独立托管的 RSS 云服务，以兼容全平台客户端和评论聚合著称。",
+      "description": "BazQux Reader 是一家长期稳定运营的独立付费 RSS 服务，Web 端加载极快、支持抓取博客评论区，并通过 Google Reader API 广泛兼容 Reeder、NetNewsWire、Lire、FeedMe、ReadKit 与 Newsboat。",
+      "priceDetail": "$30/年（30 天免费试用）",
+      "highlights": [
+        "Web 阅读速度极快，支持全文检索与关键词自动过滤",
+        "原生兼容绝大多数顶级第三方客户端（Reeder、NetNewsWire、Lire、FeedMe 等）",
+        "独特支持抓取文章与社区评论流"
+      ],
+      "tradeoffs": [
+        "无免费版，试用期后需年付订阅",
+        "无官方移动端 App，依赖第三方原生客户端"
+      ]
+    }
+  }
+}

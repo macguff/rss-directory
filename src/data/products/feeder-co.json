@@ -1,0 +1,83 @@
+{
+  "name": "Feeder.co",
+  "tagline": "Real-time RSS feed monitor, browser extension, and team dashboard.",
+  "description": "Feeder.co is a cloud RSS reader and real-time monitoring service with a popular Chrome/Firefox extension, mobile apps, instant keyword alerts, and team dashboards for newsrooms and ops teams.",
+  "category": "service",
+  "website": "https://feeder.co/",
+  "platforms": [
+    "Web",
+    "iOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free (200 feeds) · Plus from $5/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Browser extension badge",
+    "Real-time polling",
+    "Keyword alerts",
+    "Team dashboards",
+    "Slack / Email rules"
+  ],
+  "highlights": [
+    "Convenient browser toolbar extension shows live unread counts at a glance",
+    "Fast polling intervals and instant push/email/Slack alerts for breaking updates",
+    "Generous 200-feed free plan"
+  ],
+  "tradeoffs": [
+    "No third-party native app sync API",
+    "1-minute polling requires paid plan"
+  ],
+  "alternatives": [
+    "inoreader",
+    "feedly",
+    "feedbin",
+    "changedetection"
+  ],
+  "accentColor": "#16A34A",
+  "addedAt": "2026-11-17",
+  "releases": [],
+  "icon": "/icons/feeder-co.svg",
+  "screenshots": [
+    {
+      "url": "/previews/feeder-co.svg",
+      "caption": "Feeder.co interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "主打浏览器扩展提醒与实时监控的云端 RSS 平台。",
+      "description": "Feeder.co 提供 Web、移动客户端与高人气浏览器扩展，擅长高频抓源、实时关键词提醒与 Slack/邮件推送，适合新闻追踪与团队监控。",
+      "priceDetail": "免费版（200 源）· Plus $5/月起",
+      "highlights": [
+        "浏览器工具栏扩展随时查看未读更新，轻便顺手",
+        "支持高频轮询与关键词即时推送/Slack 联动",
+        "免费版提供 200 个订阅源额度"
+      ],
+      "tradeoffs": [
+        "不支持通过 API 对接第三方原生阅读器",
+        "分钟级极速刷新需付费升级"
+      ]
+    }
+  }
+}

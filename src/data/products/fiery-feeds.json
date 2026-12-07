@@ -1,0 +1,95 @@
+{
+  "name": "Fiery Feeds",
+  "tagline": "Power-user native RSS client for iOS and macOS with deep customization.",
+  "description": "Fiery Feeds is a highly customizable native RSS reader for iPhone, iPad, and Mac. It connects to FreshRSS, Miniflux, Feedbin, Inoreader, Feedly, Tiny Tiny RSS, and NewsBlur, offering smart views, custom themes, bionic reading, full-text extraction, and advanced URL actions.",
+  "category": "reader",
+  "website": "https://apps.apple.com/app/fiery-feeds-rss-reader/id1158763303",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "subscription",
+  "priceDetail": "Free core · Premium from $14.99/yr",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly",
+    "Tiny Tiny RSS",
+    "Fever API",
+    "Google Reader API",
+    "NewsBlur",
+    "BazQux",
+    "iCloud"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": true
+  },
+  "features": [
+    "Smart views",
+    "Full-text extraction",
+    "Custom URL actions",
+    "Offline caching",
+    "Custom themes",
+    "Read-it-later sync"
+  ],
+  "highlights": [
+    "Broadest sync backend matrix on iOS including FreshRSS, TT-RSS, and Nextcloud",
+    "Powerful smart views (Hot Links, Low/High Frequency) help tame noisy feeds",
+    "Deeply configurable gestures, fonts, and sharing actions"
+  ],
+  "tradeoffs": [
+    "Dense settings menu can overwhelm minimalist readers",
+    "Advanced features require recurring subscription"
+  ],
+  "alternatives": [
+    "reeder",
+    "lire",
+    "unread",
+    "readkit"
+  ],
+  "accentColor": "#EA580C",
+  "addedAt": "2026-12-04",
+  "releases": [],
+  "icon": "/icons/fiery-feeds.webp",
+  "screenshots": [
+    {
+      "url": "/previews/fiery-feeds.webp",
+      "caption": "Fiery Feeds interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "高度可定制的苹果端重度原生 RSS 阅读器。",
+      "description": "Fiery Feeds 面向深度阅读者打造，覆盖 iPhone、iPad 与 Mac，几乎兼容所有主流自托管与云端后端（FreshRSS、Miniflux、TT-RSS、Feedbin、Inoreader 等），提供智能视图、全文抓取、离线缓存与自定义动作。",
+      "priceDetail": "基础版免费 · 高级版约 $14.99/年",
+      "highlights": [
+        "iOS 端同步后端兼容性最广，涵盖 FreshRSS、Miniflux、TT-RSS 与 BazQux",
+        "独有的热门链接与高低频智能视图，帮助梳理高噪音信息流",
+        "极高自由度的手势、主题与第三方分享动作定制"
+      ],
+      "tradeoffs": [
+        "设置项较多，不如极简阅读器开箱即用",
+        "完整功能需年度订阅"
+      ]
+    }
+  }
+}

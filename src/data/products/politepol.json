@@ -1,0 +1,82 @@
+{
+  "name": "PolitePol",
+  "tagline": "Point-and-click visual RSS feed generator for websites without feeds.",
+  "description": "PolitePol lets non-technical users visually click on headlines and descriptions on any webpage to generate a working RSS feed—no XPath, CSS selectors, or coding required.",
+  "category": "tool",
+  "website": "https://politepol.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free (20 feeds) · Pro from $4/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Point-and-click selector",
+    "No coding required",
+    "Instant RSS URL",
+    "Feed preview"
+  ],
+  "highlights": [
+    "Visual point-and-click selector makes creating custom RSS feeds effortless",
+    "Free tier supports up to 20 custom feeds",
+    "Outputs standard RSS usable in any reader or FreshRSS server"
+  ],
+  "tradeoffs": [
+    "Closed-source hosted utility",
+    "Free tier updates less frequently than Pro"
+  ],
+  "alternatives": [
+    "rsshub",
+    "rss-bridge",
+    "changedetection",
+    "freshrss"
+  ],
+  "accentColor": "#2563EB",
+  "addedAt": "2026-11-19",
+  "releases": [],
+  "icon": "/icons/politepol.svg",
+  "screenshots": [
+    {
+      "url": "/previews/politepol.svg",
+      "caption": "PolitePol interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "所见即所得的可视化网页转 RSS 生成器，零代码门槛。",
+      "description": "PolitePol 面向非技术用户，在网页上直接用鼠标点选标题和正文区域即可自动生成标准 RSS 链接，无需编写 XPath 或 CSS 选择器。",
+      "priceDetail": "免费版（20 源）· Pro $4/月起",
+      "highlights": [
+        "可视化点选界面，完全不懂代码也能把任意网页变成 RSS",
+        "免费额度支持 20 个自定义源",
+        "生成标准 RSS 地址，任意阅读器均可订阅"
+      ],
+      "tradeoffs": [
+        "闭源云端工具",
+        "免费版更新频率低于付费版"
+      ]
+    }
+  }
+}

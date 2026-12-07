@@ -1,0 +1,108 @@
+{
+  "name": "RSS Guard",
+  "tagline": "Ultra-versatile open-source Qt desktop RSS client for Windows, macOS & Linux.",
+  "description": "RSS Guard is a powerhouse native C++/Qt feed aggregator for Windows, macOS, and Linux. Beyond local RSS/Atom/JSON feeds, it connects directly to FreshRSS, Miniflux, Tiny Tiny RSS, Nextcloud News, Inoreader, Feedly, Google Reader API, and even Gmail.",
+  "category": "reader",
+  "website": "https://github.com/martinrotter/rssguard",
+  "repo": "martinrotter/rssguard",
+  "platforms": [
+    "Windows",
+    "macOS",
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Tiny Tiny RSS",
+    "Nextcloud News",
+    "Inoreader",
+    "Feedly",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "JS article filters",
+    "Web scraping",
+    "Built-in adblock",
+    "Multi-account",
+    "Two-way labels",
+    "Desktop alerts"
+  ],
+  "highlights": [
+    "True native C++/Qt performance across Windows, Linux, and macOS (zero Electron overhead)",
+    "Supports FreshRSS, Miniflux, TT-RSS, Nextcloud News, and custom JS filter scripts",
+    "Handles massive feed libraries with SQLite or MariaDB backends"
+  ],
+  "tradeoffs": [
+    "Traditional utilitarian Qt interface",
+    "Desktop only (no mobile app)"
+  ],
+  "alternatives": [
+    "fluent-reader",
+    "newsflash",
+    "feedflow",
+    "liferea"
+  ],
+  "github": {
+    "stars": 3420,
+    "forks": 295,
+    "lastCommit": "2026-12-04",
+    "latestRelease": "4.8.1",
+    "weeklyTrend": 22,
+    "activity": "active"
+  },
+  "accentColor": "#2563EB",
+  "addedAt": "2026-12-03",
+  "releases": [
+    {
+      "version": "4.8.1",
+      "date": "2026-12-04",
+      "summary": "Latest release of RSS Guard with stability and sync improvements."
+    }
+  ],
+  "icon": "/icons/rss-guard.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rss-guard.webp",
+      "caption": "RSS Guard interface preview",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "i18n": {
+    "zh": {
+      "tagline": "覆盖 Windows/macOS/Linux 的全能 C++/Qt 开源桌面阅读器。",
+      "description": "RSS Guard 是一款极致硬核的跨平台原生 C++/Qt 阅读器，支持 FreshRSS、Miniflux、TT-RSS、Nextcloud News、Inoreader 与 Feedly，内置 JS 脚本过滤、广告拦截与桌面通知。",
+      "priceDetail": "完全免费且 GPL-3.0 开源",
+      "highlights": [
+        "纯原生 C++/Qt 打造，无 Electron 内存开销，跨三端桌面运行",
+        "支持 FreshRSS、Miniflux、TT-RSS、Nextcloud News 及自定义 JS 过滤规则",
+        "轻松承载海量订阅源，可选 SQLite 或 MariaDB 存储"
+      ],
+      "tradeoffs": [
+        "传统 Qt 工具界面，视觉偏硬核",
+        "无移动端应用"
+      ]
+    }
+  }
+}

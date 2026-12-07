@@ -1,0 +1,111 @@
+{
+  "name": "CommaFeed",
+  "tagline": "Clean, Google Reader-inspired self-hosted RSS reader with modern web UI.",
+  "description": "CommaFeed is a lightweight, open-source self-hosted feed reader inspired by classic Google Reader. Built with Quarkus and a crisp React/Mantine frontend, it offers fast search, Fever API compatibility, keyboard shortcuts, and effortless Docker deployment with H2, PostgreSQL, or MySQL.",
+  "category": "self-hosted",
+  "website": "https://www.commafeed.com/",
+  "repo": "Athou/commafeed",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source (Self-hosted)",
+  "openSource": true,
+  "license": "Apache-2.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Fever API"
+  ],
+  "features": [
+    "Google Reader layout",
+    "Docker ready",
+    "Keyboard shortcuts",
+    "Multi-user",
+    "Custom CSS/JS",
+    "Browser extension"
+  ],
+  "highlights": [
+    "Polished modern web UI right out of the box—no third-party client required",
+    "Easy single-container Docker deployment with embedded H2 database option",
+    "Supports Fever API for connecting mobile apps like Reeder and Lire"
+  ],
+  "tradeoffs": [
+    "No Google Reader API (Fever API only for third-party clients)",
+    "Smaller plugin ecosystem than FreshRSS"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "tt-rss",
+    "feedbin"
+  ],
+  "github": {
+    "stars": 3390,
+    "forks": 370,
+    "lastCommit": "2026-11-30",
+    "latestRelease": "5.6.0",
+    "weeklyTrend": 28,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "5.6.0",
+      "date": "2026-11-19",
+      "summary": "Improved mobile web navigation, faster feed refresh queues, and updated Fever API auth."
+    }
+  ],
+  "accentColor": "#4F46E5",
+  "icon": "/icons/commafeed.webp",
+  "screenshots": [
+    {
+      "url": "/previews/commafeed.webp",
+      "caption": "Modern Google Reader-inspired web workspace with crisp tree navigation",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-13",
+  "i18n": {
+    "zh": {
+      "tagline": "致敬 Google Reader、自带现代清爽 Web 界面的自托管阅读器。",
+      "description": "CommaFeed 是一款轻巧开源的自托管 RSS 阅读器，基于 Quarkus 与现代 React 界面构建，还原经典的 Google Reader 树状阅读流，支持 Fever API 同步、快捷键操作与单容器 Docker 快速部署。",
+      "priceDetail": "免费开源（自托管部署）",
+      "highlights": [
+        "自带的现代 Web UI 清爽顺手，不搭配第三方客户端也有良好体验",
+        "支持嵌入式 H2 数据库，单容器 Docker 几分钟即可跑起来",
+        "提供 Fever API，可连接 Reeder、Lire 等移动端阅读器"
+      ],
+      "tradeoffs": [
+        "第三方同步仅支持 Fever API（暂不支持 Google Reader API）",
+        "扩展插件生态规模小于 FreshRSS"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": true,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "256 MB (H2) / 512 MB (w/ PG)",
+    "minRamZh": "256 MB（内置 H2）/ 512 MB（含 PG/MySQL）",
+    "minCpu": "1 vCPU",
+    "database": "Embedded H2, PostgreSQL, or MySQL",
+    "databaseZh": "内置 H2、PostgreSQL 或 MySQL",
+    "runtime": "Java / Quarkus (native image)",
+    "docker": true,
+    "arm64": true,
+    "note": "Native Quarkus image cuts RAM sharply vs standard JVM (512 MB recommended for JVM).",
+    "noteZh": "Quarkus 原生镜像显著降低内存，标准 JVM 镜像建议预留 512 MB。"
+  }
+}

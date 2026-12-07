@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500">
+  <rect width="800" height="500" fill="#EAEFED"/>
+
+  <g transform="translate(36, 30)">
+    <rect width="728" height="440" rx="3" fill="#FAFBF9" stroke="#9EAAA6" stroke-width="1.5"/>
+
+    <!-- Minimal Browser Bar -->
+    <rect width="728" height="34" fill="#F1F4F2"/>
+    <line x1="0" y1="34" x2="728" y2="34" stroke="#CFD7D4" stroke-width="1"/>
+    <circle cx="18" cy="17" r="4" fill="#5F6E6A" opacity="0.45"/>
+    <circle cx="32" cy="17" r="4" fill="#5F6E6A" opacity="0.45"/>
+    <circle cx="46" cy="17" r="4" fill="#5F6E6A" opacity="0.45"/>
+    <text x="364" y="21" text-anchor="middle" font-family="ui-monospace, monospace" font-size="10.5" fill="#5F6E6A">rss.homelab.local/tt-rss</text>
+
+    <!-- Editorial Header Bar -->
+    <rect x="24" y="50" width="680" height="3" fill="#1F2A27"/>
+    <text x="24" y="76" font-family="Fira Sans Condensed, Arial Narrow, sans-serif" font-size="18" font-weight="800" fill="#1F2A27">TINY TINY RSS</text>
+    <text x="165" y="76" font-family="Fira Sans, sans-serif" font-size="11" font-weight="700" fill="#EA580C">UNREAD (42)</text>
+    <text x="255" y="76" font-family="Fira Sans, sans-serif" font-size="11" fill="#5F6E6A">STARRED</text>
+    <text x="328" y="76" font-family="Fira Sans, sans-serif" font-size="11" fill="#5F6E6A">FEEDS</text>
+    <text x="385" y="76" font-family="Fira Sans, sans-serif" font-size="11" fill="#5F6E6A">CATEGORIES</text>
+    <text x="704" y="76" text-anchor="end" font-family="ui-monospace, monospace" font-size="10" font-weight="600" fill="#5F6E6A">FEVER / GREADER API</text>
+    <line x1="24" y1="88" x2="704" y2="88" stroke="#CFD7D4" stroke-width="1"/>
+
+    <!-- Compact Index Rows -->
+    
+      <g transform="translate(24, 102)">
+        <rect width="680" height="54" fill="#EFF3F1"/>
+        <rect x="0" y="0" width="3" height="54" fill="#EA580C"/>
+        <text x="14" y="23" font-family="Fira Sans, sans-serif" font-size="13" font-weight="700" fill="#1F2A27">Building resilient local-first sync engines</text>
+        <text x="14" y="40" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#5F6E6A">Ink &amp; Switch · 12m ago</text>
+        <text x="668" y="31" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#5F6E6A">j / k</text>
+        <line x1="0" y1="54" x2="680" y2="54" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(24, 164)">
+        <rect width="680" height="54" fill="#EFF3F1"/>
+        <rect x="0" y="0" width="3" height="54" fill="#EA580C"/>
+        <text x="14" y="23" font-family="Fira Sans, sans-serif" font-size="13" font-weight="700" fill="#1F2A27">PostgreSQL 18 indexing tips for feed aggregators</text>
+        <text x="14" y="40" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#5F6E6A">Postgres Weekly · 38m ago</text>
+        <text x="668" y="31" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#5F6E6A">j / k</text>
+        <line x1="0" y1="54" x2="680" y2="54" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(24, 226)">
+        <rect width="680" height="54" fill="transparent"/>
+        <rect x="0" y="0" width="3" height="54" fill="transparent"/>
+        <text x="14" y="23" font-family="Fira Sans, sans-serif" font-size="13" font-weight="500" fill="#1F2A27">Why open web standards outlast social silos</text>
+        <text x="14" y="40" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#5F6E6A">W3C Blog · 2h ago</text>
+        <text x="668" y="31" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#5F6E6A">j / k</text>
+        <line x1="0" y1="54" x2="680" y2="54" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(24, 288)">
+        <rect width="680" height="54" fill="transparent"/>
+        <rect x="0" y="0" width="3" height="54" fill="transparent"/>
+        <text x="14" y="23" font-family="Fira Sans, sans-serif" font-size="13" font-weight="500" fill="#1F2A27">Raspberry Pi 5 power draw for 24/7 self-hosting</text>
+        <text x="14" y="40" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#5F6E6A">Selfh.st · 4h ago</text>
+        <text x="668" y="31" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#5F6E6A">j / k</text>
+        <line x1="0" y1="54" x2="680" y2="54" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+      <g transform="translate(24, 350)">
+        <rect width="680" height="54" fill="transparent"/>
+        <rect x="0" y="0" width="3" height="54" fill="transparent"/>
+        <text x="14" y="23" font-family="Fira Sans, sans-serif" font-size="13" font-weight="500" fill="#1F2A27">Designing keyboard-first reading workflows</text>
+        <text x="14" y="40" font-family="Fira Sans, sans-serif" font-size="10.5" fill="#5F6E6A">Hacker News Digest · 6h ago</text>
+        <text x="668" y="31" text-anchor="end" font-family="ui-monospace, monospace" font-size="9.5" fill="#5F6E6A">j / k</text>
+        <line x1="0" y1="54" x2="680" y2="54" stroke="#CFD7D4" stroke-width="1"/>
+      </g>
+  </g>
+</svg>

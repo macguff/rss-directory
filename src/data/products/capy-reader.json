@@ -1,0 +1,124 @@
+{
+  "name": "Capy Reader",
+  "tagline": "Fast, thoughtful open-source Android reader for FreshRSS and Feedbin.",
+  "description": "Capy Reader is a rapidly rising, native open-source Android RSS reader focused on reliability, speed, and clean Material 3 ergonomics. Built with first-class support for FreshRSS, Miniflux, Feedbin, and local feeds, it delivers crisp full-text parsing and zero clutter.",
+  "category": "reader",
+  "website": "https://capyreader.com/",
+  "repo": "jocmp/capyreader",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & Open Source",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Google Reader API",
+    "Local"
+  ],
+  "features": [
+    "Full-text extraction",
+    "Material You theming",
+    "Offline reading",
+    "Today & Starred views",
+    "OPML import/export"
+  ],
+  "highlights": [
+    "Rock-solid FreshRSS, Miniflux, and Feedbin synchronization",
+    "Snappy native Kotlin performance with clean Material 3 layout",
+    "Active open-source development with frequent polish updates"
+  ],
+  "tradeoffs": [
+    "Android only",
+    "Newer ecosystem with fewer power-user automation rules"
+  ],
+  "alternatives": [
+    "readyou",
+    "fluent-reader",
+    "folo",
+    "feedly"
+  ],
+  "github": {
+    "stars": 2840,
+    "forks": 115,
+    "lastCommit": "2026-12-04",
+    "latestRelease": "2026.11.2",
+    "weeklyTrend": 65,
+    "activity": "active"
+  },
+  "releases": [
+    {
+      "version": "2026.11.2",
+      "date": "2026-11-26",
+      "summary": "Added Miniflux native sync improvements, custom article font sizing, and tablet split view."
+    }
+  ],
+  "accentColor": "#D97706",
+  "icon": "/icons/capy-reader.webp",
+  "screenshots": [
+    {
+      "url": "/previews/capy-reader.webp",
+      "label": "Overview",
+      "labelZh": "三屏总览",
+      "caption": "Capy Reader Android views across Dark Article, Light Article, and Unread List",
+      "captionZh": "Capy Reader Android 实机三屏：深色正文、浅色正文与未读列表",
+      "theme": "mixed",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/capy-reader-light.webp",
+      "caption": "Crisp Light mode full-text article rendering with inline media",
+      "captionZh": "浅色模式全文阅读，图文排版清晰利落",
+      "label": "Light · Article",
+      "labelZh": "浅色正文",
+      "theme": "light",
+      "device": "mobile"
+    },
+    {
+      "url": "/previews/capy-reader-dark.webp",
+      "caption": "AMOLED-friendly dark feed list and distraction-free dark article view",
+      "captionZh": "深色未读文章列表与沉浸式暗黑阅读界面",
+      "label": "Dark · List & Article",
+      "labelZh": "深色列表与正文",
+      "theme": "dark",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-10-06",
+  "i18n": {
+    "zh": {
+      "tagline": "轻快稳定的开源 Android 阅读器，原生适配 FreshRSS 与 Feedbin。",
+      "description": "Capy Reader 是近期口碑上升极快的开源原生 Android RSS 阅读器，主打同步可靠性、启动速度与干净的 Material 3 排版，提供一等的 FreshRSS、Miniflux、Feedbin 与本地订阅支持。",
+      "priceDetail": "完全免费且 GPL-3.0 开源",
+      "highlights": [
+        "对 FreshRSS、Miniflux 与 Feedbin 的同步稳定度极高",
+        "Kotlin 原生开发，列表滑动轻快、全文解析干净利落",
+        "开源社区迭代活跃，平板分栏等细节打磨迅速"
+      ],
+      "tradeoffs": [
+        "仅支持 Android 平台",
+        "相比老牌工具，高级自动化过滤规则较少"
+      ]
+    }
+  },
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  }
+}
