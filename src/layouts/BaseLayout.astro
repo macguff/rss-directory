@@ -78,6 +78,11 @@ const umamiScriptUrl =
     <meta name="twitter:image" content={resolvedOgImage} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#F1F5F4" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#182220" media="(prefers-color-scheme: dark)" />
     <title>{fullTitle}</title>
 
     {jsonLdList.map((schema) => (
@@ -119,10 +124,12 @@ const umamiScriptUrl =
       <div class="max-w-[1320px] mx-auto px-4 sm:px-8 min-h-[68px] py-2.5 flex items-center justify-between gap-4">
         <div class="flex items-center gap-6 sm:gap-10 min-w-0">
           <a href={localePath('/', locale)} class="inline-flex items-center gap-2.5 shrink-0 group">
-            <svg class="w-5 h-5 text-[var(--accent)]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <circle cx="5" cy="19" r="3" />
-              <path d="M2 10.5v3.2A8.3 8.3 0 0 1 10.3 22h3.2C13.5 15.65 8.35 10.5 2 10.5Z" />
-              <path d="M2 2v3.3A16.7 16.7 0 0 1 18.7 22H22C22 10.95 13.05 2 2 2Z" />
+            <svg class="w-[26px] h-[26px] shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="10" fill="#192623" stroke="#354C46" stroke-width="1.5" />
+              <rect x="12.5" y="40.5" width="11" height="11" rx="2.5" fill="#E85D2A" />
+              <path d="M12.5 29 A22.5 22.5 0 0 1 35 51.5" stroke="#E85D2A" stroke-width="6.5" stroke-linecap="butt" />
+              <path d="M12.5 16 A35.5 35.5 0 0 1 48 51.5" stroke="#F1F5F4" stroke-width="6.5" stroke-linecap="butt" />
+              <rect x="42.5" y="12.5" width="9" height="9" rx="2" fill="#E85D2A" />
             </svg>
             <span class="font-display font-bold uppercase tracking-[0.03em] text-[1.15rem] text-[var(--ink)] leading-none">
               {t.brand}
