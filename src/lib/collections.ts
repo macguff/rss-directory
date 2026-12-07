@@ -186,6 +186,25 @@ export const CURATED_COLLECTIONS: CuratedCollection[] = [
       p.protocols.includes('ActivityPub') ||
       p.protocols.includes('AT Protocol'),
   },
+  {
+    slug: 'feed-tools',
+    title: 'Feed Generators, Discovery & Ecosystem Tools',
+    shortTitle: 'Feed Tools',
+    description:
+      'Turn any website, social profile, or newsletter into RSS—plus browser feed-detection extensions and self-hosted automation pipelines.',
+    seoDescription:
+      'Discover RSS feed generators, newsletter-to-RSS bridges, browser discovery extensions (RSSHub Radar), and scraping pipelines.',
+    badge: 'Utilities',
+    accent: '#EA580C',
+    zh: {
+      title: '抓源生成、嗅探与生态工具',
+      shortTitle: '抓源与工具',
+      description: '把无源网页、社媒主页与 Newsletter 变成标准 RSS，涵盖浏览器嗅探扩展、CLI 抓源器与自动化洗源工具。',
+      seoDescription: '精选 RSS 抓源生成器、Newsletter 转 RSS 工具、RSSHub Radar 嗅探扩展与自托管洗源流水线。',
+      badge: '生态工具',
+    },
+    filter: (p) => p.category === 'tool',
+  },
 ];
 
 export function getLocalizedCollections(locale: Locale = 'en'): LocalizedCollection[] {

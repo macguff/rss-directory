@@ -1,0 +1,107 @@
+{
+  "name": "FriRSS",
+  "tagline": "Modern three-column PWA web frontend for FreshRSS over the Google Reader API.",
+  "description": "FriRSS is a sleek, installable self-hosted PWA frontend built specifically for FreshRSS. Connecting via FreshRSS’s Google Reader API, it adds a refined three-column desktop layout, offline caching, Readability full-text extraction, and nested label management.",
+  "category": "self-hosted",
+  "website": "https://github.com/Fripix/frirss",
+  "repo": "Fripix/frirss",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Google Reader API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "32 MB (frontend only; needs FreshRSS)",
+    "minRamZh": "32 MB（纯前端 PWA；需搭配 FreshRSS）",
+    "minCpu": "1 vCPU",
+    "database": "None (connects via Google Reader API)",
+    "databaseZh": "无需数据库（通过 Google Reader API 连接 FreshRSS）",
+    "runtime": "Static PWA / Docker",
+    "docker": true,
+    "arm64": true,
+    "note": "Ultra-light frontend companion to an existing FreshRSS server with Google Reader API enabled.",
+    "noteZh": "极轻前端伴侣，只需在已有 FreshRSS 中开启 Google Reader API 即可直连。"
+  },
+  "features": [
+    "Three-column FreshRSS desktop layout",
+    "Installable offline-capable PWA",
+    "Built-in Readability full-text extraction",
+    "Nested labels & tag sync",
+    "Google Reader API native integration"
+  ],
+  "highlights": [
+    "Modernizes FreshRSS’s web reading experience with a clean three-column PWA",
+    "Supports offline article reading and Readability full-text extraction in the browser",
+    "Tiny deployment footprint alongside your existing FreshRSS instance"
+  ],
+  "tradeoffs": [
+    "Requires an existing FreshRSS server with Google Reader API turned on",
+    "Younger project with a smaller community than FreshRSS itself"
+  ],
+  "alternatives": [
+    "freshrss",
+    "reactflux",
+    "fluent-reader",
+    "fusion"
+  ],
+  "accentColor": "#0284C7",
+  "icon": "/icons/frirss.webp",
+  "screenshots": [
+    {
+      "url": "/previews/frirss.webp",
+      "caption": "FriRSS modern three-column PWA frontend connected to FreshRSS",
+      "captionZh": "FriRSS 对接 FreshRSS 的现代三栏 PWA 界面",
+      "label": "FreshRSS UI",
+      "labelZh": "FreshRSS 现代前端",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "面向 FreshRSS 的现代三栏 PWA 前端，基于 Google Reader API 支持离线阅读。",
+      "description": "FriRSS 是专门为 FreshRSS 打造的现代自托管网页前端。通过 FreshRSS 内置的 Google Reader API 连接，提供清爽的三栏桌面布局、可安装离线 PWA、Readability 全文提取与多级标签同步。",
+      "priceDetail": "免费开源",
+      "highlights": [
+        "为 FreshRSS 提供类似现代桌面客户端的三栏高颜值 Web 体验",
+        "原生支持 PWA 安装、离线缓存与浏览器内 Readability 正文抓取",
+        "部署极轻，只需极少内存即可挂在现有 FreshRSS 旁运行"
+      ],
+      "tradeoffs": [
+        "需依赖已有的 FreshRSS 服务端并开启 Google Reader API",
+        "相比 FreshRSS 本体属于较年轻的社区项目"
+      ]
+    }
+  },
+  "github": {
+    "stars": 106,
+    "forks": 10,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "v1.11.3",
+    "activity": "active"
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "name": "Niewz",
+  "tagline": "Customizable Apple RSS reader ($9.99 one-time) with iCloud, FreshRSS, Miniflux & TTS.",
+  "description": "Niewz is a highly customizable native reader for iPhone, iPad, and Mac offering per-folder visual layouts, custom themes, tinted Home Screen widgets, background text-to-speech, feedless site tracking, private iCloud sync, and FreshRSS, Miniflux, NewsBlur, and Feedbin support—with a clean $9.99 one-time unlock.",
+  "category": "reader",
+  "website": "https://www.niewz.com/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "Free up to 5 feeds / $9.99 one-time unlock",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "NewsBlur",
+    "Google Reader API",
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Per-folder layouts & custom themes",
+    "Tinted iOS Home Screen widgets",
+    "Background text-to-speech audio",
+    "FreshRSS, Miniflux, Feedbin & iCloud sync",
+    "Zero tracking & $9.99 one-time purchase"
+  ],
+  "highlights": [
+    "Rare $9.99 one-time purchase supporting FreshRSS, Miniflux, Feedbin, NewsBlur & iCloud across all Apple devices",
+    "Rich customization including per-folder layouts, themes, widgets, and background TTS",
+    "No account or analytics tracking required"
+  ],
+  "tradeoffs": [
+    "Apple platforms only (iOS, iPadOS, macOS)",
+    "Closed-source indie app with a newer track record than NetNewsWire or Reeder"
+  ],
+  "alternatives": [
+    "lire",
+    "newsairy",
+    "netnewswire",
+    "reeder"
+  ],
+  "accentColor": "#2563EB",
+  "icon": "/icons/niewz.webp",
+  "screenshots": [
+    {
+      "url": "/previews/niewz.webp",
+      "caption": "Niewz customizable Apple reader with per-folder layouts and TTS",
+      "captionZh": "Niewz 支持分文件夹排版与语音朗读的 Apple 买断制阅读器",
+      "label": "Apple Native",
+      "labelZh": "Apple 原生界面",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "$9.99 一次性买断的 Apple 高定制阅读器，支持 FreshRSS、Miniflux、iCloud 与语音朗读。",
+      "description": "Niewz 是一款高度可定制的 iPhone / iPad / Mac 原生阅读器，支持按文件夹切换不同排版布局、自定义主题、主屏幕小组件、后台文字转语音（TTS）以及无源网页追踪，并兼容 iCloud、FreshRSS、Miniflux、Feedbin 与 NewsBlur。",
+      "priceDetail": "免费试用（最多 5 个源）/ $9.99 一次性买断",
+      "highlights": [
+        "仅 $9.99 一次性买断即可在 Apple 全家桶同步 FreshRSS / Miniflux / Feedbin，无订阅制",
+        "支持分目录排版、主题定制、主屏小组件与后台语音听文章",
+        "零账号强制要求、零追踪，隐私友好"
+      ],
+      "tradeoffs": [
+        "仅限 Apple 生态，不覆盖 Android 或 Windows",
+        "闭源独立新作，社区沉淀时间短于 NetNewsWire 与 Reeder"
+      ]
+    }
+  }
+}

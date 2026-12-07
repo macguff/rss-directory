@@ -1,0 +1,85 @@
+{
+  "name": "RSS.app",
+  "tagline": "Commercial no-code RSS generator for any webpage, social profile, or newsletter.",
+  "description": "RSS.app is the most widely used hosted RSS generator for turning websites without feeds—and social platforms like X, Instagram, YouTube, TikTok, or Google News—into hosted RSS/Atom/JSON feeds with embeddable widgets, bots, and a REST API.",
+  "category": "tool",
+  "website": "https://rss.app/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free trial / Paid plans from $9.99/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "No-code visual feed builder",
+    "Social media to RSS feeds",
+    "Embeddable web widgets",
+    "Discord / Slack / Telegram bots",
+    "REST API & webhooks",
+    "Keyword whitelist & blacklist filters"
+  ],
+  "highlights": [
+    "Fastest managed way to generate feeds for non-RSS websites and social accounts",
+    "Includes ready-made bots for Slack, Discord, and Telegram alongside standard XML",
+    "Zero server maintenance compared to self-hosted scrapers"
+  ],
+  "tradeoffs": [
+    "Paid plans are relatively expensive for casual personal reading",
+    "Closed-source SaaS with feed refresh limits on lower tiers"
+  ],
+  "alternatives": [
+    "rsshub",
+    "rss-bridge",
+    "fetchrss",
+    "politepol"
+  ],
+  "accentColor": "#F97316",
+  "icon": "/icons/rss-app.svg",
+  "screenshots": [
+    {
+      "url": "/previews/rss-app.svg",
+      "caption": "RSS.app visual feed builder and hosted feed management console",
+      "captionZh": "RSS.app 可视化抓源生成器与托管 Feed 管理台",
+      "label": "Feed Builder",
+      "labelZh": "抓源生成",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "面向任意网页与社媒主页的零代码商业 RSS 生成平台。",
+      "description": "RSS.app 是知名度最高的托管式 RSS 生成服务，可将无官方订阅源的网站以及 X、Instagram、YouTube、TikTok 等主页快速转为标准 RSS/JSON Feed，并提供网页挂件、Discord/Telegram 机器人与 REST API。",
+      "priceDetail": "免费试用 / 付费版 $9.99/月起",
+      "highlights": [
+        "无须自建服务器，粘贴网址即可快速生成稳定托管的 RSS 源",
+        "自带 Slack、Discord、Telegram 推送机器人与关键词过滤",
+        "提供完整 REST API，适合团队监控与内容自动化流程"
+      ],
+      "tradeoffs": [
+        "对个人日常阅读来说订阅价格偏高",
+        "闭源商业服务，低档位存在抓取频率与源数量限制"
+      ]
+    }
+  }
+}

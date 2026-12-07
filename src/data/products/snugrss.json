@@ -1,0 +1,99 @@
+{
+  "name": "snugrss",
+  "tagline": "Rust CLI scraper & feed processor using TOML CSS selectors, regex filters & Readability.",
+  "description": "snugrss is a fast GPL-3.0 Rust command-line tool built to run on a cron schedule or systemd timer. Define CSS selectors in a clean TOML config to turn any static site into an RSS 2.0 feed, or pipe existing feeds through regex include/exclude filters, redirect resolution, and Readability full-text extraction.",
+  "category": "tool",
+  "website": "https://codeberg.org/jkramer/snugrss",
+  "platforms": [
+    "CLI",
+    "Linux",
+    "macOS",
+    "Self-hosted"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (GPL-3.0)",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "32 MB (CLI / cron)",
+    "minRamZh": "32 MB（纯 CLI 定时任务）",
+    "minCpu": "1 vCPU",
+    "database": "None (static XML output)",
+    "databaseZh": "无需数据库（输出静态 XML）",
+    "runtime": "Rust (single binary)",
+    "docker": false,
+    "arm64": true,
+    "note": "Runs on cron/systemd timer and writes static RSS 2.0 XML files for any web server.",
+    "noteZh": "按 cron / systemd 定时触发，生成静态 XML 文件由 Nginx/Caddy 托管即可，常驻内存近乎为零。"
+  },
+  "features": [
+    "TOML CSS-selector web scraping",
+    "Regex include/exclude feed filters",
+    "Readability full-text extraction",
+    "Redirect resolution & link cleaning",
+    "Single compiled Rust binary via Cargo"
+  ],
+  "highlights": [
+    "Near-zero resource usage—generates static RSS 2.0 XML via cron without a daemon",
+    "Clean declarative TOML configs are easy to version-control in Git",
+    "Combines scraping, regex filtering, and full-article extraction in one Rust CLI"
+  ],
+  "tradeoffs": [
+    "CLI/TOML configuration only—no web GUI",
+    "Static HTML scraping only; does not execute JavaScript SPAs"
+  ],
+  "alternatives": [
+    "rss-bridge",
+    "rsshub",
+    "changedetection",
+    "huginn"
+  ],
+  "accentColor": "#EA580C",
+  "icon": "/icons/snugrss.svg",
+  "screenshots": [
+    {
+      "url": "/previews/snugrss.svg",
+      "caption": "snugrss TOML selector configuration and Rust CLI feed pipeline",
+      "captionZh": "snugrss 的 TOML 选择器配置与 Rust CLI 抓源输出",
+      "label": "CLI Pipeline",
+      "labelZh": "CLI 抓源",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "基于 Rust 的命令行抓源与洗源工具：TOML CSS 选择器、正则过滤与正文提取。",
+      "description": "snugrss 是一款 GPL-3.0 开源的轻量 Rust CLI 工具，专为 cron 或 systemd 定时运行设计。通过简洁的 TOML 配置文件即可按 CSS 选择器将无源网页抓取为 RSS 2.0，或对现有源做正则过滤、重定向还原与 Readability 全文抓取。",
+      "priceDetail": "免费开源（GPL-3.0）",
+      "highlights": [
+        "无需常驻后台进程，定时生成静态 XML 即可托管，资源占用极低",
+        "声明式 TOML 规则清晰易维护，天然适合 Git 版本管理",
+        "集网页抓源、关键词正则过滤与全文提取于单个二进制文件"
+      ],
+      "tradeoffs": [
+        "纯命令行与配置文件操作，无可视化 Web 界面",
+        "仅解析静态 HTML，不支持需要无头浏览器渲染的动态站点"
+      ]
+    }
+  }
+}

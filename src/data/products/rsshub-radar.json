@@ -1,0 +1,97 @@
+{
+  "name": "RSSHub Radar",
+  "tagline": "Essential browser extension that auto-detects native RSS feeds and RSSHub routes on any page.",
+  "description": "RSSHub Radar is the official open-source browser extension from the RSSNext/RSSHub ecosystem. As you browse any website, it lights up with both native RSS/Atom feeds and matching RSSHub routes, letting you one-click subscribe into FreshRSS, Miniflux, Inoreader, Feedly, or Folo.",
+  "category": "tool",
+  "website": "https://github.com/DIYgod/RSSHub-Radar",
+  "repo": "DIYgod/RSSHub-Radar",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (MIT)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Inoreader",
+    "Feedly",
+    "Tiny Tiny RSS",
+    "Feedbin"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Auto-detects native RSS & Atom links",
+    "Matches thousands of RSSHub routes automatically",
+    "One-click send to FreshRSS, Miniflux & more",
+    "Custom self-hosted RSSHub domain support",
+    "Chrome, Firefox, Edge & Safari support"
+  ],
+  "highlights": [
+    "Must-have companion extension for discovering hidden feeds while browsing",
+    "Supports pointing one-click subscribe buttons directly to your self-hosted FreshRSS or Miniflux URL",
+    "Works with your own self-hosted RSSHub instance domain"
+  ],
+  "tradeoffs": [
+    "Browser extension only—pairs with a reader rather than replacing one",
+    "Some complex RSSHub routes require configuring your own self-hosted RSSHub instance"
+  ],
+  "alternatives": [
+    "rssbud",
+    "rssaid",
+    "rsshub"
+  ],
+  "accentColor": "#F97316",
+  "icon": "/icons/rsshub-radar.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rsshub-radar.webp",
+      "caption": "RSSHub Radar browser popup detecting page feeds and RSSHub routes",
+      "captionZh": "RSSHub Radar 浏览器扩展自动嗅探当前页原生源与 RSSHub 路由",
+      "label": "Extension",
+      "labelZh": "浏览器嗅探",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "中文与全球 RSS 用户标配的开源浏览器扩展：自动嗅探当前页原生源与 RSSHub 路由。",
+      "description": "RSSHub Radar 是 RSSHub 官方出品的开源浏览器扩展，在浏览任意网页时自动探测原生 RSS/Atom 链接与匹配的 RSSHub 路由，并支持一键订阅至你的自建 FreshRSS、Miniflux、TT-RSS 或各类阅读器。",
+      "priceDetail": "免费开源（MIT）",
+      "highlights": [
+        "日常逛网页自动高亮可用订阅源，彻底解决「找不到 RSS 链接」的痛点",
+        "支持自定义一键订阅目标，直接把源发往自托管的 FreshRSS / Miniflux",
+        "可自由配置私有 RSSHub 实例域名，兼容 Chrome / Firefox / Edge / Safari"
+      ],
+      "tradeoffs": [
+        "仅作为发现与嗅探助手，需要配合独立 RSS 阅读器使用",
+        "部分受限平台的 RSSHub 路由需绑定自建 RSSHub 实例才稳定"
+      ]
+    }
+  },
+  "github": {
+    "stars": 7442,
+    "forks": 424,
+    "lastCommit": "2026-11-30",
+    "latestRelease": "v2.4.0",
+    "activity": "active"
+  }
+}

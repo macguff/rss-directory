@@ -1,0 +1,93 @@
+{
+  "name": "AntennaPod",
+  "tagline": "Flagship open-source Android podcast & RSS audio player with zero accounts or tracking.",
+  "description": "AntennaPod is the gold-standard open-source podcast player for Android. Because podcasts are RSS feeds with audio enclosures, AntennaPod lets you subscribe to any public or private RSS audio feed, import/export OPML, sync via gPodder/Nextcloud, and download episodes offline with zero ads or accounts.",
+  "category": "reader",
+  "website": "https://antennapod.org/",
+  "repo": "AntennaPod/AntennaPod",
+  "platforms": [
+    "Android"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (MIT)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local",
+    "Nextcloud News"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "features": [
+    "Subscribe to any RSS / Podcasting 2.0 feed",
+    "Offline episode downloads & playback speed",
+    "OPML import/export & gPodder/Nextcloud sync",
+    "Zero ads, zero tracking, zero account required",
+    "Available on F-Droid & Google Play"
+  ],
+  "highlights": [
+    "Community-driven open-source gold standard for RSS-based podcasting on Android",
+    "Supports Podcasting 2.0 chapters, transcripts, private authenticated feeds, and OPML portability",
+    "Completely free without ads, paywalls, or proprietary lock-in"
+  ],
+  "tradeoffs": [
+    "Focused on audio/video RSS enclosures (podcasts) rather than text blog articles",
+    "Android-only native app"
+  ],
+  "alternatives": [
+    "readyou",
+    "capy-reader",
+    "feeder"
+  ],
+  "accentColor": "#2563EB",
+  "icon": "/icons/antennapod.webp",
+  "screenshots": [
+    {
+      "url": "/previews/antennapod.webp",
+      "caption": "AntennaPod open-source Android RSS podcast queue and episode player",
+      "captionZh": "AntennaPod 开源 Android 播客与 RSS 音频播放队列界面",
+      "label": "Podcast RSS",
+      "labelZh": "播客 RSS 队列",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "Android 端开源播客与 RSS 音频播放器标杆：零广告、零账号、支持 OPML 与 gPodder 同步。",
+      "description": "播客本质上是携带音频附件（Enclosure）的 RSS。AntennaPod 是 Android 上口碑最好的全开源播客阅读器，支持任意公开/私有 RSS 音频源、Podcasting 2.0 章节与字幕、离线下载及 OPML 导入导出。",
+      "priceDetail": "完全免费开源（MIT）",
+      "highlights": [
+        "Android 开源播客圈公认标杆，F-Droid 与 Google Play 同步上架",
+        "原生支持标准 RSS 音频源、私有认证源、Podcasting 2.0 与 OPML 自由迁移",
+        "彻底无广告、无算法推荐、无需注册账号"
+      ],
+      "tradeoffs": [
+        "专注音频/视频类 RSS（播客），并非纯文字博客阅读器",
+        "仅提供 Android 原生客户端"
+      ]
+    }
+  },
+  "github": {
+    "stars": 8429,
+    "forks": 2087,
+    "lastCommit": "2026-12-01",
+    "latestRelease": "3.13.0",
+    "activity": "active"
+  }
+}

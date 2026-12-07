@@ -1,0 +1,99 @@
+{
+  "name": "Chaski",
+  "tagline": "Open-source Rust + Tauri desktop RSS reader with offline search & FreshRSS/Miniflux sync.",
+  "description": "Chaski is a lightweight, open-source cross-platform desktop RSS reader built with Rust and Tauri instead of heavy Electron. It offers a calm reading layout, offline caching, fast local full-text search, automatic feed discovery, and Google Reader API sync for FreshRSS, Miniflux, and Tiny Tiny RSS.",
+  "category": "reader",
+  "website": "https://github.com/a-chacon/chaski-app",
+  "repo": "a-chacon/chaski-app",
+  "platforms": [
+    "macOS",
+    "Windows",
+    "Linux"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Tiny Tiny RSS",
+    "Google Reader API",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Lightweight Rust + Tauri desktop runtime",
+    "Google Reader API (FreshRSS / Miniflux / TT-RSS)",
+    "Fast local offline full-text search",
+    "Distraction-free calm reading layout",
+    "Cross-platform macOS, Windows & Linux"
+  ],
+  "highlights": [
+    "Far lighter on RAM and disk than Electron-based desktop readers like Fluent Reader",
+    "Native Google Reader API sync works cleanly with FreshRSS, Miniflux, and TT-RSS",
+    "Open-source cross-platform option covering Linux, Windows, and macOS"
+  ],
+  "tradeoffs": [
+    "Desktop-only (no companion iOS or Android app)",
+    "Younger project still maturing compared to RSS Guard or NewsFlash"
+  ],
+  "alternatives": [
+    "fluent-reader",
+    "rss-guard",
+    "newsflash",
+    "netnewswire"
+  ],
+  "accentColor": "#059669",
+  "icon": "/icons/chaski.svg",
+  "screenshots": [
+    {
+      "url": "/previews/chaski.svg",
+      "caption": "Chaski lightweight Rust + Tauri desktop RSS reader",
+      "captionZh": "Chaski 基于 Rust + Tauri 的轻量跨平台桌面阅读器",
+      "label": "Desktop UI",
+      "labelZh": "桌面阅读",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "基于 Rust + Tauri 的开源轻量桌面阅读器，支持离线全文检索与 FreshRSS/Miniflux 同步。",
+      "description": "Chaski 采用 Rust + Tauri 取代笨重的 Electron，为 macOS、Windows 与 Linux 提供极轻快的开源桌面 RSS 体验：支持离线缓存、本地全文检索、自动源发现，并可通过 Google Reader API 连接 FreshRSS、Miniflux 与 Tiny Tiny RSS。",
+      "priceDetail": "免费开源",
+      "highlights": [
+        "Rust + Tauri 架构，内存与安装包体积远小于 Fluent Reader 等 Electron 客户端",
+        "支持 Google Reader API，可无缝同步 FreshRSS、Miniflux 与 TT-RSS",
+        "开源免费且同时覆盖 Windows、macOS、Linux 三大桌面系统"
+      ],
+      "tradeoffs": [
+        "仅限桌面端，没有配套手机客户端",
+        "相比老牌的 RSS Guard 或 NewsFlash 仍处于快速迭代期"
+      ]
+    }
+  },
+  "github": {
+    "stars": 155,
+    "forks": 5,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "app-v0.9.4",
+    "activity": "active"
+  }
+}

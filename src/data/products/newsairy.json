@@ -1,0 +1,94 @@
+{
+  "name": "Newsairy",
+  "tagline": "Pay-once Apple RSS reader for iPhone, iPad & Mac with FreshRSS, Miniflux & Feedbin sync.",
+  "description": "Newsairy is a clean, pay-once native reader for iPhone, iPad, and Mac. Start free with local and iCloud feeds, then unlock unlimited feeds and sync with FreshRSS, Miniflux, Feedbin, Inoreader, and The Old Reader via a single one-time purchase.",
+  "category": "reader",
+  "website": "https://qebapps.statichost.page/newsairy/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "one-time",
+  "priceDetail": "Free trial (6 local + 6 iCloud) / One-time purchase unlock",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Inoreader",
+    "Google Reader API",
+    "Fever API",
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Native iPhone, iPad & Mac app",
+    "One-time purchase (no subscription)",
+    "FreshRSS, Miniflux, Feedbin & Inoreader sync",
+    "Customizable reading typography",
+    "Local & iCloud standalone modes"
+  ],
+  "highlights": [
+    "Straightforward one-time purchase unlocks every major self-hosted and cloud sync backend",
+    "Supports both Google Reader API and Fever API alongside native Miniflux/Feedbin",
+    "Clean, customizable native Apple interface without subscription fatigue"
+  ],
+  "tradeoffs": [
+    "Apple ecosystem only",
+    "Smaller indie profile compared to established players like Unread or Lire"
+  ],
+  "alternatives": [
+    "niewz",
+    "lire",
+    "netnewswire",
+    "readkit"
+  ],
+  "accentColor": "#0D9488",
+  "icon": "/icons/newsairy.webp",
+  "screenshots": [
+    {
+      "url": "/previews/newsairy.webp",
+      "caption": "Newsairy pay-once Apple RSS reader with multi-backend sync",
+      "captionZh": "Newsairy 一次性买断的 Apple 多后端同步阅读器",
+      "label": "Apple Reader",
+      "labelZh": "原生多后端",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "一次买断的 Apple 全平台阅读器，支持 FreshRSS、Miniflux、Feedbin 与 Inoreader 同步。",
+      "description": "Newsairy 是一款清爽的 iPhone / iPad / Mac 原生 RSS 客户端：免费版可体验本地与 iCloud 订阅，一次买断即可解锁无限订阅源及 FreshRSS、Miniflux、Feedbin、Inoreader、The Old Reader 等主流同步后端。",
+      "priceDetail": "免费试用（6 本地 + 6 iCloud 源）/ 一次性买断",
+      "highlights": [
+        "一次买断即可通吃 FreshRSS、Miniflux、Feedbin、Inoreader 与 iCloud",
+        "同时兼容 Google Reader API 与 Fever API，自托管适配灵活",
+        "界面干净克制，无强制年费订阅"
+      ],
+      "tradeoffs": [
+        "仅支持 Apple 平台",
+        "独立开发者项目，知名度与第三方生态不如老牌客户端"
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "ByeDoom",
+  "tagline": "Free hosted feed generator for X, Instagram, TikTok, YouTube, Substack, Bluesky & Threads.",
+  "description": "ByeDoom turns public social media profiles and newsletters into clean RSS feeds so you can leave algorithmic feeds behind. Paste any supported profile URL and it surfaces the native feed when available or synthesizes one on the fly.",
+  "category": "tool",
+  "website": "https://byedoom.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free (tip-funded indie project)",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "AT Protocol",
+    "ActivityPub"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "One-paste social profile to RSS",
+    "Auto-discovers native feeds first",
+    "Supports YouTube, Substack, Mastodon & Bluesky",
+    "Synthesizes feeds for X, IG, TikTok & Threads",
+    "Zero signup required"
+  ],
+  "highlights": [
+    "Completely free and requires zero registration—paste a profile URL and subscribe",
+    "Smartly prefers native platform feeds before falling back to hosted bridges",
+    "Great anti-doomscrolling companion for moving social follows into any RSS reader"
+  ],
+  "tradeoffs": [
+    "Tip-funded solo hosted service without self-hosted source code",
+    "Closed social platforms frequently change scraping rules"
+  ],
+  "alternatives": [
+    "rsshub",
+    "rss-bridge",
+    "rss-app"
+  ],
+  "accentColor": "#EF4444",
+  "icon": "/icons/byedoom.svg",
+  "screenshots": [
+    {
+      "url": "/previews/byedoom.webp",
+      "caption": "ByeDoom one-paste social profile to RSS converter",
+      "captionZh": "ByeDoom 社交媒体主页一键转 RSS 工具界面",
+      "label": "Generator",
+      "labelZh": "一键转源",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "免费将 X、Instagram、TikTok、YouTube、Threads、Bluesky 等主页一键转为 RSS。",
+      "description": "ByeDoom 是一款免注册、打赏驱动的免费网页工具：粘贴各大社交平台或 Substack 的公开主页链接，优先识别官方原生源，无官方源时自动生成托管 RSS，帮你用 RSS 阅读器戒掉算法信息流。",
+      "priceDetail": "完全免费（打赏维持）",
+      "highlights": [
+        "免登录免部署，粘贴社媒主页链接即可直接拿到 RSS 地址",
+        "优先透传平台原生源，必要时才走桥接生成，可靠性更高",
+        "覆盖 X、IG、TikTok、YouTube、Mastodon、Bluesky 与 Threads"
+      ],
+      "tradeoffs": [
+        "个人独立维护的托管服务，暂未开源自托管代码",
+        "封闭社交平台的抓取接口随时可能受上游风控影响"
+      ]
+    }
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "name": "Readeck",
+  "tagline": "Single Go binary self-hosted read-it-later & bookmark manager with built-in RSS feeds.",
+  "description": "Readeck is the modern, ultra-lightweight single-binary Go alternative to Wallabag. Save web articles, highlights, and bookmarks to your own server with clean full-text archiving, EPUB export, browser extensions, and personal RSS/OPML feeds.",
+  "category": "self-hosted",
+  "website": "https://readeck.org/en/",
+  "platforms": [
+    "Self-hosted",
+    "Web",
+    "Linux",
+    "macOS",
+    "Windows"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (AGPL-3.0)",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "64 MB (incl. SQLite)",
+    "minRamZh": "64 MB（含内置 SQLite）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite (default) or PostgreSQL",
+    "databaseZh": "默认内置 SQLite，可选 PostgreSQL",
+    "runtime": "Go (single binary)",
+    "docker": true,
+    "arm64": true,
+    "note": "Single Go binary with embedded SQLite—one of the lightest self-hosted read-it-later servers available.",
+    "noteZh": "单 Go 二进制 + 内置 SQLite，是目前最省内存的自托管稍后阅读服务之一。"
+  },
+  "features": [
+    "Permanent full-text article & image archiving",
+    "Highlights, annotations & EPUB export",
+    "Generates personal RSS feeds from saved collections",
+    "Browser extensions & REST API",
+    "Single Go binary with SQLite or PostgreSQL"
+  ],
+  "highlights": [
+    "64 MB single-binary Go footprint makes it far easier to self-host than PHP/Symfony-based Wallabag",
+    "Clean typography, highlights, and automatic image preservation for link-rot protection",
+    "Pairs naturally with FreshRSS and Miniflux as a read-it-later archive target"
+  ],
+  "tradeoffs": [
+    "Focuses on saved articles & bookmarks rather than subscribing directly to high-volume RSS feeds",
+    "Mobile app ecosystem is still growing (relies on PWA and third-party clients)"
+  ],
+  "alternatives": [
+    "karakeep",
+    "wallabag",
+    "readwise-reader"
+  ],
+  "accentColor": "#2563EB",
+  "icon": "/icons/readeck.webp",
+  "screenshots": [
+    {
+      "url": "/previews/readeck.webp",
+      "caption": "Readeck single-binary self-hosted read-it-later library and annotations",
+      "captionZh": "Readeck 单二进制自托管稍后阅读与高亮批注界面",
+      "label": "Read-it-later",
+      "labelZh": "稍后阅读库",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "Go 单二进制自托管稍后阅读与书签归档服务，Wallabag 的超轻量现代替代品。",
+      "description": "Readeck 是一款广受 HomeLab 用户喜爱的开源稍后阅读服务：单文件 Go 程序加内置 SQLite 即可运行，永久保存网页全文与配图，支持划词高亮、EPUB 导出、浏览器插件以及将收藏集输出为个人 RSS 源。",
+      "priceDetail": "免费开源（AGPL-3.0）",
+      "highlights": [
+        "64 MB 单二进制 + SQLite 极简部署，维护门槛远低于老牌 Wallabag",
+        "自动本地化保存图文与标注，彻底防止好文章 404 失效",
+        "与 FreshRSS、Miniflux 的「稍后阅读 / 收藏归档」工作流天然绝配"
+      ],
+      "tradeoffs": [
+        "定位为稍后阅读与书签库，并非高频 RSS 订阅聚合器",
+        "移动端主要依赖 PWA 与社区第三方客户端"
+      ]
+    }
+  }
+}

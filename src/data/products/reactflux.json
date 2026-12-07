@@ -1,0 +1,105 @@
+{
+  "name": "ReactFlux",
+  "tagline": "Polished modern React web frontend for Miniflux—deployable as static files or Docker.",
+  "description": "ReactFlux pairs Miniflux’s rock-solid Go backend with a sleek, modern three-column web interface, image previews, keyboard shortcuts, and mobile responsiveness—bringing the rich visual polish that Miniflux’s own minimal UI intentionally omits.",
+  "category": "self-hosted",
+  "website": "https://github.com/electh/ReactFlux",
+  "repo": "electh/ReactFlux",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (MIT)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "Miniflux"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "32 MB (frontend only; needs Miniflux)",
+    "minRamZh": "32 MB（纯前端容器；需搭配 Miniflux + PG）",
+    "minCpu": "1 vCPU",
+    "database": "None (connects to Miniflux API)",
+    "databaseZh": "无需独立数据库（直连 Miniflux API）",
+    "runtime": "Static SPA / Nginx Docker",
+    "docker": true,
+    "arm64": true,
+    "note": "Deployable on Cloudflare Pages/Vercel or a tiny ~32 MB Nginx container alongside Miniflux.",
+    "noteZh": "纯静态前端，可直接托管到 Cloudflare Pages 或加一个 ~32 MB 的 Nginx 容器连接已有 Miniflux。"
+  },
+  "features": [
+    "Modern three-column Miniflux web UI",
+    "Image gallery & media preview cards",
+    "Full keyboard shortcut navigation",
+    "Light & dark theme support",
+    "Static hosting or single Docker container"
+  ],
+  "highlights": [
+    "Gives Miniflux users a modern visual web reader without sacrificing Miniflux’s backend reliability",
+    "Can be deployed as pure static files on Cloudflare Pages or a tiny Docker image",
+    "Rich media previews, article fetching, and polished typography"
+  ],
+  "tradeoffs": [
+    "Frontend only—requires an existing Miniflux server instance",
+    "Exclusive to the Miniflux API (does not connect to FreshRSS or Feedbin)"
+  ],
+  "alternatives": [
+    "miniflux",
+    "frirss",
+    "freshrss",
+    "fusion"
+  ],
+  "accentColor": "#3B82F6",
+  "icon": "/icons/reactflux.webp",
+  "screenshots": [
+    {
+      "url": "/previews/reactflux.webp",
+      "caption": "ReactFlux modern three-column React web interface for Miniflux",
+      "captionZh": "ReactFlux 为 Miniflux 打造的现代三栏 Web 界面",
+      "label": "Web UI",
+      "labelZh": "三栏界面",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "专为 Miniflux 打造的现代 React 三栏 Web 前端，支持纯静态或极简 Docker 部署。",
+      "description": "ReactFlux 为极简稳定的 Miniflux 后端补上了高颜值现代网页界面：提供三栏阅读、图片瀑布流预览、深浅色主题与完整快捷键，可直接以纯静态托管或轻量容器运行。",
+      "priceDetail": "免费开源（MIT）",
+      "highlights": [
+        "完美补齐 Miniflux 原生网页端过于朴素的短板，兼得稳定后端与现代 UI",
+        "纯静态 SPA 架构，可直接零成本部署在 Cloudflare Pages 或超小 Nginx 容器中",
+        "支持图文卡片、正文抓取、快捷键与移动端响应式排版"
+      ],
+      "tradeoffs": [
+        "仅作为前端壳运行，必须先部署好 Miniflux 后端实例",
+        "只对接 Miniflux 原生 API，不支持 FreshRSS 等其他后端"
+      ]
+    }
+  },
+  "github": {
+    "stars": 536,
+    "forks": 125,
+    "lastCommit": "2026-11-14",
+    "activity": "active"
+  }
+}

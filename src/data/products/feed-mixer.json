@@ -1,0 +1,106 @@
+{
+  "name": "feed-mixer",
+  "tagline": "Serverless OPML-to-Atom feed combiner built for GitHub Actions & GitHub Pages.",
+  "description": "feed-mixer reads an OPML subscription list, fetches every source concurrently, caches entries on disk so a single flaky upstream site never breaks the bundle, and emits one clean combined Atom feed—designed to run for $0 on GitHub Actions and publish to GitHub Pages.",
+  "category": "tool",
+  "website": "https://github.com/IndieWebClubBlr/feed-mixer",
+  "repo": "IndieWebClubBlr/feed-mixer",
+  "platforms": [
+    "CLI",
+    "Self-hosted",
+    "Linux"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "64 MB (GitHub Actions / CLI)",
+    "minRamZh": "64 MB（可零服务器跑 GitHub Actions）",
+    "minCpu": "1 vCPU",
+    "database": "None (disk cache + static Atom)",
+    "databaseZh": "无需数据库（本地缓存 + 静态 Atom）",
+    "runtime": "CLI / GitHub Actions",
+    "docker": false,
+    "arm64": true,
+    "note": "Designed for zero-server deployment via scheduled GitHub Actions + GitHub Pages.",
+    "noteZh": "原生面向 GitHub Actions 定时构建 + GitHub Pages 静态发布，零 VPS 成本。"
+  },
+  "features": [
+    "OPML list to single Atom feed",
+    "Concurrent multi-feed fetching",
+    "Fault-tolerant local disk cache",
+    "Zero-server GitHub Actions workflow",
+    "Ideal for IndieWeb planets & topic bundles"
+  ],
+  "highlights": [
+    "Runs completely free on GitHub Actions + Pages with zero VPS required",
+    "Disk cache protects the combined stream when individual source feeds time out",
+    "Great for publishing community blog planets or curated OPML bundles"
+  ],
+  "tradeoffs": [
+    "Geared toward developers comfortable with GitHub Actions and OPML files",
+    "Combines feeds into one stream rather than acting as an interactive reader"
+  ],
+  "alternatives": [
+    "siftrss",
+    "snugrss",
+    "rsshub",
+    "feedland"
+  ],
+  "accentColor": "#10B981",
+  "icon": "/icons/feed-mixer.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feed-mixer.svg",
+      "caption": "feed-mixer OPML-to-Atom serverless GitHub Actions aggregator",
+      "captionZh": "feed-mixer 无服务器 OPML 聚合为单一 Atom 源流程",
+      "label": "OPML Mixer",
+      "labelZh": "合源流水线",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "面向 GitHub Actions 的零服务器 OPML 合并工具，将多个源聚合成单一 Atom Feed。",
+      "description": "feed-mixer 读取一份 OPML 列表并发抓取所有订阅源，借助磁盘缓存避免单个上游故障导致条目丢失，最终输出一份统一的 Atom 源——专为定时 GitHub Actions + GitHub Pages 零成本托管而设计。",
+      "priceDetail": "免费开源",
+      "highlights": [
+        "可直接跑在 GitHub Actions + Pages 上，彻底零服务器成本",
+        "内置磁盘缓存，个别源站超时不会影响合集 Feed 稳定性",
+        "非常适合搭建社区博客聚合（Planet）或分享专题打包源"
+      ],
+      "tradeoffs": [
+        "面向熟悉 GitHub Actions 与 OPML 的开发者用户",
+        "属于合源发布工具，不包含交互式阅读器界面"
+      ]
+    }
+  },
+  "github": {
+    "stars": 1,
+    "forks": 0,
+    "lastCommit": "2026-05-07",
+    "activity": "maintenance"
+  }
+}

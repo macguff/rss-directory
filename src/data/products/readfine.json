@@ -1,0 +1,106 @@
+{
+  "name": "Readfine",
+  "tagline": "Self-hosted Python + HTMX reader with CSS scraping, rule filters & BYOK AI briefings.",
+  "description": "Readfine blends a self-hosted RSS reader with built-in CSS-selector scraping for sites without feeds, rule-based filtering, full-text article extraction, and optional bring-your-own-key AI summaries and morning briefings—served via a fast Python + HTMX stack.",
+  "category": "self-hosted",
+  "website": "https://github.com/jakublibik/readfine",
+  "repo": "jakublibik/readfine",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (BYOK for optional AI)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "256 MB (incl. SQLite)",
+    "minRamZh": "256 MB（含内置 SQLite）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite (built-in)",
+    "databaseZh": "内置 SQLite",
+    "runtime": "Python + HTMX (Docker)",
+    "docker": true,
+    "arm64": true,
+    "note": "All-in-one Python/HTMX container; optional AI briefings call your own external LLM API key.",
+    "noteZh": "一体化 Python + HTMX 容器，AI 摘要与晨报功能走自带外部 API Key。"
+  },
+  "features": [
+    "Built-in CSS selector scraping for feedless pages",
+    "Rule-based filtering & full-text extraction",
+    "BYOK AI summaries & morning briefings",
+    "Fast server-rendered HTMX UI",
+    "Docker self-hosted with SQLite"
+  ],
+  "highlights": [
+    "Unifies web scraping, filtering, full-text extraction, and optional AI briefings in one app",
+    "Snappy HTMX web interface with minimal client-side JavaScript bloat",
+    "Simple SQLite storage avoids running a separate database server"
+  ],
+  "tradeoffs": [
+    "Does not yet expose Google Reader / Fever APIs for third-party mobile apps",
+    "Younger indie self-hosted project"
+  ],
+  "alternatives": [
+    "freshrss",
+    "fusion",
+    "pintxos",
+    "hotaru"
+  ],
+  "accentColor": "#8B5CF6",
+  "icon": "/icons/readfine.webp",
+  "screenshots": [
+    {
+      "url": "/previews/readfine.webp",
+      "caption": "Readfine Python + HTMX self-hosted reader with scraping and AI briefings",
+      "captionZh": "Readfine 自托管阅读器：内置网页抓源与 AI 晨报",
+      "label": "HTMX Reader",
+      "labelZh": "自托管与晨报",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "基于 Python + HTMX 的自托管阅读器：内置 CSS 抓源、规则过滤与自带 Key AI 晨报。",
+      "description": "Readfine 将自托管 RSS 阅读器、无源网页 CSS 选择器抓取、全文提取与可选的自带 Key AI 摘要/早报融为一体，通过简洁轻快的 Python + HTMX 架构单容器运行。",
+      "priceDetail": "免费开源（AI 功能自带 Key）",
+      "highlights": [
+        "阅读器内置网页 CSS 抓源，无需额外再部署 RSS-Bridge 或爬虫",
+        "纯服务器端 HTMX 渲染，页面响应轻快，无重型前端框架负担",
+        "内置 SQLite 单容器即可运行，可选配置 AI 每日晨报"
+      ],
+      "tradeoffs": [
+        "暂不主打 Google Reader / Fever API 第三方移动客户端同步",
+        "属于较新的开源自托管项目"
+      ]
+    }
+  },
+  "github": {
+    "stars": 25,
+    "forks": 1,
+    "lastCommit": "2026-11-22",
+    "latestRelease": "v0.22.0",
+    "activity": "active"
+  }
+}

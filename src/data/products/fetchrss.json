@@ -1,0 +1,83 @@
+{
+  "name": "FetchRSS",
+  "tagline": "Visual point-and-click RSS builder for turning web page blocks into hosted feeds.",
+  "description": "FetchRSS lets you load any webpage in a visual selector, click the headline, summary, and image blocks you want to track, and immediately receive a hosted RSS feed URL—without writing CSS selectors or running a scraper.",
+  "category": "tool",
+  "website": "https://fetchrss.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "freemium",
+  "priceDetail": "Free tier (up to 5 feeds) / Paid plans from $4.95/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Point-and-click visual DOM selector",
+    "Hosted RSS generation",
+    "Scheduled refresh intervals",
+    "Social page feed templates",
+    "Custom title & link mapping"
+  ],
+  "highlights": [
+    "Approachable visual picker makes custom feed creation accessible to non-developers",
+    "Includes a usable free tier for tracking a handful of niche sites",
+    "No Docker or cron setup required"
+  ],
+  "tradeoffs": [
+    "Free tier refreshes slowly and caps active feeds",
+    "Complex JS-heavy SPAs can still require headless self-hosted tools"
+  ],
+  "alternatives": [
+    "politepol",
+    "rss-app",
+    "rsshub",
+    "snugrss"
+  ],
+  "accentColor": "#0EA5E9",
+  "icon": "/icons/fetchrss.webp",
+  "screenshots": [
+    {
+      "url": "/previews/fetchrss.svg",
+      "caption": "FetchRSS visual point-and-click block selector for creating RSS feeds",
+      "captionZh": "FetchRSS 可视化网页区块点选 RSS 生成界面",
+      "label": "Visual Picker",
+      "labelZh": "可视化点选",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "所见即所得的网页点选式 RSS 生成器，零代码把网页区块变成订阅源。",
+      "description": "FetchRSS 允许你直接在浏览器里点选目标网页中的标题、正文摘要与封面图区块，自动生成可长期订阅的托管 RSS 链接，非常适合不懂 CSS 选择器或不想折腾爬虫的普通用户。",
+      "priceDetail": "免费版（最多 5 个源）/ 付费版 $4.95/月起",
+      "highlights": [
+        "交互式点选网页区块，非开发者也能一分钟做出自定义 RSS 源",
+        "提供可用免费档位，足以覆盖少量无源小众网站",
+        "完全托管运行，免去维护服务器与定时任务的负担"
+      ],
+      "tradeoffs": [
+        "免费版抓取间隔较长且限制源数量",
+        "对强反爬或重度动态渲染页面不如自建无头浏览器工具稳定"
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "Karakeep",
+  "tagline": "Self-hosted bookmark & read-it-later app (formerly Hoarder) with AI auto-tagging & RSS.",
+  "description": "Karakeep (formerly Hoarder) is a wildly popular open-source self-hosted app for saving links, notes, images, and PDFs—complete with full-text search via Meilisearch, automatic headless-browser archiving, optional AI auto-tagging, native iOS/Android apps, and built-in RSS feed ingestion.",
+  "category": "self-hosted",
+  "website": "https://github.com/karakeep-app/karakeep",
+  "repo": "karakeep-app/karakeep",
+  "platforms": [
+    "Self-hosted",
+    "Web",
+    "iOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (AGPL-3.0)",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "768 MB–1 GB (incl. Meilisearch + Chrome)",
+    "minRamZh": "768 MB–1 GB（含 Meilisearch + 无头浏览器）",
+    "minCpu": "1–2 vCPU",
+    "database": "SQLite + Meilisearch (Docker Compose)",
+    "databaseZh": "SQLite + Meilisearch 全文检索引擎",
+    "runtime": "Next.js + Headless Chrome + Meilisearch",
+    "docker": true,
+    "arm64": true,
+    "note": "Official Compose stack pairs web app with Meilisearch and headless Chrome for full-page snapshots.",
+    "noteZh": "官方 Docker Compose 包含主应用、Meilisearch 搜索引擎与无头 Chrome 网页快照容器。"
+  },
+  "features": [
+    "Bookmark, note, image & PDF archiving",
+    "Optional AI auto-tagging & summarization",
+    "Full-text search via Meilisearch",
+    "Official iOS, Android & browser extensions",
+    "Built-in RSS feed auto-bookmarking"
+  ],
+  "highlights": [
+    "Ships official iOS and Android apps alongside browser extensions out of the box",
+    "Combines full-page archiving, Meilisearch instant search, and optional OpenAI/Ollama auto-tagging",
+    "Can subscribe directly to RSS feeds to auto-archive favorite blogs into your library"
+  ],
+  "tradeoffs": [
+    "Multi-container stack (Meilisearch + Chrome) uses much more RAM than Readeck",
+    "Designed as a bookmark/read-later vault rather than a high-volume daily RSS reader"
+  ],
+  "alternatives": [
+    "readeck",
+    "wallabag",
+    "readwise-reader"
+  ],
+  "accentColor": "#4F46E5",
+  "icon": "/icons/karakeep.svg",
+  "screenshots": [
+    {
+      "url": "/previews/karakeep.svg",
+      "caption": "Karakeep self-hosted bookmark and read-it-later dashboard with AI tags",
+      "captionZh": "Karakeep（原 Hoarder）自托管稍后阅读与 AI 自动打标界面",
+      "label": "Bookmarks & AI",
+      "labelZh": "书签与归档",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": true,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "超高星自托管稍后阅读与书签库（原 Hoarder），支持 AI 自动打标、全文检索与 RSS 自动归档。",
+      "description": "Karakeep（原名 Hoarder）是目前 GitHub 社区最火的自托管书签与稍后阅读应用，支持网页全文快照、PDF/图片收藏、Meilisearch 毫秒级全文检索、可选本地 Ollama/OpenAI 自动打标，并提供官方 iOS/Android 客户端与 RSS 自动收录。",
+      "priceDetail": "免费开源（AGPL-3.0）",
+      "highlights": [
+        "自带官方 iOS、Android App 与浏览器扩展，开箱体验非常完整",
+        "集成无头浏览器快照、Meilisearch 全文搜索与可选 AI 自动分类标签",
+        "支持直接订阅 RSS 源，自动将重要博客文章永久归档到知识库"
+      ],
+      "tradeoffs": [
+        "多容器组合（含 Meilisearch 与 Chrome）内存开销显著高于 Readeck",
+        "偏向知识归档与稍后阅读，不适合替代高频刷新的常规 RSS 阅读器"
+      ]
+    }
+  },
+  "github": {
+    "stars": 31090,
+    "forks": 1717,
+    "lastCommit": "2026-12-06",
+    "latestRelease": "v0.36.0",
+    "activity": "active"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "FeedFerret",
+  "tagline": "Multi-user self-hosted RSS server with rule engines, webhooks, ntfy/Telegram alerts & GReader API.",
+  "description": "FeedFerret is a modern self-hosted multi-user RSS aggregator built for Docker with your choice of SQLite or PostgreSQL. Beyond standard reading, it includes automation rule engines, webhook triggers, ntfy/Telegram push alerts, and Google Reader API compatibility for mobile clients.",
+  "category": "self-hosted",
+  "website": "https://github.com/moby3012/feedferret",
+  "repo": "moby3012/feedferret",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Google Reader API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": true
+  },
+  "deployment": {
+    "minRam": "128 MB (SQLite) / 384 MB (w/ PG)",
+    "minRamZh": "128 MB（SQLite）/ 384 MB（含 PostgreSQL）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite or PostgreSQL",
+    "databaseZh": "SQLite 或 PostgreSQL 可选",
+    "runtime": "Docker",
+    "docker": true,
+    "arm64": true,
+    "note": "Single-container SQLite mode fits on tiny VPSes; switch to PostgreSQL for multi-user setups.",
+    "noteZh": "单人可走单容器 SQLite 省内存，多用户场景支持切换至 PostgreSQL。"
+  },
+  "features": [
+    "Multi-user self-hosted architecture",
+    "Rule engine & automated tagging",
+    "ntfy, Telegram & webhook alerts",
+    "Google Reader API for mobile apps",
+    "Choice of SQLite or PostgreSQL"
+  ],
+  "highlights": [
+    "Built-in ntfy and Telegram alert pipelines replace separate notification glue",
+    "Google Reader API lets you keep using your favorite iOS/Android RSS clients",
+    "Flexible storage: zero-fuss SQLite for solo use or PostgreSQL for multi-user teams"
+  ],
+  "tradeoffs": [
+    "Newer 2026 project with a smaller ecosystem than FreshRSS or Miniflux",
+    "Fever API is not the primary focus compared to Google Reader API"
+  ],
+  "alternatives": [
+    "freshrss",
+    "miniflux",
+    "fusion",
+    "huginn"
+  ],
+  "accentColor": "#14B8A6",
+  "icon": "/icons/feedferret.webp",
+  "screenshots": [
+    {
+      "url": "/previews/feedferret.svg",
+      "caption": "FeedFerret self-hosted aggregator with rule engine and push alert routing",
+      "captionZh": "FeedFerret 自托管服务端与规则引擎、推送通知界面",
+      "label": "Server & Rules",
+      "labelZh": "规则与推送",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "新一代多用户自托管 RSS 服务端：内置规则引擎、ntfy/Telegram 推送与 Google Reader API。",
+      "description": "FeedFerret 是一款面向 Docker 时代的多用户自托管 RSS 聚合器，同时支持 SQLite 与 PostgreSQL。除了常规订阅与 Google Reader API 客户端同步，还原生内置规则过滤引擎、Webhook 与 ntfy/Telegram 即时提醒。",
+      "priceDetail": "免费开源",
+      "highlights": [
+        "原生集成 ntfy、Telegram 与 Webhook 推送，无需再搭额外通知脚本",
+        "提供 Google Reader API，兼容主流 iOS/Android 第三方阅读器",
+        "支持 SQLite 与 PostgreSQL 自由切换，兼顾轻量单机与多用户部署"
+      ],
+      "tradeoffs": [
+        "2026 年新晋项目，插件生态与社区体量尚不及 FreshRSS 与 Miniflux",
+        "同步协议以 Google Reader API 为主"
+      ]
+    }
+  },
+  "github": {
+    "stars": 11,
+    "forks": 0,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "v1.1",
+    "activity": "active"
+  }
+}

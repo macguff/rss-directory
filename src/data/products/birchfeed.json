@@ -1,0 +1,88 @@
+{
+  "name": "Birchfeed",
+  "tagline": "Hosted RSS sync service speaking Google Reader, FreshRSS & Fever APIs—plus a fast web reader.",
+  "description": "Birchfeed gives you the multi-protocol compatibility of a self-hosted server without maintaining a VPS. It exposes Google Reader, FreshRSS, and Fever APIs so existing iOS/Android/Mac clients work right away, alongside a keyboard-first web reader, automation rules, and newsletter-to-RSS.",
+  "category": "service",
+  "website": "https://birchfeed.app/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "subscription",
+  "priceDetail": "14-day free trial / $29–$39/yr",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Google Reader API",
+    "Fever API"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": true,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Speaks Google Reader, FreshRSS & Fever APIs",
+    "Keyboard-first fast web reader",
+    "Built-in newsletter-to-RSS inboxes",
+    "Rule-based feed automations",
+    "Zero server maintenance ($29–$39/yr)"
+  ],
+  "highlights": [
+    "Ideal hosted bridge if you love FreshRSS-compatible mobile apps but do not want to run your own server",
+    "Reasonable annual pricing ($29–$39/yr) compared to pricier cloud aggregators",
+    "Includes newsletter-to-RSS and rule automations out of the box"
+  ],
+  "tradeoffs": [
+    "Closed-source hosted SaaS rather than self-hostable open source",
+    "Newer 2026 entrant with a shorter operational track record than Feedbin or BazQux"
+  ],
+  "alternatives": [
+    "feedbin",
+    "bazqux",
+    "freshrss",
+    "inoreader"
+  ],
+  "accentColor": "#16A34A",
+  "icon": "/icons/birchfeed.webp",
+  "screenshots": [
+    {
+      "url": "/previews/birchfeed.webp",
+      "caption": "Birchfeed keyboard-first web reader and multi-API sync hub",
+      "captionZh": "Birchfeed 键盘优先网页阅读器与多协议同步托管服务",
+      "label": "Cloud Sync",
+      "labelZh": "云端多协议同步",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "同时兼容 Google Reader、FreshRSS 与 Fever API 的新一代托管同步服务。",
+      "description": "Birchfeed 面向「想用 FreshRSS 兼容客户端但不想自己折腾服务器」的用户：直接提供 Google Reader、FreshRSS 与 Fever 三协议同步接口，附带键盘优先的清爽网页阅读器、自动化规则与 Newsletter 转 RSS。",
+      "priceDetail": "14 天免费试用 / $29–$39/年",
+      "highlights": [
+        "无需自建 VPS，即可直接对接市面上几乎所有 FreshRSS / Google Reader / Fever 客户端",
+        "$29–$39/年的定价显著低于 Feedly / Inoreader 高级订阅",
+        "原生自带 Newsletter 转 RSS 邮箱与过滤自动化规则"
+      ],
+      "tradeoffs": [
+        "闭源云端 SaaS，不支持自托管部署",
+        "2026 年新上线服务，长期口碑尚需时间检验（稳妥派可对比 Feedbin / BazQux）"
+      ]
+    }
+  }
+}

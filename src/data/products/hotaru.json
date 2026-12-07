@@ -1,0 +1,99 @@
+{
+  "name": "Hotaru",
+  "tagline": "AGPL-3.0 self-hosted reader with Signal/Facts/Hype scoring, story folding & MCP server.",
+  "description": "Hotaru is an opinionated self-hosted feed reader that scores incoming items for Signal, Facts, and Hype, folds duplicate coverage of the same event into one story timeline, and learns from your votes—complete with a PWA web UI, CLI, TUI, MCP server, and Readwise/Raindrop export.",
+  "category": "self-hosted",
+  "website": "https://hotaru.rocks/",
+  "platforms": [
+    "Self-hosted",
+    "Web",
+    "CLI"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (AGPL-3.0)",
+  "openSource": true,
+  "license": "AGPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "256 MB (incl. SQLite)",
+    "minRamZh": "256 MB（含内置数据库）",
+    "minCpu": "1–2 vCPU",
+    "database": "SQLite (built-in)",
+    "databaseZh": "内置 SQLite",
+    "runtime": "Docker (PWA + CLI + TUI + MCP)",
+    "docker": true,
+    "arm64": true,
+    "note": "Includes PWA web interface, CLI/TUI tools, and an MCP server endpoint for AI agents.",
+    "noteZh": "集成 PWA 网页端、命令行 CLI/TUI 与 MCP 服务端，方便接入 AI Agent 检索阅读流。"
+  },
+  "features": [
+    "Signal / Facts / Hype item scoring",
+    "Multi-source story deduplication & folding",
+    "PWA web UI + CLI + terminal TUI",
+    "Built-in MCP server for AI agents",
+    "Raindrop.io & Readwise export"
+  ],
+  "highlights": [
+    "Folds repeated coverage of the same breaking story across dozens of feeds into one timeline",
+    "Ships with native CLI, TUI, PWA, browser extensions, and an MCP server out of the box",
+    "AGPL-3.0 self-hosted design keeps your training signals and reading history private"
+  ],
+  "tradeoffs": [
+    "Opinionated AI/signal scoring workflow may feel heavy if you want pure chronological RSS",
+    "Does not focus on traditional Fever / Google Reader mobile sync APIs"
+  ],
+  "alternatives": [
+    "readfine",
+    "folo",
+    "newsblur",
+    "miniflux"
+  ],
+  "accentColor": "#F59E0B",
+  "icon": "/icons/hotaru.svg",
+  "screenshots": [
+    {
+      "url": "/previews/hotaru.svg",
+      "caption": "Hotaru self-hosted Signal/Facts/Hype scoring timeline and MCP hub",
+      "captionZh": "Hotaru 信号评分、多源事件折叠与 MCP 自托管界面",
+      "label": "Signal Timeline",
+      "labelZh": "信号评分流",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "AGPL-3.0 自托管智能阅读器：信号/事实/炒作三维评分、多源事件折叠与内置 MCP 服务。",
+      "description": "Hotaru 是一款面向重度信息消费者与 AI 工作流的自托管阅读器：自动按 Signal / Facts / Hype 给条目打分、将多媒体的重复报道折叠为单条时间线，并提供 PWA、CLI、TUI、浏览器扩展及 MCP 服务端。",
+      "priceDetail": "免费开源（AGPL-3.0）",
+      "highlights": [
+        "多源同类新闻自动折叠去重，大幅减少科技/资讯类订阅的重复噪音",
+        "一套部署同时提供 Web PWA、终端 TUI、CLI 与 MCP Server，天然适配 AI Agent",
+        "支持导出到 Raindrop.io 与 Readwise，全部偏好数据留在自有服务器"
+      ],
+      "tradeoffs": [
+        "带有强烈观点与评分机制，偏爱纯时间线阅读的用户可能觉得过重",
+        "不以传统 Google Reader / Fever 移动客户端同步为主打"
+      ]
+    }
+  }
+}

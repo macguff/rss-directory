@@ -1,0 +1,83 @@
+{
+  "name": "Mailbrew",
+  "tagline": "Automated personal email digests combining RSS feeds, newsletters, and web sources.",
+  "description": "Mailbrew turns your favorite RSS feeds, blogs, YouTube channels, Hacker News, Reddit, and email newsletters into calm, scheduled email digests—ideal if you prefer reading a curated morning briefing in your inbox rather than checking an unread counter.",
+  "category": "tool",
+  "website": "https://mailbrew.com/",
+  "platforms": [
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "subscription",
+  "priceDetail": "From $9.99/mo",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "Newsletter"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Scheduled daily & weekly digests",
+    "Combines RSS feeds & email newsletters",
+    "YouTube, Reddit & Hacker News blocks",
+    "Clean typography email layout",
+    "Custom delivery cadence per digest"
+  ],
+  "highlights": [
+    "Turns dozens of noisy feeds into one calm morning or Sunday email digest",
+    "Beautifully formatted email layout compared to utilitarian feed-to-email tools",
+    "Supports blending RSS alongside newsletters and social top posts"
+  ],
+  "tradeoffs": [
+    "Subscription-only commercial service with no free tier",
+    "Does not act as an interactive two-way RSS sync backend"
+  ],
+  "alternatives": [
+    "blogtrottr",
+    "kill-the-newsletter",
+    "readwise-reader"
+  ],
+  "accentColor": "#6366F1",
+  "icon": "/icons/mailbrew.webp",
+  "screenshots": [
+    {
+      "url": "/previews/mailbrew.webp",
+      "caption": "Mailbrew scheduled personal RSS and newsletter digest builder",
+      "captionZh": "Mailbrew 定时个人邮件摘要编排界面",
+      "label": "Digest",
+      "labelZh": "邮件摘要",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "将 RSS 订阅源、Newsletter 与热点社区打包为优雅的定时个人邮件摘要。",
+      "description": "Mailbrew 适合习惯在邮箱里集中阅读早报/周报的用户：你可以自由编排 RSS 博客、Newsletter、YouTube 频道与 Hacker News，按自定义频率定时投递一份排版精美的个人摘要邮件。",
+      "priceDetail": "$9.99/月起",
+      "highlights": [
+        "把零散高频的 RSS 源沉淀为每天早间或周末一份安静的邮件简报",
+        "邮件排版与阅读体验远优于传统纯文本 RSS 转邮件工具",
+        "支持将 RSS 与 Newsletter、社区热榜混排在同一份摘要中"
+      ],
+      "tradeoffs": [
+        "纯付费订阅制，无免费版",
+        "侧重单向定时投递，不支持客户端双向同步已读状态"
+      ]
+    }
+  }
+}

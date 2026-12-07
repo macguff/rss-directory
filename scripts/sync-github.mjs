@@ -36,7 +36,7 @@ function classifyActivity(pushedAtIso) {
 }
 
 async function run() {
-  const files = fs.readdirSync(productsDir).filter((f) => f.endsWith('.json'));
+  const files = fs.readdirSync(productsDir).filter((f) => f.endsWith('.json') && !f.startsWith('_'));
   let updated = 0;
 
   for (const file of files) {

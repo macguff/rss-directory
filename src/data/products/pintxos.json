@@ -1,0 +1,105 @@
+{
+  "name": "Pintxøs",
+  "tagline": "Self-hosted Docker filter that rewrites clickbait headlines into neutral 100-word summaries.",
+  "description": "Pintxøs sits between noisy news feeds and your RSS reader. Running in Docker with your own Anthropic API key, it intercepts incoming RSS items, replaces sensational clickbait titles with calm neutral headlines, generates factual 100-word summaries via Claude, and republishes a clean RSS feed.",
+  "category": "tool",
+  "website": "https://github.com/janw76/pintxos",
+  "repo": "janw76/pintxos",
+  "platforms": [
+    "Self-hosted",
+    "Web"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (BYO Anthropic API key)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "128 MB (no DB)",
+    "minRamZh": "128 MB（无外部数据库）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite / local cache",
+    "databaseZh": "内置 SQLite / 本地缓存",
+    "runtime": "Docker (BYO Claude API)",
+    "docker": true,
+    "arm64": true,
+    "note": "Lightweight Docker proxy; LLM inference runs remotely via your Anthropic API key.",
+    "noteZh": "轻量级 Docker 中转容器，AI 改写走自带 Anthropic API Key，无需本地 GPU。"
+  },
+  "features": [
+    "AI clickbait headline neutralization",
+    "Factual 100-word article summaries",
+    "Republishes standard RSS feed",
+    "Bring-your-own Anthropic API key",
+    "Docker self-hosted pipeline"
+  ],
+  "highlights": [
+    "Works with every RSS reader because the output is just a clean standard RSS feed",
+    "Eliminates clickbait anxiety before headlines ever hit your inbox",
+    "Tiny self-hosted footprint with zero vendor lock-in"
+  ],
+  "tradeoffs": [
+    "Requires paying Anthropic API token costs based on feed volume",
+    "Niche single-purpose filter rather than a full reader"
+  ],
+  "alternatives": [
+    "siftrss",
+    "huginn",
+    "rsshub",
+    "readfine"
+  ],
+  "accentColor": "#D97706",
+  "icon": "/icons/pintxos.webp",
+  "screenshots": [
+    {
+      "url": "/previews/pintxos.webp",
+      "caption": "Pintxøs clickbait-rewriting RSS proxy pipeline",
+      "captionZh": "Pintxøs 标题党清洗与事实摘要 RSS 代理流程",
+      "label": "AI Filter",
+      "labelZh": "标题清洗",
+      "theme": "dark",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "自托管 Docker 洗源服务：用 Claude 将标题党改写成中性标题与百字事实摘要。",
+      "description": "Pintxøs 架设在嘈杂新闻源与你的 RSS 阅读器之间。通过自带 Anthropic API Key，自动拉取源站文章、重写情绪化标题党、提炼 100 字事实摘要，并重新发布为干净的标准 RSS 供任意客户端订阅。",
+      "priceDetail": "免费开源（需自备 Anthropic API Key）",
+      "highlights": [
+        "输出仍是标准 RSS，可无缝接入 FreshRSS、Miniflux 或任何阅读器",
+        "在文章进入阅读流之前就完成降噪与去标题党",
+        "单容器轻量部署，不绑定任何 SaaS 会员"
+      ],
+      "tradeoffs": [
+        "需按订阅文章量自行承担 Claude API 调用费用",
+        "定位纯粹是洗源代理，本身不含阅读器界面"
+      ]
+    }
+  },
+  "github": {
+    "stars": 5,
+    "forks": 1,
+    "lastCommit": "2026-11-10",
+    "latestRelease": "v26.11.1",
+    "activity": "active"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "name": "Wallabag",
+  "tagline": "Veteran open-source self-hosted read-it-later platform with mature mobile apps & RSS feeds.",
+  "description": "Wallabag is the long-standing open-source alternative to Pocket and Instapaper. Self-host it on your own server to archive clean article text, annotate passages, export to Kindle/Kobo/EPUB, sync with dedicated iOS/Android apps, and expose personal RSS feeds.",
+  "category": "self-hosted",
+  "website": "https://wallabag.org/",
+  "repo": "wallabag/wallabag",
+  "platforms": [
+    "Self-hosted",
+    "Web",
+    "iOS",
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free self-hosted (MIT) / Optional hosted plan",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "OPML"
+  ],
+  "syncBackends": [
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "deployment": {
+    "minRam": "256 MB (SQLite) / 512 MB (w/ PG/MySQL)",
+    "minRamZh": "256 MB（SQLite）/ 512 MB（含 PG/MySQL）",
+    "minCpu": "1 vCPU",
+    "database": "SQLite, PostgreSQL, or MySQL",
+    "databaseZh": "SQLite、PostgreSQL 或 MySQL",
+    "runtime": "PHP / Symfony (Docker)",
+    "docker": true,
+    "arm64": true,
+    "note": "Mature PHP/Symfony container; SQLite works for solo users while PG/MySQL scales for larger libraries.",
+    "noteZh": "成熟 PHP/Symfony 容器，单人可用 SQLite，文章库较大时建议搭配 PostgreSQL / MySQL。"
+  },
+  "features": [
+    "Full-text article extraction & archiving",
+    "Official iOS, Android & e-reader (KOReader) sync",
+    "EPUB, MOBI & PDF export",
+    "Native integration inside FreshRSS & Miniflux",
+    "Personal RSS feeds per tag or reading list"
+  ],
+  "highlights": [
+    "Directly supported as a built-in \"Save to Wallabag\" integration inside FreshRSS, Miniflux, and KOReader",
+    "Battle-tested for over a decade with official mobile apps and e-ink reader workflows",
+    "Exposes personal RSS feeds for unread, starred, or tagged saved articles"
+  ],
+  "tradeoffs": [
+    "PHP/Symfony UI feels older and heavier to administer than Readeck",
+    "Upgrades occasionally require Symfony cache/database migrations"
+  ],
+  "alternatives": [
+    "readeck",
+    "karakeep",
+    "readwise-reader"
+  ],
+  "accentColor": "#334155",
+  "icon": "/icons/wallabag.svg",
+  "screenshots": [
+    {
+      "url": "/previews/wallabag.webp",
+      "caption": "Wallabag self-hosted read-it-later archive and e-reader export",
+      "captionZh": "Wallabag 经典自托管稍后阅读与电纸书导出界面",
+      "label": "Archive",
+      "labelZh": "文章归档",
+      "theme": "light",
+      "device": "desktop"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "Open Web",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "老牌开源自托管稍后阅读平台，原生打通 FreshRSS、Miniflux 与 KOReader 电纸书。",
+      "description": "Wallabag 是运营十余年的开源 Pocket/Instapaper 替代品，支持正文提取归档、划词批注、EPUB/PDF 导出、官方 iOS/Android 客户端以及按标签生成个人 RSS 源，在自托管 RSS 生态中兼容性极广。",
+      "priceDetail": "开源免费自托管（MIT）/ 可选官方托管",
+      "highlights": [
+        "FreshRSS、Miniflux 与 KOReader 电纸书均原生内置「一键保存到 Wallabag」集成",
+        "十余年沉淀，移动端、浏览器扩展与电子书导出生态非常成熟",
+        "支持把未读列表或特定标签重新输出为个人 RSS 源"
+      ],
+      "tradeoffs": [
+        "PHP/Symfony 架构与界面观感比 Readeck 略显老派",
+        "跨大版本升级时偶尔需要处理数据库迁移与缓存清理"
+      ]
+    }
+  },
+  "github": {
+    "stars": 13085,
+    "forks": 929,
+    "lastCommit": "2026-12-07",
+    "latestRelease": "2.6.19",
+    "activity": "active"
+  }
+}

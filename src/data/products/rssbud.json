@@ -1,0 +1,96 @@
+{
+  "name": "RSSBud",
+  "tagline": "iOS companion app & Share Sheet tool for discovering RSS feeds and RSSHub routes on mobile.",
+  "description": "RSSBud brings RSSHub Radar’s feed-discovery magic to iPhone and iPad. Share any webpage URL from Safari or social apps to RSSBud to detect native feeds and matching RSSHub routes, then jump straight into Reeder, NetNewsWire, Unread, FreshRSS, or Miniflux.",
+  "category": "tool",
+  "website": "https://github.com/Cay-Zhang/RSSBud",
+  "repo": "Cay-Zhang/RSSBud",
+  "platforms": [
+    "iOS",
+    "iPadOS"
+  ],
+  "native": true,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (MIT)",
+  "openSource": true,
+  "license": "MIT",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Inoreader",
+    "Feedly",
+    "Feedbin"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "iOS Share Sheet feed & RSSHub detection",
+    "One-tap jump into Reeder / NetNewsWire / FreshRSS",
+    "Custom self-hosted RSSHub instance URL",
+    "Native SwiftUI iOS interface",
+    "Syncs latest RSSHub Radar rules"
+  ],
+  "highlights": [
+    "Fills the mobile Safari gap where desktop browser extensions are awkward to use",
+    "Native SwiftUI app with fast Share Sheet integration and quick-subscribe targets",
+    "Supports custom self-hosted RSSHub & FreshRSS/Miniflux endpoints"
+  ],
+  "tradeoffs": [
+    "Apple iOS/iPadOS only (use RSSAid on Android)",
+    "Feed discovery utility only, not a reader itself"
+  ],
+  "alternatives": [
+    "rsshub-radar",
+    "rssaid",
+    "rsshub"
+  ],
+  "accentColor": "#FB923C",
+  "icon": "/icons/rssbud.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rssbud.webp",
+      "caption": "RSSBud iOS Share Sheet feed & RSSHub route discovery",
+      "captionZh": "RSSBud 的 iOS 分享菜单嗅探与一键订阅界面",
+      "label": "iOS Discovery",
+      "labelZh": "iOS 嗅探",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "iOS 端开源 RSS 嗅探利器：通过系统分享菜单一键发现原生源与 RSSHub 路由。",
+      "description": "RSSBud 是 iPhone / iPad 上的 RSSHub Radar 搭档。在 Safari 或任意 App 中通过系统分享菜单把链接发给 RSSBud，即可识别原生 RSS 与 RSSHub 路由，并一键跳转至 Reeder、NetNewsWire、FreshRSS 或 Miniflux 完成订阅。",
+      "priceDetail": "免费开源（MIT）",
+      "highlights": [
+        "完美补齐手机端缺少桌面浏览器嗅探插件的痛点",
+        "原生 SwiftUI 开发，深度集成 iOS 分享面板与快捷订阅跳转",
+        "支持绑定自建 RSSHub 域名与自托管 FreshRSS/Miniflux 地址"
+      ],
+      "tradeoffs": [
+        "仅支持 iOS / iPadOS（Android 用户请选 RSSAid）",
+        "纯嗅探辅助工具，需配合阅读器或服务端使用"
+      ]
+    }
+  },
+  "github": {
+    "stars": 1552,
+    "forks": 46,
+    "lastCommit": "2026-12-06",
+    "activity": "active"
+  }
+}

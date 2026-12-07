@@ -1,0 +1,92 @@
+{
+  "name": "Current",
+  "tagline": "Calm Apple-native river RSS reader without unread counts—syncs FreshRSS, Miniflux & Feedbin.",
+  "description": "Current reimagines Apple-native RSS reading as a gentle \"river\" instead of a stressful inbox. Each feed ages naturally at its own pace so high-volume outlets never bury quiet blogs, while syncing seamlessly with Feedbin, Miniflux, FreshRSS, and iCloud.",
+  "category": "reader",
+  "website": "https://www.currentreader.app/",
+  "platforms": [
+    "iOS",
+    "iPadOS",
+    "macOS"
+  ],
+  "native": true,
+  "pricingModel": "subscription",
+  "priceDetail": "Free tier / Paid subscription for full sync & features",
+  "openSource": false,
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed",
+    "OPML"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Feedbin",
+    "Google Reader API",
+    "iCloud",
+    "Local"
+  ],
+  "compatibility": {
+    "googleReaderApi": true,
+    "feverApi": false,
+    "twoWayTags": true,
+    "offlineFullText": true,
+    "iCloudSync": true,
+    "pushNotifications": false
+  },
+  "features": [
+    "Zero unread-count \"river of news\" model",
+    "Per-source natural aging cadence",
+    "Native SwiftUI for iPhone, iPad & Mac",
+    "FreshRSS, Miniflux & Feedbin sync",
+    "Clean full-text reader mode"
+  ],
+  "highlights": [
+    "Eliminates unread-badge guilt while still supporting serious self-hosted backends like FreshRSS & Miniflux",
+    "Thoughtful Apple-native design tailored for relaxed daily browsing",
+    "Per-feed pacing prevents noisy news wires from drowning out personal blogs"
+  ],
+  "tradeoffs": [
+    "Apple ecosystem exclusive (no Android, Windows, or Linux)",
+    "Closed-source paid app; users who want strict inbox-zero triage may prefer Reeder Classic or Unread"
+  ],
+  "alternatives": [
+    "reeder",
+    "unread",
+    "netnewswire",
+    "niewz"
+  ],
+  "accentColor": "#0EA5E9",
+  "icon": "/icons/current.webp",
+  "screenshots": [
+    {
+      "url": "/previews/current.webp",
+      "caption": "Current calm river-style Apple RSS reader without unread counters",
+      "captionZh": "Current 无未读红点焦虑的 Apple 原生流式阅读界面",
+      "label": "River Stream",
+      "labelZh": "信息流视图",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "去掉未读计数的 Apple 原生流式阅读器，原生支持 FreshRSS、Miniflux 与 Feedbin。",
+      "description": "Current 以「信息之河（River）」取代传统未读收件箱：不同更新频率的源按各自节奏自然沉淀，避免高频资讯淹没低频精品博客，同时完整支持 FreshRSS、Miniflux、Feedbin 与 iCloud 同步。",
+      "priceDetail": "免费试用 / 付费解锁完整同步",
+      "highlights": [
+        "彻底消除「未读 999+」焦虑，同时保留 FreshRSS / Miniflux 等自托管后端同步",
+        "原生 SwiftUI 跨 iPhone、iPad、Mac，动画与排版细腻克制",
+        "按源定制衰减节奏，让慢更独立博客不再被新闻源刷屏淹没"
+      ],
+      "tradeoffs": [
+        "仅支持 Apple 生态，无 Android / Windows / Linux 版本",
+        "闭源商业应用；习惯严格逐条标已读（Inbox Zero）的用户可能更偏爱 Unread / NetNewsWire"
+      ]
+    }
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "name": "RSSAid",
+  "tagline": "Open-source Flutter Android companion for detecting RSS feeds and RSSHub routes.",
+  "description": "RSSAid brings RSSHub Radar rule matching to Android. Share links from Chrome, Firefox, or any mobile app directly to RSSAid to uncover RSS/Atom feeds and RSSHub routes, copy feed URLs, or hand them straight off to ReadYou, Capy Reader, Feeder, or FreshRSS.",
+  "category": "tool",
+  "website": "https://github.com/LeetaoGoooo/RSSAid",
+  "repo": "LeetaoGoooo/RSSAid",
+  "platforms": [
+    "Android"
+  ],
+  "native": false,
+  "pricingModel": "free",
+  "priceDetail": "Free & open source (GPL-3.0)",
+  "openSource": true,
+  "license": "GPL-3.0",
+  "protocols": [
+    "RSS",
+    "Atom",
+    "JSON Feed"
+  ],
+  "syncBackends": [
+    "FreshRSS",
+    "Miniflux",
+    "Inoreader",
+    "Feedly"
+  ],
+  "compatibility": {
+    "googleReaderApi": false,
+    "feverApi": false,
+    "twoWayTags": false,
+    "offlineFullText": false,
+    "iCloudSync": false,
+    "pushNotifications": false
+  },
+  "features": [
+    "Android Share Sheet URL detection",
+    "RSSHub Radar rules & custom domain",
+    "One-tap copy or open in Android RSS apps",
+    "Built-in RSSHub route search",
+    "Open-source Flutter app"
+  ],
+  "highlights": [
+    "Makes subscribing to RSSHub routes on Android effortless from any mobile app",
+    "Pairs smoothly with ReadYou, Capy Reader, FeedMe, and self-hosted FreshRSS",
+    "Configurable custom RSSHub instance domain"
+  ],
+  "tradeoffs": [
+    "Android-only companion utility",
+    "Community maintenance cadence can be periodic"
+  ],
+  "alternatives": [
+    "rsshub-radar",
+    "rssbud",
+    "rsshub"
+  ],
+  "accentColor": "#10B981",
+  "icon": "/icons/rssaid.webp",
+  "screenshots": [
+    {
+      "url": "/previews/rssaid.webp",
+      "caption": "RSSAid Android feed and RSSHub route discovery utility",
+      "captionZh": "RSSAid 的 Android 端 RSSHub 路由嗅探界面",
+      "label": "Android Discovery",
+      "labelZh": "Android 嗅探",
+      "theme": "light",
+      "device": "mobile"
+    }
+  ],
+  "featured": false,
+  "ecosystem": "RSS",
+  "addedAt": "2026-12-07",
+  "i18n": {
+    "zh": {
+      "tagline": "Android 端开源 RSSHub 路由嗅探助手，通过系统分享一键发现并订阅。",
+      "description": "RSSAid 是 Android 平台上的 RSSHub Radar 伴侣应用（Flutter 构建）。在任意 App 中把链接分享给 RSSAid，即可自动匹配原生 RSS 与 RSSHub 路由，一键复制或拉起 ReadYou、Capy Reader、FreshRSS 完成订阅。",
+      "priceDetail": "免费开源（GPL-3.0）",
+      "highlights": [
+        "在手机端无需手敲 RSSHub 路径，分享链接即可快速生成订阅地址",
+        "与 ReadYou、Capy Reader、FeedMe 及自建 FreshRSS 配合顺畅",
+        "支持填入自己的私有 RSSHub 实例域名与路由搜索"
+      ],
+      "tradeoffs": [
+        "仅限 Android 端使用的嗅探辅助工具",
+        "社区更新节奏偏平稳维护状态"
+      ]
+    }
+  },
+  "github": {
+    "stars": 1370,
+    "forks": 59,
+    "lastCommit": "2026-08-28",
+    "latestRelease": "v3.0.9",
+    "activity": "steady"
+  }
+}
