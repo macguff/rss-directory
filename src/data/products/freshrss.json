@@ -50,11 +50,11 @@
     "feedbin"
   ],
   "github": {
-    "stars": 16733,
-    "forks": 1392,
-    "lastCommit": "2026-12-07",
+    "stars": 16741,
+    "forks": 1396,
+    "lastCommit": "2026-12-08",
     "latestRelease": "1.31.0",
-    "weeklyTrend": 5253,
+    "weeklyTrend": 8,
     "activity": "active"
   },
   "releases": [

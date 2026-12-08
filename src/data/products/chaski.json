@@ -90,10 +90,11 @@
     }
   },
   "github": {
-    "stars": 155,
+    "stars": 156,
     "forks": 5,
     "lastCommit": "2026-12-07",
     "latestRelease": "app-v0.9.4",
+    "weeklyTrend": 1,
     "activity": "active"
   }
 }

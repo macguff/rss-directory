@@ -1,7 +1,7 @@
 {
-  "checkedAt": "2026-12-07",
-  "total": 54,
-  "healthy": 54,
+  "checkedAt": "2026-12-08",
+  "total": 78,
+  "healthy": 78,
   "brokenCount": 0,
   "passRate": 100,
   "broken": [],
@@ -11,18 +11,13 @@
       "ok": true,
       "status": 200
     },
-    "feedbin": {
-      "url": "https://feedbin.com/",
+    "birchfeed": {
+      "url": "https://birchfeed.app/",
       "ok": true,
       "status": 200
     },
-    "changedetection": {
-      "url": "https://changedetection.io/",
-      "ok": true,
-      "status": 200
-    },
-    "capy-reader": {
-      "url": "https://capyreader.com/",
+    "antennapod": {
+      "url": "https://antennapod.org/",
       "ok": true,
       "status": 200
     },
@@ -31,8 +26,8 @@
       "ok": true,
       "status": 200
     },
-    "commafeed": {
-      "url": "https://www.commafeed.com/",
+    "capy-reader": {
+      "url": "https://capyreader.com/",
       "ok": true,
       "status": 200
     },
@@ -41,28 +36,28 @@
       "ok": true,
       "status": 200
     },
+    "byedoom": {
+      "url": "https://byedoom.com/",
+      "ok": true,
+      "status": 200
+    },
     "bazqux": {
       "url": "https://bazqux.com/",
       "ok": true,
       "status": 200
     },
-    "feedly": {
-      "url": "https://feedly.com/",
+    "changedetection": {
+      "url": "https://changedetection.io/",
       "ok": true,
       "status": 200
     },
-    "feeeed": {
-      "url": "https://feeeed.nateparrott.com/",
+    "feedbin": {
+      "url": "https://feedbin.com/",
       "ok": true,
       "status": 200
     },
-    "feedflow": {
-      "url": "https://www.feedflow.dev/",
-      "ok": true,
-      "status": 200
-    },
-    "feedland": {
-      "url": "https://feedland.com/",
+    "current": {
+      "url": "https://www.currentreader.app/",
       "ok": true,
       "status": 200
     },
@@ -71,8 +66,13 @@
       "ok": true,
       "status": 200
     },
-    "feedme": {
-      "url": "https://github.com/seazon/FeedMe",
+    "commafeed": {
+      "url": "https://www.commafeed.com/",
+      "ok": true,
+      "status": 200
+    },
+    "chaski": {
+      "url": "https://github.com/a-chacon/chaski-app",
       "ok": true,
       "status": 200
     },
@@ -81,13 +81,48 @@
       "ok": true,
       "status": 200
     },
-    "fiery-feeds": {
-      "url": "https://apps.apple.com/app/fiery-feeds-rss-reader/id1158763303",
+    "feed-mixer": {
+      "url": "https://github.com/IndieWebClubBlr/feed-mixer",
       "ok": true,
       "status": 200
     },
-    "focus-reader": {
-      "url": "https://focusreader.app/",
+    "feedly": {
+      "url": "https://feedly.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feedflow": {
+      "url": "https://www.feedflow.dev/",
+      "ok": true,
+      "status": 200
+    },
+    "feeeed": {
+      "url": "https://feeeed.nateparrott.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feedland": {
+      "url": "https://feedland.com/",
+      "ok": true,
+      "status": 200
+    },
+    "feedferret": {
+      "url": "https://github.com/moby3012/feedferret",
+      "ok": true,
+      "status": 200
+    },
+    "feedme": {
+      "url": "https://github.com/seazon/FeedMe",
+      "ok": true,
+      "status": 200
+    },
+    "fetchrss": {
+      "url": "https://fetchrss.com/",
+      "ok": true,
+      "status": 200
+    },
+    "fiery-feeds": {
+      "url": "https://apps.apple.com/app/fiery-feeds-rss-reader/id1158763303",
       "ok": true,
       "status": 200
     },
@@ -96,23 +131,13 @@
       "ok": true,
       "status": 200
     },
+    "focus-reader": {
+      "url": "https://focusreader.app/",
+      "ok": true,
+      "status": 200
+    },
     "glance": {
       "url": "https://github.com/glanceapp/glance",
-      "ok": true,
-      "status": 200
-    },
-    "fusion": {
-      "url": "https://github.com/0x2E/fusion",
-      "ok": true,
-      "status": 200
-    },
-    "huginn": {
-      "url": "https://github.com/huginn/huginn",
-      "ok": true,
-      "status": 200
-    },
-    "folo": {
-      "url": "https://folo.is/",
       "ok": true,
       "status": 200
     },
@@ -121,13 +146,33 @@
       "ok": true,
       "status": 200
     },
-    "inoreader": {
-      "url": "https://www.inoreader.com/",
+    "folo": {
+      "url": "https://folo.is/",
       "ok": true,
       "status": 200
     },
-    "miniflux": {
-      "url": "https://miniflux.app/",
+    "fusion": {
+      "url": "https://github.com/0x2E/fusion",
+      "ok": true,
+      "status": 200
+    },
+    "frirss": {
+      "url": "https://github.com/Fripix/frirss",
+      "ok": true,
+      "status": 200
+    },
+    "hotaru": {
+      "url": "https://hotaru.rocks/",
+      "ok": true,
+      "status": 200
+    },
+    "mailbrew": {
+      "url": "https://mailbrew.com/",
+      "ok": true,
+      "status": 200
+    },
+    "inoreader": {
+      "url": "https://www.inoreader.com/",
       "ok": true,
       "status": 200
     },
@@ -136,13 +181,18 @@
       "ok": true,
       "status": 200
     },
-    "netnewswire": {
-      "url": "https://netnewswire.com/",
+    "lire": {
+      "url": "https://lireapp.com/",
       "ok": true,
       "status": 200
     },
-    "lire": {
-      "url": "https://lireapp.com/",
+    "karakeep": {
+      "url": "https://github.com/karakeep-app/karakeep",
+      "ok": true,
+      "status": 200
+    },
+    "huginn": {
+      "url": "https://github.com/huginn/huginn",
       "ok": true,
       "status": 200
     },
@@ -151,18 +201,18 @@
       "ok": true,
       "status": 200
     },
-    "newsblur": {
-      "url": "https://newsblur.com/",
-      "ok": true,
-      "status": 200
-    },
-    "news-explorer": {
-      "url": "https://betamagic.nl/products/newsexplorer.html",
-      "ok": true,
-      "status": 200
-    },
     "kill-the-newsletter": {
       "url": "https://kill-the-newsletter.com/",
+      "ok": true,
+      "status": 200
+    },
+    "netnewswire": {
+      "url": "https://netnewswire.com/",
+      "ok": true,
+      "status": 200
+    },
+    "miniflux": {
+      "url": "https://miniflux.app/",
       "ok": true,
       "status": 200
     },
@@ -171,13 +221,13 @@
       "ok": true,
       "status": 200
     },
-    "plenary": {
-      "url": "https://plenary.app/",
+    "newsairy": {
+      "url": "https://qebapps.statichost.page/newsairy/",
       "ok": true,
       "status": 200
     },
-    "readwise-reader": {
-      "url": "https://readwise.io/read",
+    "news-explorer": {
+      "url": "https://betamagic.nl/products/newsexplorer.html",
       "ok": true,
       "status": 200
     },
@@ -186,13 +236,8 @@
       "ok": true,
       "status": 200
     },
-    "readkit": {
-      "url": "https://readkit.app/",
-      "ok": true,
-      "status": 200
-    },
-    "nextcloud-news": {
-      "url": "https://apps.nextcloud.com/apps/news",
+    "newsblur": {
+      "url": "https://newsblur.com/",
       "ok": true,
       "status": 200
     },
@@ -201,23 +246,68 @@
       "ok": true,
       "status": 200
     },
+    "plenary": {
+      "url": "https://plenary.app/",
+      "ok": true,
+      "status": 200
+    },
+    "niewz": {
+      "url": "https://www.niewz.com/",
+      "ok": true,
+      "status": 200
+    },
+    "pintxos": {
+      "url": "https://github.com/janw76/pintxos",
+      "ok": true,
+      "status": 200
+    },
+    "readfine": {
+      "url": "https://github.com/jakublibik/readfine",
+      "ok": true,
+      "status": 200
+    },
+    "readeck": {
+      "url": "https://readeck.org/en/",
+      "ok": true,
+      "status": 200
+    },
+    "reactflux": {
+      "url": "https://github.com/electh/ReactFlux",
+      "ok": true,
+      "status": 200
+    },
     "politepol": {
       "url": "https://politepol.com/",
       "ok": true,
       "status": 200
     },
-    "rsshub": {
-      "url": "https://docs.rsshub.app/",
+    "nextcloud-news": {
+      "url": "https://apps.nextcloud.com/apps/news",
       "ok": true,
       "status": 200
     },
-    "selfoss": {
-      "url": "https://selfoss.aditu.de/",
+    "readwise-reader": {
+      "url": "https://readwise.io/read",
+      "ok": true,
+      "status": 200
+    },
+    "rss-app": {
+      "url": "https://rss.app/",
       "ok": true,
       "status": 200
     },
     "rss-guard": {
       "url": "https://github.com/martinrotter/rssguard",
+      "ok": true,
+      "status": 200
+    },
+    "readkit": {
+      "url": "https://readkit.app/",
+      "ok": true,
+      "status": 200
+    },
+    "rssaid": {
+      "url": "https://github.com/LeetaoGoooo/RSSAid",
       "ok": true,
       "status": 200
     },
@@ -231,23 +321,13 @@
       "ok": true,
       "status": 200
     },
-    "siftrss": {
-      "url": "https://siftrss.com/",
-      "ok": true,
-      "status": 200
-    },
     "reeder": {
       "url": "https://reederapp.com/",
       "ok": true,
       "status": 200
     },
-    "stringer": {
-      "url": "https://github.com/stringer-rss/stringer",
-      "ok": true,
-      "status": 200
-    },
-    "tt-rss": {
-      "url": "https://tt-rss.org/",
+    "rsshub": {
+      "url": "https://docs.rsshub.app/",
       "ok": true,
       "status": 200
     },
@@ -256,13 +336,44 @@
       "ok": true,
       "status": 200
     },
-    "vienna": {
-      "url": "https://www.vienna-rss.com/",
+    "selfoss": {
+      "url": "https://selfoss.aditu.de/",
       "ok": true,
       "status": 200
     },
-    "the-old-reader": {
-      "url": "https://theoldreader.com/",
+    "rsshub-radar": {
+      "url": "https://github.com/DIYgod/RSSHub-Radar",
+      "ok": true,
+      "status": 200
+    },
+    "rssbud": {
+      "url": "https://github.com/Cay-Zhang/RSSBud",
+      "ok": true,
+      "status": 200
+    },
+    "stringer": {
+      "url": "https://github.com/stringer-rss/stringer",
+      "ok": true,
+      "status": 200
+    },
+    "snugrss": {
+      "url": "https://codeberg.org/jkramer/snugrss",
+      "ok": true,
+      "status": 403,
+      "note": "waf-protected"
+    },
+    "siftrss": {
+      "url": "https://siftrss.com/",
+      "ok": true,
+      "status": 200
+    },
+    "tt-rss": {
+      "url": "https://tt-rss.org/",
+      "ok": true,
+      "status": 200
+    },
+    "vienna": {
+      "url": "https://www.vienna-rss.com/",
       "ok": true,
       "status": 200
     },
@@ -271,8 +382,18 @@
       "ok": true,
       "status": 200
     },
+    "the-old-reader": {
+      "url": "https://theoldreader.com/",
+      "ok": true,
+      "status": 200
+    },
     "yarr": {
       "url": "https://github.com/nkanaev/yarr",
+      "ok": true,
+      "status": 200
+    },
+    "wallabag": {
+      "url": "https://wallabag.org/",
       "ok": true,
       "status": 200
     }

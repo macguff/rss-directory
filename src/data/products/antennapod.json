@@ -84,10 +84,11 @@
     }
   },
   "github": {
-    "stars": 8429,
-    "forks": 2087,
+    "stars": 8431,
+    "forks": 2019,
     "lastCommit": "2026-12-01",
     "latestRelease": "3.13.0",
+    "weeklyTrend": 2,
     "activity": "active"
   }
 }
