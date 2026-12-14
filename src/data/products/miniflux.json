@@ -49,11 +49,11 @@
     "feedbin"
   ],
   "github": {
-    "stars": 10021,
-    "forks": 989,
-    "lastCommit": "2026-12-08",
+    "stars": 10035,
+    "forks": 997,
+    "lastCommit": "2026-12-13",
     "latestRelease": "2.3.6",
-    "weeklyTrend": 4,
+    "weeklyTrend": 14,
     "activity": "active"
   },
   "releases": [

@@ -88,11 +88,11 @@
     }
   },
   "github": {
-    "stars": 7446,
+    "stars": 7452,
     "forks": 424,
-    "lastCommit": "2026-11-30",
+    "lastCommit": "2026-12-11",
     "latestRelease": "v2.4.0",
-    "weeklyTrend": 4,
+    "weeklyTrend": 6,
     "activity": "active"
   }
 }

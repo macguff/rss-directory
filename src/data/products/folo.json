@@ -54,11 +54,11 @@
     "newsblur"
   ],
   "github": {
-    "stars": 39452,
+    "stars": 39489,
     "forks": 2171,
-    "lastCommit": "2026-12-07",
-    "latestRelease": "desktop/v1.18.0",
-    "weeklyTrend": 15,
+    "lastCommit": "2026-12-14",
+    "latestRelease": "desktop/v1.19.0",
+    "weeklyTrend": 37,
     "activity": "active"
   },
   "releases": [

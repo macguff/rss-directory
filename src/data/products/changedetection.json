@@ -68,11 +68,11 @@
     "politepol"
   ],
   "github": {
-    "stars": 36289,
-    "forks": 2317,
-    "lastCommit": "2026-12-07",
-    "latestRelease": "0.71.1",
-    "weeklyTrend": 17,
+    "stars": 36408,
+    "forks": 2333,
+    "lastCommit": "2026-12-14",
+    "latestRelease": "0.71.3",
+    "weeklyTrend": 119,
     "activity": "active"
   },
   "accentColor": "#2563EB",

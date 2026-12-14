@@ -49,11 +49,11 @@
     "folo"
   ],
   "github": {
-    "stars": 47601,
-    "forks": 10335,
-    "lastCommit": "2026-12-08",
-    "latestRelease": "v2026.12.8-8828.g138c503",
-    "weeklyTrend": 20,
+    "stars": 47677,
+    "forks": 10339,
+    "lastCommit": "2026-12-14",
+    "latestRelease": "v2026.12.14-8867.g6504e36",
+    "weeklyTrend": 76,
     "activity": "active"
   },
   "releases": [

@@ -1,5 +1,5 @@
 {
-  "checkedAt": "2026-12-08",
+  "checkedAt": "2026-12-14",
   "total": 78,
   "healthy": 78,
   "brokenCount": 0,
@@ -11,13 +11,13 @@
       "ok": true,
       "status": 200
     },
-    "birchfeed": {
-      "url": "https://birchfeed.app/",
+    "antennapod": {
+      "url": "https://antennapod.org/",
       "ok": true,
       "status": 200
     },
-    "antennapod": {
-      "url": "https://antennapod.org/",
+    "birchfeed": {
+      "url": "https://birchfeed.app/",
       "ok": true,
       "status": 200
     },
@@ -36,13 +36,13 @@
       "ok": true,
       "status": 200
     },
-    "byedoom": {
-      "url": "https://byedoom.com/",
+    "bazqux": {
+      "url": "https://bazqux.com/",
       "ok": true,
       "status": 200
     },
-    "bazqux": {
-      "url": "https://bazqux.com/",
+    "byedoom": {
+      "url": "https://byedoom.com/",
       "ok": true,
       "status": 200
     },
@@ -71,13 +71,13 @@
       "ok": true,
       "status": 200
     },
-    "chaski": {
-      "url": "https://github.com/a-chacon/chaski-app",
+    "feeder": {
+      "url": "https://gitlab.com/spacecowboy/Feeder",
       "ok": true,
       "status": 200
     },
-    "feeder": {
-      "url": "https://gitlab.com/spacecowboy/Feeder",
+    "chaski": {
+      "url": "https://github.com/a-chacon/chaski-app",
       "ok": true,
       "status": 200
     },
@@ -91,6 +91,12 @@
       "ok": true,
       "status": 200
     },
+    "feedland": {
+      "url": "https://feedland.com/",
+      "ok": true,
+      "status": 403,
+      "note": "waf-protected"
+    },
     "feedflow": {
       "url": "https://www.feedflow.dev/",
       "ok": true,
@@ -101,13 +107,8 @@
       "ok": true,
       "status": 200
     },
-    "feedland": {
-      "url": "https://feedland.com/",
-      "ok": true,
-      "status": 200
-    },
-    "feedferret": {
-      "url": "https://github.com/moby3012/feedferret",
+    "fetchrss": {
+      "url": "https://fetchrss.com/",
       "ok": true,
       "status": 200
     },
@@ -116,8 +117,8 @@
       "ok": true,
       "status": 200
     },
-    "fetchrss": {
-      "url": "https://fetchrss.com/",
+    "feedferret": {
+      "url": "https://github.com/moby3012/feedferret",
       "ok": true,
       "status": 200
     },
@@ -136,18 +137,13 @@
       "ok": true,
       "status": 200
     },
-    "glance": {
-      "url": "https://github.com/glanceapp/glance",
-      "ok": true,
-      "status": 200
-    },
     "freshrss": {
       "url": "https://freshrss.org/",
       "ok": true,
       "status": 200
     },
-    "folo": {
-      "url": "https://folo.is/",
+    "glance": {
+      "url": "https://github.com/glanceapp/glance",
       "ok": true,
       "status": 200
     },
@@ -166,8 +162,13 @@
       "ok": true,
       "status": 200
     },
-    "mailbrew": {
-      "url": "https://mailbrew.com/",
+    "folo": {
+      "url": "https://folo.is/",
+      "ok": true,
+      "status": 200
+    },
+    "leaf": {
+      "url": "https://rockysandstudio.com/",
       "ok": true,
       "status": 200
     },
@@ -176,8 +177,8 @@
       "ok": true,
       "status": 200
     },
-    "leaf": {
-      "url": "https://rockysandstudio.com/",
+    "mailbrew": {
+      "url": "https://mailbrew.com/",
       "ok": true,
       "status": 200
     },
@@ -216,6 +217,11 @@
       "ok": true,
       "status": 200
     },
+    "news-explorer": {
+      "url": "https://betamagic.nl/products/newsexplorer.html",
+      "ok": true,
+      "status": 200
+    },
     "newsify": {
       "url": "https://newsify.co/",
       "ok": true,
@@ -223,11 +229,6 @@
     },
     "newsairy": {
       "url": "https://qebapps.statichost.page/newsairy/",
-      "ok": true,
-      "status": 200
-    },
-    "news-explorer": {
-      "url": "https://betamagic.nl/products/newsexplorer.html",
       "ok": true,
       "status": 200
     },
@@ -256,6 +257,11 @@
       "ok": true,
       "status": 200
     },
+    "reactflux": {
+      "url": "https://github.com/electh/ReactFlux",
+      "ok": true,
+      "status": 200
+    },
     "pintxos": {
       "url": "https://github.com/janw76/pintxos",
       "ok": true,
@@ -268,11 +274,6 @@
     },
     "readeck": {
       "url": "https://readeck.org/en/",
-      "ok": true,
-      "status": 200
-    },
-    "reactflux": {
-      "url": "https://github.com/electh/ReactFlux",
       "ok": true,
       "status": 200
     },
@@ -296,13 +297,13 @@
       "ok": true,
       "status": 200
     },
-    "rss-guard": {
-      "url": "https://github.com/martinrotter/rssguard",
+    "readkit": {
+      "url": "https://readkit.app/",
       "ok": true,
       "status": 200
     },
-    "readkit": {
-      "url": "https://readkit.app/",
+    "rss-guard": {
+      "url": "https://github.com/martinrotter/rssguard",
       "ok": true,
       "status": 200
     },
@@ -316,13 +317,13 @@
       "ok": true,
       "status": 200
     },
-    "readyou": {
-      "url": "https://github.com/Ashinch/ReadYou",
+    "reeder": {
+      "url": "https://reederapp.com/",
       "ok": true,
       "status": 200
     },
-    "reeder": {
-      "url": "https://reederapp.com/",
+    "readyou": {
+      "url": "https://github.com/Ashinch/ReadYou",
       "ok": true,
       "status": 200
     },
@@ -336,13 +337,18 @@
       "ok": true,
       "status": 200
     },
-    "selfoss": {
-      "url": "https://selfoss.aditu.de/",
+    "siftrss": {
+      "url": "https://siftrss.com/",
       "ok": true,
       "status": 200
     },
     "rsshub-radar": {
       "url": "https://github.com/DIYgod/RSSHub-Radar",
+      "ok": true,
+      "status": 200
+    },
+    "selfoss": {
+      "url": "https://selfoss.aditu.de/",
       "ok": true,
       "status": 200
     },
@@ -362,18 +368,8 @@
       "status": 403,
       "note": "waf-protected"
     },
-    "siftrss": {
-      "url": "https://siftrss.com/",
-      "ok": true,
-      "status": 200
-    },
     "tt-rss": {
       "url": "https://tt-rss.org/",
-      "ok": true,
-      "status": 200
-    },
-    "vienna": {
-      "url": "https://www.vienna-rss.com/",
       "ok": true,
       "status": 200
     },
@@ -387,13 +383,18 @@
       "ok": true,
       "status": 200
     },
-    "yarr": {
-      "url": "https://github.com/nkanaev/yarr",
+    "vienna": {
+      "url": "https://www.vienna-rss.com/",
       "ok": true,
       "status": 200
     },
     "wallabag": {
       "url": "https://wallabag.org/",
+      "ok": true,
+      "status": 200
+    },
+    "yarr": {
+      "url": "https://github.com/nkanaev/yarr",
       "ok": true,
       "status": 200
     }

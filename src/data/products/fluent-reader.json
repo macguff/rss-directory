@@ -55,12 +55,12 @@
     "capy-reader"
   ],
   "github": {
-    "stars": 9829,
-    "forks": 555,
+    "stars": 9839,
+    "forks": 554,
     "lastCommit": "2026-10-29",
     "latestRelease": "v1.3.2",
-    "weeklyTrend": 4,
-    "activity": "active"
+    "weeklyTrend": 10,
+    "activity": "steady"
   },
   "releases": [
     {

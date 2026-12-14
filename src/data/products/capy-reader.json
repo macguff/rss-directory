@@ -49,11 +49,11 @@
     "feedly"
   ],
   "github": {
-    "stars": 1501,
-    "forks": 98,
-    "lastCommit": "2026-12-07",
+    "stars": 1512,
+    "forks": 101,
+    "lastCommit": "2026-12-14",
     "latestRelease": "2026.11.1217",
-    "weeklyTrend": 2,
+    "weeklyTrend": 11,
     "activity": "active"
   },
   "releases": [

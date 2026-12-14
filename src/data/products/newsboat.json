@@ -62,11 +62,11 @@
     "liferea"
   ],
   "github": {
-    "stars": 3957,
-    "forks": 254,
-    "lastCommit": "2026-12-07",
+    "stars": 3960,
+    "forks": 257,
+    "lastCommit": "2026-12-14",
     "latestRelease": "r2.37",
-    "weeklyTrend": 26,
+    "weeklyTrend": 3,
     "activity": "active"
   },
   "accentColor": "#334155",
